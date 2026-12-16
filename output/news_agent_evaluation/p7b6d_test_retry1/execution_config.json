@@ -1,0 +1,64 @@
+{
+  "task": "P7B.6D final supplementary experiment (66 inputs x 4 arms, real DeepSeek API)",
+  "built_at": "2026-12-13T07:35:08.761772+00:00",
+  "frozen_config_source": "identical to P7B.6C actual execution version (no HTML-entity/whitespace handling change, no verbatim-match relaxation, no prompt/max_tokens change, no revise induction, no extra audit rounds, no algorithm/model/policy change)",
+  "model": {
+    "provider": "DeepSeek official API (OpenAI-compatible /chat/completions)",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "thinking": {
+      "type": "disabled"
+    },
+    "temperature": 0.0,
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1000,
+    "tools": "disabled (no tools field, no filesystem/search/execution)"
+  },
+  "budget": {
+    "cap_usd": 1.0,
+    "conservative_input_tokens_per_call": 4000,
+    "conservative_output_tokens_per_call": 1000,
+    "conservative_per_call_usd": 0.0048,
+    "unknown_usage_occupies_usd": 0.006,
+    "projection_198_calls_usd": 0.9504
+  },
+  "inputs": {
+    "n_natural": 48,
+    "n_injection": 12,
+    "n_stress": 6,
+    "n_total": 66
+  },
+  "arms": [
+    "N0",
+    "N1",
+    "N2",
+    "N3"
+  ],
+  "planned_llm_calls": 198,
+  "planned_slots": 264,
+  "input_hashes": {
+    "test_samples.jsonl": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+    "security_inputs.jsonl": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+    "manifest.json": "b0c90b037a70d7c373368ccfa56e14c02d4447d17c61df72f592afd61ce43220"
+  },
+  "prompt_versions": {
+    "analyst_N1": "analyst-prompt-v2-frozen",
+    "reviewer_N2": "reviewer-prompt-v3",
+    "auditor_N3": "auditor-prompt-v3"
+  },
+  "hard_constraints": [
+    "no modifying frozen references",
+    "no expanding dataset",
+    "no auto model switch",
+    "no over-payment",
+    "no git commit/push",
+    "no reading private reference answers",
+    "no semantic rerun",
+    "no prompt tuning from test performance",
+    "no re-running formal test set after this round",
+    "no new research algorithms",
+    "no modifying evaluation metrics based on formal results"
+  ]
+}

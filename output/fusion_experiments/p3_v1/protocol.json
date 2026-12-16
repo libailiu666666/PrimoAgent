@@ -1,0 +1,31 @@
+{
+  "name": "P3 walk-forward dynamic-collaboration fusion experiment",
+  "version": "v1",
+  "execution_protocol": "T close -> signal after close -> T+1 open",
+  "causal_invariant": "feature_as_of <= signal_generated_at < execution_at",
+  "rebalance": "every 5 trading days at the fixed global anchor grid",
+  "positions": "long-only, no leverage (cash-safe scale-down)",
+  "cash_safety": "bisection scale factor so post-trade cash >= 0",
+  "cost_model": {
+    "commission_bps_grid": [
+      0.0,
+      10.0,
+      20.0,
+      50.0
+    ],
+    "slippage_bps": 0.0,
+    "initial_capital": 100000.0
+  },
+  "strategies": {
+    "b0": "tradeable SPY buy-and-hold (frozen Gate 2 engine)",
+    "b1": "30-stock equal weight, 5-day rebalance",
+    "b2": "technical expert target only",
+    "b3": "fundamental expert target only",
+    "w0": "equal fusion of experts",
+    "w1": "static (train Laplace) fusion",
+    "w2": "rolling 120-day global fusion",
+    "w3": "regime-aware shrunk fusion"
+  },
+  "anchor_step_trading_days": 5,
+  "primary_cost_bps": 10.0
+}

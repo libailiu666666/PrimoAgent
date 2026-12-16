@@ -1,0 +1,334 @@
+{
+  "ledger_version": "causal_credit_ledger_v1",
+  "outcome_version": "next_open_to_hth_close_gross_v1",
+  "built_at": "2026-10-04T15:47:11.489940+00:00",
+  "schema": [
+    "track",
+    "expert_id",
+    "symbol",
+    "feature_as_of",
+    "signal_generated_at",
+    "signal",
+    "signal_version",
+    "source_signal_date",
+    "evidence_ids",
+    "regime_at_signal",
+    "regime_threshold_version",
+    "horizon_trading_days",
+    "execution_at",
+    "outcome_end_at",
+    "entry_price",
+    "exit_price",
+    "entry_price_available_at",
+    "exit_price_available_at",
+    "outcome_available_at",
+    "realized_return",
+    "directional_credit",
+    "direction_correct",
+    "price_snapshot_id",
+    "calendar_version",
+    "outcome_version",
+    "ledger_version",
+    "prediction_kind",
+    "prediction_id",
+    "ledger_id"
+  ],
+  "gate3b_manifest_sha256": "6841c93a3bf8223ae4c999b6475375e7fda77fe939d52d108029ce007e4cd35a",
+  "tracks": {
+    "track_a": {
+      "feature_as_of": "2026-09-11T20:00:00+00:00",
+      "horizon_trading_days": 5,
+      "selected_experts": [
+        "fundamental",
+        "technical"
+      ],
+      "input_signal_rows": 225900,
+      "excluded_news_rows": 75300,
+      "funnel": {
+        "candidates": 150600,
+        "unavailable": 73162,
+        "immature": 150,
+        "missing_price": 0,
+        "matured": 77288
+      },
+      "append_summary": {
+        "appended": 77288,
+        "skipped": 0
+      },
+      "counts_by_expert": {
+        "fundamental": 3608,
+        "technical": 73680
+      },
+      "counts_by_signal": {
+        "-1": 27240,
+        "0": 2398,
+        "1": 47650
+      },
+      "neutral_direction_labels": 0,
+      "max_outcome_available_at": "2026-09-11T20:00:00+00:00",
+      "price_snapshot_id": "e745ec98b7ea332bb3c434c154b03013d9e14026cf7c1307931e2de2fac48e73",
+      "price_inputs": [
+        {
+          "path": "output/cache/tiingo/AAPL_ohlcv.parquet",
+          "sha256": "a3ea6d66ce98e2e40fb974e04288de07ec424ea61f51abe9db12eabf9c1561b9"
+        },
+        {
+          "path": "output/cache/tiingo/AMD_ohlcv.parquet",
+          "sha256": "47f6dd78a14acd72feb2005f6f52c9c5d6f34d372ec17b4d3788a5d70fedf6d5"
+        },
+        {
+          "path": "output/cache/tiingo/AMZN_ohlcv.parquet",
+          "sha256": "a685c52f1b4adc47018b279e77dc4801d8d030a708c1c234ac71f4c9082e2990"
+        },
+        {
+          "path": "output/cache/tiingo/AVGO_ohlcv.parquet",
+          "sha256": "64acbae2a6fed691746fcada4a53ccd631a66e5daa5253fcc415d1fd8eefef22"
+        },
+        {
+          "path": "output/cache/tiingo/BA_ohlcv.parquet",
+          "sha256": "1b9f878b61c7c0ddd42d03ff06e62556cb917af7ab407e8e7c32342b63b42ceb"
+        },
+        {
+          "path": "output/cache/tiingo/BAC_ohlcv.parquet",
+          "sha256": "492a4dd15046ae217ce9c279f0301ef1b774052f2a9ef4b8214f4193603ebf52"
+        },
+        {
+          "path": "output/cache/tiingo/CAT_ohlcv.parquet",
+          "sha256": "5fdc626aeb3633a7da47232b92eab7fafa83d6343744fe22bce9e7577ee21766"
+        },
+        {
+          "path": "output/cache/tiingo/COST_ohlcv.parquet",
+          "sha256": "b1d6202454b0cd709daa0ae366a2a8013f78c7e4f31edd87cee7181e70d63b09"
+        },
+        {
+          "path": "output/cache/tiingo/CVX_ohlcv.parquet",
+          "sha256": "0cf0d1394e2eb733e564a4e3a11e7263f91ea012ebe5e1cdb2f5677ac6773d32"
+        },
+        {
+          "path": "output/cache/tiingo/GOOGL_ohlcv.parquet",
+          "sha256": "21dc951775da6b94772bbe454942499d5e818212d4de4bd5c6e4b0f11588d4a8"
+        },
+        {
+          "path": "output/cache/tiingo/GS_ohlcv.parquet",
+          "sha256": "41e5861b10566ad0816b5c9c6ef1217021ebca691f04be97acf31d1959ccaf02"
+        },
+        {
+          "path": "output/cache/tiingo/HD_ohlcv.parquet",
+          "sha256": "19ca487aea09c13c8bfc5ce8d2a123349667428683697759c7e35933971f2951"
+        },
+        {
+          "path": "output/cache/tiingo/JNJ_ohlcv.parquet",
+          "sha256": "4f9b86eedd5f0411321ec775e360e91f5db459eeae3279fe9a5941ce7a8a5070"
+        },
+        {
+          "path": "output/cache/tiingo/JPM_ohlcv.parquet",
+          "sha256": "f93c134b0842a9aae3b5285800b26a3d531f1b03e5b37997990d67f63a114644"
+        },
+        {
+          "path": "output/cache/tiingo/KO_ohlcv.parquet",
+          "sha256": "ac487b7cbd495fff3b44164b4c96fffea49ce16644d5ed0fc4977ee2e699b397"
+        },
+        {
+          "path": "output/cache/tiingo/LLY_ohlcv.parquet",
+          "sha256": "da569e7109ca660969ec9611752e51d3813c72a51cb38930ba526b25bc845d7b"
+        },
+        {
+          "path": "output/cache/tiingo/MCD_ohlcv.parquet",
+          "sha256": "dd0fdb69911ec222f9a20b6dbccc6cc153a5491486f5f21e4b7b789b5b6f6e71"
+        },
+        {
+          "path": "output/cache/tiingo/META_ohlcv.parquet",
+          "sha256": "00fe64bc600bb0e12191fafe12968ba834fc23c78a12af92c27a8553938cd387"
+        },
+        {
+          "path": "output/cache/tiingo/MSFT_ohlcv.parquet",
+          "sha256": "54f942d5f23b76460a83655028ffc5d121b078bbdcb9ac14dce19308a4690eef"
+        },
+        {
+          "path": "output/cache/tiingo/NEE_ohlcv.parquet",
+          "sha256": "1dcae45ab23155117730a9d83ba01171775f034cfb68ea8f4ccd42ad9f4b585a"
+        },
+        {
+          "path": "output/cache/tiingo/NFLX_ohlcv.parquet",
+          "sha256": "fb891f0daf05ba5e875b1a9f10ca9a26f6b36862dcaaa55a795c3362ea290944"
+        },
+        {
+          "path": "output/cache/tiingo/NVDA_ohlcv.parquet",
+          "sha256": "caa06ee1c3ab9092019d5441cafc81f2f9340faa914c39f1b9fefa697a643925"
+        },
+        {
+          "path": "output/cache/tiingo/ORCL_ohlcv.parquet",
+          "sha256": "bfe6d6fe5e8e31d6dd58be1983968ef451cce5854d03b436d6252d447f1b75c1"
+        },
+        {
+          "path": "output/cache/tiingo/PFE_ohlcv.parquet",
+          "sha256": "c44f16d491dc09c7f8daedf44c291c499b4228cbda20bec96ad678fe13b6ac61"
+        },
+        {
+          "path": "output/cache/tiingo/PG_ohlcv.parquet",
+          "sha256": "3c9dc792c7f8ab31ecd0b66cd376717e0aedb14e10e511d2f8557e8e3f7693c8"
+        },
+        {
+          "path": "output/cache/tiingo/TSLA_ohlcv.parquet",
+          "sha256": "9f35da2a256dab6afb6cb5a01aebe8dd9eb3e4dd338a92a1ec4b90e4592842da"
+        },
+        {
+          "path": "output/cache/tiingo/UNH_ohlcv.parquet",
+          "sha256": "7049fdd49d9b8a175de54c2b815be54544b81a299711c312a49c3adebc949bca"
+        },
+        {
+          "path": "output/cache/tiingo/V_ohlcv.parquet",
+          "sha256": "471c13d12e2d3c28e5fdc944281d71714a3792de8fa80a8c75300a53d6503d7b"
+        },
+        {
+          "path": "output/cache/tiingo/WMT_ohlcv.parquet",
+          "sha256": "76006accb6fd833f784c4f1fa1f17c1ae2d16e783389095118aefe017ba729e2"
+        },
+        {
+          "path": "output/cache/tiingo/XOM_ohlcv.parquet",
+          "sha256": "dce251a2bed1e3c6ba82264d89366421e0f5aca8f4b1a94ca8120246257e017b"
+        }
+      ],
+      "signal_snapshot": {
+        "path": "output/expert_states/track_a_signal_events.parquet",
+        "sha256": "f1f023c34b16fa57222f2a788ba2d55c83c9f4b63ed3ac134c3b90fc2a6e11cb"
+      },
+      "historical_replays": [
+        {
+          "feature_as_of": "2022-01-03T21:00:00+00:00",
+          "mature_records": 40298,
+          "future_records_returned": 0
+        },
+        {
+          "feature_as_of": "2025-01-02T21:00:00+00:00",
+          "mature_records": 63968,
+          "future_records_returned": 0
+        },
+        {
+          "feature_as_of": "2026-01-02T21:00:00+00:00",
+          "mature_records": 71828,
+          "future_records_returned": 0
+        }
+      ],
+      "news_provenance": "not_used"
+    },
+    "track_b": {
+      "feature_as_of": "2026-09-11T20:00:00+00:00",
+      "horizon_trading_days": 5,
+      "selected_experts": [
+        "fundamental",
+        "news",
+        "technical"
+      ],
+      "input_signal_rows": 60240,
+      "excluded_news_rows": 0,
+      "funnel": {
+        "candidates": 60240,
+        "unavailable": 38997,
+        "immature": 40,
+        "missing_price": 0,
+        "matured": 21203
+      },
+      "append_summary": {
+        "appended": 21203,
+        "skipped": 0
+      },
+      "counts_by_expert": {
+        "fundamental": 968,
+        "news": 587,
+        "technical": 19648
+      },
+      "counts_by_signal": {
+        "-1": 7803,
+        "0": 61,
+        "1": 13339
+      },
+      "neutral_direction_labels": 0,
+      "max_outcome_available_at": "2026-09-11T20:00:00+00:00",
+      "price_snapshot_id": "5abf5bd912884a49c04f02151ac4290d882df562143cd91d1611b29262bb24c4",
+      "price_inputs": [
+        {
+          "path": "output/cache/tiingo/AAPL_ohlcv.parquet",
+          "sha256": "a3ea6d66ce98e2e40fb974e04288de07ec424ea61f51abe9db12eabf9c1561b9"
+        },
+        {
+          "path": "output/cache/tiingo/AMZN_ohlcv.parquet",
+          "sha256": "a685c52f1b4adc47018b279e77dc4801d8d030a708c1c234ac71f4c9082e2990"
+        },
+        {
+          "path": "output/cache/tiingo/BA_ohlcv.parquet",
+          "sha256": "1b9f878b61c7c0ddd42d03ff06e62556cb917af7ab407e8e7c32342b63b42ceb"
+        },
+        {
+          "path": "output/cache/tiingo/JNJ_ohlcv.parquet",
+          "sha256": "4f9b86eedd5f0411321ec775e360e91f5db459eeae3279fe9a5941ce7a8a5070"
+        },
+        {
+          "path": "output/cache/tiingo/META_ohlcv.parquet",
+          "sha256": "00fe64bc600bb0e12191fafe12968ba834fc23c78a12af92c27a8553938cd387"
+        },
+        {
+          "path": "output/cache/tiingo/NFLX_ohlcv.parquet",
+          "sha256": "fb891f0daf05ba5e875b1a9f10ca9a26f6b36862dcaaa55a795c3362ea290944"
+        },
+        {
+          "path": "output/cache/tiingo/TSLA_ohlcv.parquet",
+          "sha256": "9f35da2a256dab6afb6cb5a01aebe8dd9eb3e4dd338a92a1ec4b90e4592842da"
+        },
+        {
+          "path": "output/cache/tiingo/WMT_ohlcv.parquet",
+          "sha256": "76006accb6fd833f784c4f1fa1f17c1ae2d16e783389095118aefe017ba729e2"
+        }
+      ],
+      "signal_snapshot": {
+        "path": "output/expert_states/track_b_signal_events.parquet",
+        "sha256": "3344ff42b1623613fa448f8aa778bffced1d8000ed841adf4fb0dd910846e7a2"
+      },
+      "historical_replays": [
+        {
+          "feature_as_of": "2022-01-03T21:00:00+00:00",
+          "mature_records": 10752,
+          "future_records_returned": 0
+        },
+        {
+          "feature_as_of": "2025-01-02T21:00:00+00:00",
+          "mature_records": 17064,
+          "future_records_returned": 0
+        },
+        {
+          "feature_as_of": "2026-01-02T21:00:00+00:00",
+          "mature_records": 19740,
+          "future_records_returned": 0
+        }
+      ],
+      "news_provenance": "legacy_date_level_only; restricted mechanism audit"
+    }
+  },
+  "outputs": [
+    {
+      "path": "output/credit_ledger/v1/track_a.jsonl",
+      "sha256": "429824948c41780ddcb6408e78cc0f7d15cf30c075b9b8a4c6cdefbaa9275244",
+      "bytes": 100220969
+    },
+    {
+      "path": "output/credit_ledger/v1/track_a_spot_checks.csv",
+      "sha256": "dab1fe5a4632d92717b8b47c87516ca547312248ef14d20c49c3d0daaae40914",
+      "bytes": 3510
+    },
+    {
+      "path": "output/credit_ledger/v1/track_b.jsonl",
+      "sha256": "dd21c78bafbea125d581339479f118fc625de2ea55e7ce2522b71ea8fec15e74",
+      "bytes": 27446003
+    },
+    {
+      "path": "output/credit_ledger/v1/track_b_spot_checks.csv",
+      "sha256": "97f00779b390d2a1c25c24d20288b752318a6d6a11f72facf5551910355ad484",
+      "bytes": 3517
+    }
+  ],
+  "directional_credit": "signal * (exit_close / next_open - 1); gross diagnostic, not portfolio PnL",
+  "maturity_rule": "max(outcome_end_at, entry_price_available_at, exit_price_available_at) <= current feature_as_of",
+  "market_known_at_assumption": "existing Gate 1/2 daily-bar close visibility; vendor revisions are not historical-vintage PIT",
+  "dynamic_weight_implemented": false,
+  "ai_safety_integrated": false
+}

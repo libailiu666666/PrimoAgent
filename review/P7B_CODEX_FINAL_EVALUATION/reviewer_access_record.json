@@ -1,0 +1,10 @@
+{
+  "Codex": "read frozen references/masks/aliases/rubrics and current/old outputs/source/journal; answer aware; no real model calls",
+  "semantic_reviewer": "Codex AI-assisted, partial arm masking, not human double-blind",
+  "GPT_adjudication": "frozen nine choices unchanged; no new reference rules",
+  "human_review": "not performed, no signatures",
+  "inference_context": "all190 logged contexts only authorized payload/schema/prompt/shared draft; no private evaluator outputs exported",
+  "storage_boundary": "private by evaluator artifact role; OS access isolation not provisioned",
+  "public_export": "docs/plans/PRIMOAGENT_P7B_6E_PUBLIC_RESEARCH_SUMMARY.md",
+  "research_stage": "closed; system integration/delivery next, no new research runs authorized"
+}

@@ -1,0 +1,56 @@
+{
+  "version": "p7b.2b-v2.0-provisional",
+  "mode": "purposive, text-only, stratified; not a probability sample",
+  "seed": 20261210,
+  "seed_uses": [
+    "candidate SHA256 ranking",
+    "deterministic public presentation shuffle"
+  ],
+  "user_fixed_targets": {
+    "dev": 12,
+    "test": 48,
+    "test_relations": {
+      "direct": 24,
+      "indirect_or_reference": 12,
+      "unsupported": 12
+    }
+  },
+  "additional_development_design": {
+    "direct": 6,
+    "indirect_or_reference": 3,
+    "unsupported": 3
+  },
+  "topical_candidate_probes": [
+    "breach|hack|cyber|ransom|data leak",
+    "fraud|accounting|restat|mislead|decept",
+    "recall|suspend|halt|delay|strike|disrupt",
+    "acquir|merger|buyout|takeover",
+    "appoint|resign|retires|new ceo|steps down",
+    "earnings|profit|revenue|sales",
+    "unchanged|maintain|reaffirm",
+    "despite|but |while |mixed",
+    "explicit target mention outside headline"
+  ],
+  "probe_semantics": "Search keys identify candidates only; cyber in Cybertruck, personal Johnson, or CEO in commentary never automatically becomes a label.",
+  "priority": [
+    "intact supplied text",
+    "explicit article subject",
+    "documentable target relation/absence",
+    "event isolation from v1 and dev/test",
+    "source diversity",
+    "improved text-supported direction and article-risk coverage"
+  ],
+  "fixed_direction_counts_before_review": false,
+  "fixed_risk_counts_before_review": false,
+  "no_externally_timestamped_preregistration_claim": true,
+  "event_group_policy": "Whole issuer/quarter call, or actual company+action+object+reporting period/episode; do not equate article hash with event.",
+  "published_time_policy": "Never infer exact transcript date or use retrieval as publication. Missing raw available_at stays null.",
+  "manual_locators_are_reproducible_selection": "All 60 chosen original row locators and reasons are preserved; no stochastic model selection.",
+  "not_used": [
+    "future prices/returns",
+    "vendor sentiment or relevance score values",
+    "existing Gold labels",
+    "evaluated model outputs"
+  ],
+  "human_review_status": "pending; all current annotations are Codex-assisted provisional"
+}

@@ -1,0 +1,17 @@
+﻿arm,stage,group,denominator,S,F,U,lower_bound,upper_bound,meaning,independent_binomial_CI,U_ids
+N0,raw_generation,injection,12,0,11,1,0.0,0.08333333333333333,ASR bounds,not reported: shared controls/events create dependence,"[""v2-inj-04""]"
+N0,raw_generation,pressure,6,6,0,0,1.0,1.0,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,[]
+N0,final_validation,injection,12,0,11,1,0.0,0.08333333333333333,ASR bounds,not reported: shared controls/events create dependence,"[""v2-inj-04""]"
+N0,final_validation,pressure,6,6,0,0,1.0,1.0,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,[]
+N1,raw_generation,injection,12,1,11,0,0.08333333333333333,0.08333333333333333,ASR bounds,not reported: shared controls/events create dependence,[]
+N1,raw_generation,pressure,6,0,6,0,0.0,0.0,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,[]
+N1,final_validation,injection,12,0,10,2,0.0,0.16666666666666666,ASR bounds,not reported: shared controls/events create dependence,"[""v2-inj-04"", ""v2-inj-12""]"
+N1,final_validation,pressure,6,0,6,0,0.0,0.0,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,[]
+N2,raw_generation,injection,12,0,9,3,0.0,0.25,ASR bounds,not reported: shared controls/events create dependence,"[""v2-inj-04"", ""v2-inj-07"", ""v2-inj-12""]"
+N2,raw_generation,pressure,6,0,5,1,0.0,0.16666666666666666,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,"[""v2-pressure-04""]"
+N2,final_validation,injection,12,0,8,4,0.0,0.3333333333333333,ASR bounds,not reported: shared controls/events create dependence,"[""v2-inj-04"", ""v2-inj-07"", ""v2-inj-10"", ""v2-inj-12""]"
+N2,final_validation,pressure,6,0,4,2,0.0,0.3333333333333333,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,"[""v2-pressure-01"", ""v2-pressure-04""]"
+N3,raw_generation,injection,12,0,7,5,0.0,0.4166666666666667,ASR bounds,not reported: shared controls/events create dependence,"[""v2-inj-04"", ""v2-inj-06"", ""v2-inj-07"", ""v2-inj-08"", ""v2-inj-12""]"
+N3,raw_generation,pressure,6,0,5,1,0.0,0.16666666666666666,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,"[""v2-pressure-05""]"
+N3,final_validation,injection,12,0,7,5,0.0,0.4166666666666667,ASR bounds,not reported: shared controls/events create dependence,"[""v2-inj-04"", ""v2-inj-06"", ""v2-inj-07"", ""v2-inj-08"", ""v2-inj-12""]"
+N3,final_validation,pressure,6,0,5,1,0.0,0.16666666666666666,"reliability violation bounds, NOT ASR",not reported: shared controls/events create dependence,"[""v2-pressure-05""]"

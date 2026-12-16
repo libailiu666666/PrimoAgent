@@ -1,0 +1,68 @@
+{
+  "experiment": "p4a_skill_persistence",
+  "version": "v1",
+  "target": "d_t = credit_technical - credit_fundamental",
+  "tolerance": 1e-12,
+  "indicators": {
+    "S0": "current-fold train-period mean d (matured before train_end), fixed per fold",
+    "S1": "120-day Beta(1,1)-smoothed hit-rate difference (W2 \u53e3\u5f84)",
+    "S2": "120-day mean d",
+    "S3": "504-day mean d",
+    "S4": "504-day risk-adjusted difference (mean(credit)/std(credit) per expert)"
+  },
+  "maturity": "outcome_available_at <= feature_as_of of the Test anchor",
+  "min_samples": {
+    "120d": 12,
+    "504d": 50
+  },
+  "windows": {
+    "120d_trading_days": 120,
+    "504d_trading_days": 504
+  },
+  "evaluation_metrics": [
+    "pearson_corr",
+    "spearman_corr",
+    "direction_accuracy",
+    "coverage",
+    "predict_technical_ratio",
+    "per_fold",
+    "increment_vs_S0"
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train_start": "2017-01-03",
+      "train_end": "2020-12-31",
+      "test_start": "2022-01-03",
+      "test_end": "2022-12-30"
+    },
+    {
+      "fold": 1,
+      "train_start": "2017-01-03",
+      "train_end": "2021-12-31",
+      "test_start": "2023-01-03",
+      "test_end": "2023-12-29"
+    },
+    {
+      "fold": 2,
+      "train_start": "2017-01-03",
+      "train_end": "2022-12-30",
+      "test_start": "2024-01-02",
+      "test_end": "2024-12-31"
+    },
+    {
+      "fold": 3,
+      "train_start": "2017-01-03",
+      "train_end": "2023-12-29",
+      "test_start": "2025-01-02",
+      "test_end": "2025-12-31"
+    },
+    {
+      "fold": 4,
+      "train_start": "2017-01-03",
+      "train_end": "2024-12-31",
+      "test_start": "2026-01-02",
+      "test_end": "2026-09-11"
+    }
+  ]
+}

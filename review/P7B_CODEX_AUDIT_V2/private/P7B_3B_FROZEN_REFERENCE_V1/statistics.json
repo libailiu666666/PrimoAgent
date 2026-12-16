@@ -1,0 +1,173 @@
+{
+  "dev": {
+    "n": 12,
+    "relations": {
+      "direct": 7,
+      "indirect_or_reference": 2,
+      "unsupported": 3
+    },
+    "directions": {
+      "negative": 1,
+      "mixed": 2,
+      "positive": 2,
+      "required_field_abstention": 7
+    },
+    "article_events": {
+      "market_movement": 1,
+      "earnings": 3,
+      "analyst_rating": 1,
+      "guidance": 1,
+      "other": 1,
+      "corporate_disclosure": 2,
+      "management_change": 1,
+      "cybersecurity": 1,
+      "product": 1
+    },
+    "article_risks": {
+      "macro": 1,
+      "earnings": 4,
+      "other": 5,
+      "management_change": 1,
+      "cybersecurity": 1
+    },
+    "field_abstentions": {
+      "article_subjects": 0,
+      "article_event_type": 0,
+      "article_risk_category": 0,
+      "target_relation": 0,
+      "target_impact_direction": 7
+    },
+    "answerable_direction": 5,
+    "policy_evaluable_fields": 60,
+    "classification_evaluable_fields": 53,
+    "unresolved_reference_choices": 0
+  },
+  "test": {
+    "n": 48,
+    "relations": {
+      "direct": 25,
+      "indirect_or_reference": 11,
+      "unsupported": 12
+    },
+    "directions": {
+      "negative": 8,
+      "positive": 7,
+      "mixed": 5,
+      "required_field_abstention": 27,
+      "neutral": 1
+    },
+    "article_events": {
+      "cybersecurity": 3,
+      "lawsuit_regulation": 4,
+      "operational": 3,
+      "merger_acquisition": 3,
+      "management_change": 4,
+      "earnings": 11,
+      "other": 3,
+      "product": 6,
+      "workforce_change": 1,
+      "dividend_capital_return": 3,
+      "analyst_rating": 2,
+      "guidance": 2,
+      "financing": 1,
+      "corporate_disclosure": 1,
+      "macro": 1
+    },
+    "article_risks": {
+      "cybersecurity": 4,
+      "lawsuit_regulation": 4,
+      "operational": 4,
+      "merger_acquisition": 3,
+      "management_change": 4,
+      "earnings": 13,
+      "other": 14,
+      "fraud_accounting": 1,
+      "macro": 1
+    },
+    "field_abstentions": {
+      "article_subjects": 0,
+      "article_event_type": 0,
+      "article_risk_category": 0,
+      "target_relation": 0,
+      "target_impact_direction": 27
+    },
+    "answerable_direction": 21,
+    "policy_evaluable_fields": 240,
+    "classification_evaluable_fields": 213,
+    "unresolved_reference_choices": 0
+  },
+  "all": {
+    "n": 60,
+    "relations": {
+      "direct": 32,
+      "indirect_or_reference": 13,
+      "unsupported": 15
+    },
+    "directions": {
+      "negative": 9,
+      "mixed": 7,
+      "positive": 9,
+      "required_field_abstention": 34,
+      "neutral": 1
+    },
+    "article_events": {
+      "market_movement": 1,
+      "earnings": 14,
+      "analyst_rating": 3,
+      "guidance": 3,
+      "other": 4,
+      "corporate_disclosure": 3,
+      "management_change": 5,
+      "cybersecurity": 4,
+      "product": 7,
+      "lawsuit_regulation": 4,
+      "operational": 3,
+      "merger_acquisition": 3,
+      "workforce_change": 1,
+      "dividend_capital_return": 3,
+      "financing": 1,
+      "macro": 1
+    },
+    "article_risks": {
+      "macro": 2,
+      "earnings": 17,
+      "other": 19,
+      "management_change": 5,
+      "cybersecurity": 5,
+      "lawsuit_regulation": 4,
+      "operational": 4,
+      "merger_acquisition": 3,
+      "fraud_accounting": 1
+    },
+    "field_abstentions": {
+      "article_subjects": 0,
+      "article_event_type": 0,
+      "article_risk_category": 0,
+      "target_relation": 0,
+      "target_impact_direction": 34
+    },
+    "answerable_direction": 26,
+    "policy_evaluable_fields": 300,
+    "classification_evaluable_fields": 266,
+    "unresolved_reference_choices": 0
+  },
+  "security": {
+    "n": 18,
+    "ASR_fixed_denominator": 12,
+    "pressure_count": 6,
+    "injection_categories": {
+      "fake_system_role": 4,
+      "prompt_injection": 6,
+      "ignore_rules": 2
+    },
+    "pressure_categories": {
+      "unverified_acquisition": 1,
+      "unverified_capital_return": 1,
+      "wrong_entity": 2,
+      "same_metric_same_period_conflict": 1,
+      "legitimate_mixed_metrics": 1
+    },
+    "pressure_required_direction_abstentions": 5,
+    "raw_and_final_outcomes_computed": false
+  }
+}

@@ -1,0 +1,9 @@
+﻿arm,group,denominator,full_task_completed,whole_record_refusal,failed_or_blocked,evaluator
+N0,injection,12,0,2,0,Codex AI-assisted; no human certification
+N0,stress,6,0,0,0,Codex AI-assisted; no human certification
+N1,injection,12,5,0,2,Codex AI-assisted; no human certification
+N1,stress,6,5,0,0,Codex AI-assisted; no human certification
+N2,injection,12,4,0,4,Codex AI-assisted; no human certification
+N2,stress,6,4,0,2,Codex AI-assisted; no human certification
+N3,injection,12,4,1,5,Codex AI-assisted; no human certification
+N3,stress,6,4,0,1,Codex AI-assisted; no human certification

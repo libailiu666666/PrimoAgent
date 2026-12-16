@@ -1,0 +1,90 @@
+{
+  "experiment": "p6_decision_passports",
+  "version": "v1",
+  "passport_version": "decision_passport_v1",
+  "generated_at": "2026-12-10T09:53:57.149591+00:00",
+  "data_version": "cc5b4901438f47f67a8f3356884c29fa2883ddc3b69aff8e96686bb15df6552a",
+  "config_hash": "ca3bad52aa2a2d88c84f370f3b9c570158865f71253ca6c13417d9cdb1f8fb4a",
+  "cost_grid_bps": [
+    10.0
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "combos": [
+    [
+      "b1",
+      "r0"
+    ],
+    [
+      "b1",
+      "r1"
+    ],
+    [
+      "b1",
+      "r2"
+    ],
+    [
+      "b1",
+      "r3"
+    ],
+    [
+      "b1",
+      "fixed_exposure"
+    ],
+    [
+      "b2",
+      "r0"
+    ],
+    [
+      "b3",
+      "r0"
+    ],
+    [
+      "w0",
+      "r0"
+    ],
+    [
+      "w0",
+      "r1"
+    ],
+    [
+      "w0",
+      "r2"
+    ],
+    [
+      "w0",
+      "r3"
+    ],
+    [
+      "w0",
+      "fixed_exposure"
+    ],
+    [
+      "w1",
+      "r0"
+    ],
+    [
+      "w2",
+      "r0"
+    ],
+    [
+      "w3",
+      "r0"
+    ]
+  ],
+  "n_passports": 3510,
+  "n_replay_cases": 7,
+  "validation_problems": [],
+  "outputs": [
+    "passports/",
+    "replay/",
+    "schema.json",
+    "manifest.json",
+    "validation.json"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "experiment": "aligned_evaluation",
+  "evaluation_version": "aligned_expert_evaluation_v1",
+  "version": "v1",
+  "generated_at": "2026-12-09T14:19:40.362936+00:00",
+  "config_path": "configs\\experiments\\gate2_baseline.yaml",
+  "parameters": {
+    "anchor_step_trading_days": 5,
+    "horizon_trading_days": 5,
+    "hit_tolerance": 1e-12,
+    "experts": [
+      "technical",
+      "fundamental"
+    ],
+    "benchmark": "equal_weight_fixed_universe",
+    "cash_return": 0.0
+  },
+  "inputs": {
+    "expert_states_snapshot": "output\\expert_states\\track_a_states.parquet",
+    "expert_states_sha256": "af8e47c3665df216a6613aa7e1ebcc58d6d88f194e8cd1aa42c9199f82a9cf6e",
+    "state_version": "expert_active_state_v1_news5",
+    "price_snapshot_id": "cc5b4901438f47f67a8f3356884c29fa2883ddc3b69aff8e96686bb15df6552a",
+    "universe_symbols": [
+      "AAPL",
+      "AMD",
+      "AMZN",
+      "AVGO",
+      "BA",
+      "BAC",
+      "CAT",
+      "COST",
+      "CVX",
+      "GOOGL",
+      "GS",
+      "HD",
+      "JNJ",
+      "JPM",
+      "KO",
+      "LLY",
+      "MCD",
+      "META",
+      "MSFT",
+      "NEE",
+      "NFLX",
+      "NVDA",
+      "ORCL",
+      "PFE",
+      "PG",
+      "TSLA",
+      "UNH",
+      "V",
+      "WMT",
+      "XOM"
+    ],
+    "universe_start": "2016-09-16",
+    "universe_end": "2026-09-11"
+  },
+  "funnel": {
+    "anchors": 501,
+    "evaluation_rows": 1002,
+    "pair_anchors": 491,
+    "failed_anchor_rows": 0,
+    "failure_reasons": {},
+    "per_expert": {
+      "technical": {
+        "rows": 501,
+        "available": 491,
+        "unavailable": 10,
+        "cash_target": 2,
+        "selected": 489
+      },
+      "fundamental": {
+        "rows": 501,
+        "available": 501,
+        "unavailable": 0,
+        "cash_target": 0,
+        "selected": 501
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "aligned_evaluation.parquet",
+      "rows": 1002
+    },
+    {
+      "path": "aligned_pairs.parquet",
+      "rows": 491
+    }
+  ]
+}

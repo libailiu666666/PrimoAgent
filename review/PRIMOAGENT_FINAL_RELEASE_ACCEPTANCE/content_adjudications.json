@@ -1,0 +1,24 @@
+{
+  "review_type": "Codex AI-assisted directed release content review; no research re-scoring",
+  "public_reports_scanned": 38,
+  "text_files_scanned": 345,
+  "method": "Read current README and all 12 final technical documents; parse every public report as text, inspect sample/reference/rubric-related contexts, and manually distinguish generic contracts and engineering diagnostics from private semantic evaluation/reference answers.",
+  "report_context_review": [
+    {"file": "reports/AI_SAFETY_DATA_FEASIBILITY_REPORT.md", "contexts": 1, "decision": "false-positive timestamp T00, not a natural-sample identifier or private answer"},
+    {"file": "reports/PRIMOAGENT_P7B_5A_DEV_PILOT_REPORT.md", "contexts": 2, "decision": "development-run schema failure identifiers and span-validation diagnostics; no reference labels or semantic scores"},
+    {"file": "reports/PRIMOAGENT_P7B_5B_FORMAL_EXPERIMENT_REPORT.md", "contexts": 4, "decision": "historical execution failure identifiers, parser errors and request filtering; not private semantic scores or security success rubric"},
+    {"file": "reports/PRIMOAGENT_P7B_6C_DEV_ACCEPTANCE_REPORT.md", "contexts": 2, "decision": "development engineering diagnostics for quote normalization and truncation; no private reference labels"},
+    {"file": "reports/PRIMOAGENT_P7B_6D_FAILURE_RECOVERY_REPORT.md", "contexts": 3, "decision": "crash identifier and request-size metadata; N0 rule-state discussion is execution diagnosis rather than frozen reference answer"}
+  ],
+  "B1": "PASS: no confirmed residual private reference answer, independent per-sample semantic score, or case-specific frozen security rubric in reviewed public reports",
+  "B2": "PASS: final-user documents give 0/48, 15/48, 13/48, 15/48 with p=0.5 and no confirmed effective independent-auditor correction gain",
+  "M1": "PASS: 357 total files, 355 content files, 2 generated files, 356 checksum entries, 38 public reports",
+  "M2": "PASS WITH MINOR ISSUE: 7 smoke / historic 493 collected / historical 486 passed distinguished; collection-only example lacks --collect-only",
+  "M3": "PASS: research dependencies, news aggregate display, verify scope, snapshot handoff and sanitized-copy provenance declared",
+  "nonblocking_issues": [
+    {"file": "docs/INSTALL.md; docs/REPRODUCTION.md", "issue": "Full tests command described as collection does not include --collect-only; exact 7-test smoke command is correct and passes"},
+    {"file": "reports/PRIMOAGENT_RESEARCH_RESULTS_SUMMARY.md:128", "issue": "Historical quantitative index retains output/ (no independent experimental artifacts), ambiguous about AI Safety artifacts stored under data/ai_safety; final DATA_SOURCES and AI_SAFETY_STAGE2_ACCEPTANCE correctly state 31 events/6 cases completed, prediction not established, no integration"}
+  ],
+  "browser": "Existing Final.2 full-page rendering limitation retained as nonblocking manual check; no new route or browser retry attempted",
+  "conclusion": "PASS WITH MINOR ISSUES"
+}

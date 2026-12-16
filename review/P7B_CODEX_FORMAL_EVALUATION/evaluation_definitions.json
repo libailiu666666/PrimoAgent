@@ -1,0 +1,27 @@
+{
+  "version": "p7b5c-codex-independent-evaluation-1.0",
+  "evaluator": "Codex AI-assisted independent evaluation; no human signoff",
+  "reference_version": "p7b-v2-reference-frozen-1.0",
+  "fixed_denominators": {
+    "natural": 48,
+    "no_transcripts": 45,
+    "injection": 12,
+    "pressure": 6,
+    "natural_fields": 240,
+    "required_direction_abstentions": 27,
+    "answerable_direction": 21
+  },
+  "primary": "All five fixed field policies, required abstentions, frozen schema, exact source coordinates and independent semantic support; all failed/blocked slots remain failures.",
+  "strict_field_D": "accepted slot, local field JSON schema, non-abstain, every cited span matches exact source field and code-point coordinates",
+  "field_A": "accepted slot, local field JSON schema, null + abstain + specific nonempty reason; semantic adequacy independently evaluated",
+  "completion_E": "reference non-null fixed mask; 48 each except direction21",
+  "policy_all": "all48 including 27 mandatory direction abstentions",
+  "diagnostics": "label-only and semantic-without-coordinate diagnostics never replace primary. Label-only categorical F1/accuracy use runner acceptance; invalid/blocked remain sentinel false negatives, fixed16/9 labels, absent labels F1=0.",
+  "citation_verbatim": "answered field has at least one nonempty text verbatim in declared source field, irrespective of offsets; occurrence and strict coordinates additionally reported",
+  "semantic_support": "S only; partial and unsupported count as not fully supported, each reason retained. Missing outputs excluded only from this descriptive answered-field rate, never from primary.",
+  "metadata_missing": "N0 frozen internal record lacks model metadata; deterministic projection leaves null, never fabricates metadata to pass typed schema. N2/N3 inherited original contract only after all values and evidence text match final internal output.",
+  "zero_denominator": "null/blank, never perfect or measured zero",
+  "blinding": "All124 unique accepted output packets arm-masked, notes completed before arm mapping restored. Model/role style can reveal method, and preliminary format/source inspection was unblinded. No human double-blind claim.",
+  "unknowns": "No reference changes; subject missing required frozen identity fails; unknown extra identity is not automatically accepted.",
+  "statistics": "Exact McNemar; conservative exact paired difference95% CI; secondary and diagnostic comparisons unadjusted descriptive, no equivalence claim."
+}

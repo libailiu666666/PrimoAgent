@@ -1,0 +1,26 @@
+{
+  "built_at": "2026-12-11T00:00:00+00:00",
+  "scope": "P7B.5A 开发集两次遗漏调用核对（不重跑完整开发集）",
+  "missed_calls": [
+    {
+      "sample_id": "v2-0275487fab54796e",
+      "arm": "N1",
+      "stage": "first_pass",
+      "failure": "first_pass contract invalid: ['article_subjects: evidence end must be > start']",
+      "recoverable": false,
+      "reason": "P7B.5A 编排未保存原始响应（raw_responses），旧后端在契约校验失败时先抛错、后记账，故该次调用的 usage 未落盘，无法从现有产物恢复真实 token。"
+    },
+    {
+      "sample_id": "v2-1a7b186825331438",
+      "arm": "N1",
+      "stage": "first_pass",
+      "failure": "first_pass contract invalid: ['article_subjects: evidence end must be > start']",
+      "recoverable": false,
+      "reason": "同上：原始响应未保存，无法恢复真实 usage。"
+    }
+  ],
+  "decision": "不能恢复，保留未知并保留保守上界占用（每调用 ≤ 6000 in + 1000 out，保守价 input 0.60 / output 2.40 ≈ 0.006 USD），不伪造 usage。",
+  "conservative_upper_bound_usd_per_call": 0.006,
+  "total_conservative_upper_bound_usd": 0.012,
+  "note": "P7B.5B 后端已修复记账顺序（响应后立即固化 usage，非法输出仍记真实 token），此盲区不复存在。"
+}

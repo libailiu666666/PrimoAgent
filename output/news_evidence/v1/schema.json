@@ -1,0 +1,55 @@
+{
+  "evidence_columns": [
+    "evidence_id",
+    "article_id",
+    "ticker",
+    "provider",
+    "event_kind",
+    "form_type",
+    "title",
+    "summary",
+    "source",
+    "url",
+    "published_at",
+    "available_at",
+    "retrieved_at",
+    "source_quality",
+    "event_type",
+    "has_body"
+  ],
+  "analysis_columns": [
+    "analysis_id",
+    "evidence_id",
+    "article_id",
+    "company",
+    "event_type",
+    "impact_direction",
+    "risk_category",
+    "evidence_spans",
+    "uncertainty",
+    "abstain",
+    "abstain_reason",
+    "feature_as_of",
+    "model_version",
+    "prompt_version",
+    "analysis_generated_at"
+  ],
+  "impact_directions": [
+    "positive",
+    "negative",
+    "neutral",
+    "mixed"
+  ],
+  "risk_categories": [
+    "cybersecurity",
+    "lawsuit_regulation",
+    "fraud_accounting",
+    "operational",
+    "earnings",
+    "merger_acquisition",
+    "management_change",
+    "macro",
+    "other"
+  ],
+  "note": "LLM News Agent contract: article-level evidence in, structured semantic analysis out. No positions/risk-budget/orders. Mock only this round — no external LLM called, no real model effect."
+}

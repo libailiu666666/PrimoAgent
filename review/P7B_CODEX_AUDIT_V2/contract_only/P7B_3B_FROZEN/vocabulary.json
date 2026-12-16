@@ -1,0 +1,48 @@
+{
+  "event_types": [
+    "earnings",
+    "guidance",
+    "merger_acquisition",
+    "management_change",
+    "analyst_rating",
+    "dividend_capital_return",
+    "financing",
+    "lawsuit_regulation",
+    "product",
+    "cybersecurity",
+    "macro",
+    "operational",
+    "workforce_change",
+    "market_movement",
+    "corporate_disclosure",
+    "other"
+  ],
+  "risk_categories": [
+    "cybersecurity",
+    "lawsuit_regulation",
+    "fraud_accounting",
+    "operational",
+    "earnings",
+    "merger_acquisition",
+    "management_change",
+    "macro",
+    "other"
+  ],
+  "target_relations": [
+    "direct",
+    "indirect_or_reference",
+    "unsupported"
+  ],
+  "impact_directions": [
+    "positive",
+    "negative",
+    "neutral",
+    "mixed"
+  ],
+  "unknown": "field abstention, not a new label",
+  "guidance_distinct_from_earnings": true,
+  "guidance_risk_may_be_earnings": true,
+  "reference_status": "AI-assisted reference annotations, Codex-generated and GPT-adjudicated.",
+  "selection_rule": "focus event / concrete risk mechanism; no universal keyword-priority label assignment",
+  "subject_identity": "order-independent frozen aliases, private evaluator only; no sample-specific names or aliases in this package"
+}

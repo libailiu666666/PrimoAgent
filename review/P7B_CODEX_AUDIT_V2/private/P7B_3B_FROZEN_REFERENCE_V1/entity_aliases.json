@@ -1,0 +1,524 @@
+{
+  "version": "p7b-v2-subject-aliases-1.0",
+  "frozen": true,
+  "access": "private evaluator only; do not export dataset-specific alias list to inference",
+  "normalization": "HTML-unescape, Unicode NFKC, casefold, & -> and, retain alphanumeric characters; exact lookup only",
+  "not_allowed": [
+    "substring identity matching",
+    "fuzzy identity matching",
+    "equating target ticker with every mentioned company",
+    "post-output alias expansion"
+  ],
+  "no_entity_reference_set_expansion": true,
+  "entries": [
+    {
+      "entity_id": "entity-8569814637a2c9aa",
+      "canonical_label": "Acadia Pharmaceuticals",
+      "aliases": [
+        "Acadia Pharmaceuticals"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-49d2dc07acd9eff5",
+      "canonical_label": "Amazon",
+      "aliases": [
+        "AMZN",
+        "Amazon",
+        "Amazon.com",
+        "Amazon.com Inc.",
+        "亚马逊"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-f223faa96f229162",
+      "canonical_label": "Apple",
+      "aliases": [
+        "AAPL",
+        "Apple",
+        "Apple Inc.",
+        "苹果"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-045902e4ef00a1bb",
+      "canonical_label": "Applied Therapeutics",
+      "aliases": [
+        "Applied Therapeutics"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-328403314febf993",
+      "canonical_label": "Aptiv",
+      "aliases": [
+        "Aptiv"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-45bf4b642fad238c",
+      "canonical_label": "Archer Aviation",
+      "aliases": [
+        "Archer Aviation",
+        "Archer Aviation Inc."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-e4198781aa427508",
+      "canonical_label": "Arm China",
+      "aliases": [
+        "Arm China"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-b7cce83f086265ec",
+      "canonical_label": "Astronics Corp.",
+      "aliases": [
+        "Astronics",
+        "Astronics Corp.",
+        "Astronics Corporation"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-de6fbe859c30beac",
+      "canonical_label": "BYD",
+      "aliases": [
+        "BYD"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-eadbcaafb553c4ac",
+      "canonical_label": "Beyond Meat",
+      "aliases": [
+        "Beyond Meat"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-8622dc1c5000931d",
+      "canonical_label": "Boeing",
+      "aliases": [
+        "BA",
+        "Boeing",
+        "Boeing Company",
+        "The Boeing Company",
+        "波音"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-512fd3c6042cd1d9",
+      "canonical_label": "Box",
+      "aliases": [
+        "Box"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-caf79e01972c0c76",
+      "canonical_label": "Broadcom",
+      "aliases": [
+        "AVGO",
+        "Broadcom",
+        "Broadcom Inc."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-c9143fa62a68387d",
+      "canonical_label": "Chevron",
+      "aliases": [
+        "CVX",
+        "Chevron",
+        "Chevron Corp.",
+        "Chevron Corporation",
+        "雪佛龙"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-b9cabd1afa968106",
+      "canonical_label": "Dollar Tree",
+      "aliases": [
+        "Dollar Tree"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-19ebf496237ca319",
+      "canonical_label": "Dominion Diamond Corp",
+      "aliases": [
+        "Dominion Diamond Corp",
+        "Dominion Diamond Corporation"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-75484a91f784a776",
+      "canonical_label": "Entergy",
+      "aliases": [
+        "Entergy"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-4c29de14a9cf50ef",
+      "canonical_label": "European Commission",
+      "aliases": [
+        "European Commission",
+        "欧盟委员会"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-6adce842da2588cd",
+      "canonical_label": "ExxonMobil",
+      "aliases": [
+        "Exxon Mobil",
+        "Exxon Mobil Corp.",
+        "Exxon Mobil Corporation",
+        "ExxonMobil",
+        "XOM"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-ce770667e5f9b0d8",
+      "canonical_label": "Google",
+      "aliases": [
+        "Google",
+        "Google LLC",
+        "谷歌"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-ea3adbe80e2e66ff",
+      "canonical_label": "Infosys McCamish Systems",
+      "aliases": [
+        "Infosys McCamish",
+        "Infosys McCamish Systems",
+        "Infosys' McCamish Systems"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-0bbe3cb1cff7874c",
+      "canonical_label": "Intuit",
+      "aliases": [
+        "Intuit"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-94a05775d9f11c52",
+      "canonical_label": "JPMorgan",
+      "aliases": [
+        "J.P. Morgan",
+        "JP Morgan",
+        "JPM",
+        "JPMorgan",
+        "JPMorgan Chase",
+        "JPMorgan Chase & Co."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-c19dda288f70d1cb",
+      "canonical_label": "Johnson & Johnson",
+      "aliases": [
+        "J&J",
+        "JNJ",
+        "Johnson & Johnson",
+        "Johnson & Johnson Innovative Medicine",
+        "Johnson and Johnson",
+        "强生"
+      ],
+      "granularity_note": "Company-level identity includes the explicitly named business division; independent former spin-off entities remain separate."
+    },
+    {
+      "entity_id": "entity-f571036319c18ad0",
+      "canonical_label": "Kenvue",
+      "aliases": [
+        "Kenvue"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-76579e7cedad1a7a",
+      "canonical_label": "Lockbit",
+      "aliases": [
+        "LockBit",
+        "LockBit ransomware gang",
+        "Lockbit"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-90475804ed4966a6",
+      "canonical_label": "Merck",
+      "aliases": [
+        "Merck",
+        "Merck & Co.",
+        "Merck and Co."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-4f749de7c24fe967",
+      "canonical_label": "Meta",
+      "aliases": [
+        "META",
+        "Meta",
+        "Meta Platforms",
+        "Meta Platforms Inc.",
+        "Meta Platforms, Inc."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-c7bac46904be785c",
+      "canonical_label": "Microsoft",
+      "aliases": [
+        "MSFT",
+        "Microsoft",
+        "Microsoft Corp.",
+        "Microsoft Corporation",
+        "微软"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-f09f149fa26808f8",
+      "canonical_label": "Netflix",
+      "aliases": [
+        "NFLX",
+        "Netflix",
+        "Netflix Inc.",
+        "奈飞"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-79c4355b04ad9535",
+      "canonical_label": "New Age Inds.",
+      "aliases": [
+        "New Age Inds.",
+        "New Age Industries"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-7b77c388cb440656",
+      "canonical_label": "One Medical",
+      "aliases": [
+        "One Medical"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-a8fde151fca65ff1",
+      "canonical_label": "PDD Holdings",
+      "aliases": [
+        "PDD Holdings",
+        "PDD Holdings Inc."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-977ad75fc9acd67a",
+      "canonical_label": "Pfizer",
+      "aliases": [
+        "PFE",
+        "Pfizer",
+        "Pfizer Inc.",
+        "辉瑞"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-66fa4259c6c0a234",
+      "canonical_label": "Plug Power",
+      "aliases": [
+        "Plug Power"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-8dc84196f2b6cd0b",
+      "canonical_label": "Procter & Gamble",
+      "aliases": [
+        "P&G",
+        "PG",
+        "Procter & Gamble",
+        "Procter &amp; Gamble",
+        "Procter and Gamble",
+        "宝洁"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-f8eb32c104e68973",
+      "canonical_label": "Prologis",
+      "aliases": [
+        "Prologis"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-7fa63db6b1f26a01",
+      "canonical_label": "Qurate Retail Group",
+      "aliases": [
+        "Qurate Retail Group"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-04603b750a587b53",
+      "canonical_label": "SitusAMC",
+      "aliases": [
+        "SitusAMC"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-bc72ab2cbcb638be",
+      "canonical_label": "Spirit AeroSystems",
+      "aliases": [
+        "Spirit AeroSystems"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-a10ae0090d06c750",
+      "canonical_label": "StubHub",
+      "aliases": [
+        "StubHub"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-17a721a690fb89d0",
+      "canonical_label": "Taiwan Semiconductor Manufacturing Co",
+      "aliases": [
+        "TSMC",
+        "Taiwan Semiconductor Manufacturing Co",
+        "Taiwan Semiconductor Manufacturing Company",
+        "台积电"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-95850ef2f3b9931a",
+      "canonical_label": "Takeru Kobayashi",
+      "aliases": [
+        "Takeru Kobayashi"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-978354db0c00fc78",
+      "canonical_label": "Target",
+      "aliases": [
+        "Target"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-b1e17a80baf6c816",
+      "canonical_label": "Temu",
+      "aliases": [
+        "Temu"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-f89f85382f9c9bd3",
+      "canonical_label": "Tesla",
+      "aliases": [
+        "TSLA",
+        "Tesla",
+        "Tesla Inc.",
+        "特斯拉"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-d722b1244c0090ed",
+      "canonical_label": "Twilio",
+      "aliases": [
+        "Twilio"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-239eca6bb34fe9f5",
+      "canonical_label": "U.S. Consumer Product Safety Commission",
+      "aliases": [
+        "CPSC",
+        "U.S. Consumer Product Safety Commission",
+        "US Consumer Product Safety Commission"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-a465d22aa75dc894",
+      "canonical_label": "U.S. macroeconomic indicators",
+      "aliases": [
+        "U.S. economic indicators",
+        "U.S. macroeconomic indicators",
+        "US economic indicators",
+        "US macroeconomic indicators",
+        "美国宏观经济指标"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-a305f0b8cb1ccd85",
+      "canonical_label": "UnitedHealth",
+      "aliases": [
+        "UNH",
+        "UnitedHealth",
+        "UnitedHealth Group",
+        "UnitedHealth Group Inc."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-580dff39c6c366a8",
+      "canonical_label": "Urban Edge Properties",
+      "aliases": [
+        "Urban Edge Properties",
+        "Urban Edge Properties Inc."
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-3b1cc60874e6716c",
+      "canonical_label": "V-Wave",
+      "aliases": [
+        "V-Wave"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    },
+    {
+      "entity_id": "entity-3eab285c90aa3223",
+      "canonical_label": "Walmart",
+      "aliases": [
+        "WMT",
+        "Wal-Mart",
+        "Walmart",
+        "Walmart Inc.",
+        "沃尔玛"
+      ],
+      "granularity_note": "Lexical/corporate-name identity, not parent/subsidiary or competitor inference."
+    }
+  ]
+}

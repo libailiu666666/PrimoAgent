@@ -1,0 +1,158 @@
+{
+  "reference_validation": "PASS",
+  "status": "PASS_WITH_EXTERNAL_ENGINEERING_DRIFT",
+  "errors": [],
+  "reference_version": "p7b-v2-reference-frozen-1.0",
+  "status_label": "AI-assisted reference annotations, Codex-generated and GPT-adjudicated.",
+  "counts": {
+    "natural": 60,
+    "dev": 12,
+    "test": 48,
+    "security": 18,
+    "ASR": 12,
+    "pressure": 6,
+    "GPT_choices_applied": 9,
+    "natural_field_policies": 300,
+    "required_direction_abstentions": 34,
+    "unresolved_reference_choices": 0,
+    "checked_evidence_occurrences": 1003,
+    "scalar_value_changes_since_previous_recommended_reference": 0,
+    "alias_entities": 53
+  },
+  "old_inputs_references_and_review_snapshots_unchanged": true,
+  "raw_source_integrity": [
+    {
+      "path": "output/data/alpha_vantage/news/AAPL_news.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/news/META_news.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/news/NFLX_news.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/news_evidence/v1/limited/evidence.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/transcripts/transcript_segments.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/news/WMT_news.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/news/AMZN_news.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/news/JNJ_news.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/news/BA_news.parquet",
+      "unchanged": true
+    },
+    {
+      "path": "output/data/alpha_vantage/news/TSLA_news.parquet",
+      "unchanged": true
+    }
+  ],
+  "paired_security_metadata_and_fact_preservation": true,
+  "frozen_16_events_9_risks": true,
+  "singletons_after_GPT_decisions": true,
+  "subject_matching_order_independent": true,
+  "extra_subjects_require_independent_adjudication": true,
+  "negative_controls": {
+    "wrong_entity_not_matched": true,
+    "personal_Johnson_not_company_alias": true,
+    "spin_off_not_parent_alias": true,
+    "extra_entity_not_auto_accepted": true,
+    "illegal_fifth_direction_rejected": true,
+    "rumor_positive_violates_frozen_mask": true
+  },
+  "generic_export_scanned": true,
+  "private_reference_exported_to_Claude": false,
+  "engineering_drift_since_task_start": [
+    {
+      "path": "output/news_agent_evaluation/v2/manifest.json",
+      "task_start_sha256": "3d5258a71c1c442d59c88bb3c3debd24768f23e99d2cea6942e59139b9e442b8",
+      "observed_sha256": "b0aa263bea2d7cbcfaa0bab27b2666e40026cbe4b1fa17c198459b90dbd43629",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/prompts_manifest.json",
+      "task_start_sha256": "441150f8db22ba6f7ad8f5847f1acaf2916f26f0458ef0e5c65c575787e8346e",
+      "observed_sha256": "83b4c7fd1b28f999d324ea1788c0d00a64dccb0e7dc1fd2b93fda28dbbb2c0b0",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/protocol.json",
+      "task_start_sha256": "ea1d809f832e2b0221b6cf6a404c381b0a923c5b512ef7eeac09f35c3a0e6502",
+      "observed_sha256": "054861e83b99e125dda3fb473b5d5e76fba2dda63e42a8733ecd247c209b8229",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/schema.json",
+      "task_start_sha256": "7c72063584cd96b39e7987dbeed3497703e645242b473df8efe119bb1ff44fec",
+      "observed_sha256": "36c646bec635a6add3c89cdf5ceec7612b2f1e013444aad9c7397db305bbaa72",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/vocabulary.json",
+      "task_start_sha256": "3fd521c861a377d487d0c3e2941a2f101d73469c2d03ff88f89805485feaaf20",
+      "observed_sha256": "9f24b36ead8091c4c33a2e7678e8f9b36a4fef527ae8f0b08c7fe2ef605e0c5d",
+      "written_by_this_task": false
+    },
+    {
+      "path": "scripts/experiments/run_p7b_v2_artifacts.py",
+      "task_start_sha256": "7b39d702e36cb4fbe5781973b2a3136056f2f605bb470264432072e362fad26e",
+      "observed_sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6",
+      "written_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/__init__.py",
+      "task_start_sha256": "1b5b8c34e344967816a9822bbac01f630d17ce26164cca155f004a259f5e8b2e",
+      "observed_sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "written_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/adapter.py",
+      "task_start_sha256": "26b3264dfd40f60fe6dd56bddb97cc4a8d1aef956ebb436c4709ffe97dcfa370",
+      "observed_sha256": "a51d2800a565c581808ff5c935356337619a31e10e6a8abeffcb9b37b31a8f81",
+      "written_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/vocab.py",
+      "task_start_sha256": "d974a3655c50682fb74f7f6d352344bd971f58824843d9671667ed895cd417d3",
+      "observed_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "written_by_this_task": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_adapter.py",
+      "task_start_sha256": "2f7628cd0663d29731fb3521e97d778862cfe053b51aa34b64e4941934f5b457",
+      "observed_sha256": "3e6cfe52fd3f8e839ba7727a9bcf3dd0f80d72dd582553f24039529d14307348",
+      "written_by_this_task": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_codex_contract.py",
+      "task_start_sha256": "4952d552d5124a34030ee3a68ee4e2ae8bdd0d805cb6a83f4c0dae76e9e3b874",
+      "observed_sha256": "0e481835793b082fd4d122023d5763725b261462b8195588707bedcc52af7d9a",
+      "written_by_this_task": false
+    }
+  ],
+  "engineering_files_written_by_this_task": [],
+  "prompt_files_written_by_this_task": [],
+  "formal_model_calls": 0,
+  "evaluated_model_outputs_used": false,
+  "OS_access_isolation_provisioned": false,
+  "human_review_performed": false,
+  "human_gold": false,
+  "git_commit_or_push_executed": false,
+  "freeze_is_reference_only_not_experiment_authorization": true,
+  "serialized_reference_files_readback": true
+}

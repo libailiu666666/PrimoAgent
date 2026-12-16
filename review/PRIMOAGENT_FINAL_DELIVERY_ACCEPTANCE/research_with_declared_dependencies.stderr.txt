@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\primoagent\Final2_tmp_8zdt_gyl\run_guarded.py", line 26, in <module>
+    runpy.run_path(str(root / 'primoagent.py'), run_name='__main__')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\DELL\Desktop\primoagent\Final2_tmp_8zdt_gyl\unpacked\PrimoAgent_Final_Delivery\primoagent.py", line 317, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\DELL\Desktop\primoagent\Final2_tmp_8zdt_gyl\unpacked\PrimoAgent_Final_Delivery\primoagent.py", line 313, in main
+    return args.func(args)
+           ~~~~~~~~~^^^^^^
+  File "C:\Users\DELL\Desktop\primoagent\Final2_tmp_8zdt_gyl\unpacked\PrimoAgent_Final_Delivery\primoagent.py", line 201, in cmd_research
+    research_main()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\DELL\Desktop\primoagent\Final2_tmp_8zdt_gyl\unpacked\PrimoAgent_Final_Delivery\scripts\experiments\run_research_entry.py", line 113, in main
+    ctx = load_context()
+  File "C:\Users\DELL\Desktop\primoagent\Final2_tmp_8zdt_gyl\unpacked\PrimoAgent_Final_Delivery\src\research\context.py", line 121, in load_context
+    pd.read_parquet(evaluation_dir / "aligned_evaluation.parquet")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\anaconda3\Lib\site-packages\pandas\io\parquet.py", line 669, in read_parquet
+    return impl.read(
+           ~~~~~~~~~^
+        path,
+        ^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\DELL\anaconda3\Lib\site-packages\pandas\io\parquet.py", line 258, in read
+    path_or_handle, handles, filesystem = _get_path_or_handle(
+                                          ~~~~~~~~~~~~~~~~~~~^
+        path,
+        ^^^^^
+    ...<2 lines>...
+        mode="rb",
+        ^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\DELL\anaconda3\Lib\site-packages\pandas\io\parquet.py", line 141, in _get_path_or_handle
+    handles = get_handle(
+        path_or_handle, mode, is_text=False, storage_options=storage_options
+    )
+  File "C:\Users\DELL\anaconda3\Lib\site-packages\pandas\io\common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'output\\aligned_evaluation\\v1\\aligned_evaluation.parquet'

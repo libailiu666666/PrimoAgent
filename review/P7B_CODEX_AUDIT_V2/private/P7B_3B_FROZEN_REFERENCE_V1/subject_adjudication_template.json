@@ -1,0 +1,24 @@
+{
+  "policy_version": "p7b-v2-subject-matching-1.0",
+  "prediction_id": null,
+  "sample_id": null,
+  "prediction_digest": null,
+  "arm_and_model_hidden": true,
+  "extra_entity_decisions": [],
+  "allowed_decisions": [
+    "supported",
+    "rejected",
+    "undecidable"
+  ],
+  "required_evidence": [
+    "source_field",
+    "start",
+    "end",
+    "text",
+    "event_participation_proposition"
+  ],
+  "independent_reviewer_id": null,
+  "reviewed_at": null,
+  "actual_reviews_performed": 0,
+  "reference_alias_or_set_changes_allowed": false
+}

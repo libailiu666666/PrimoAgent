@@ -1,0 +1,75 @@
+{
+  "task": "P7B.6D final supplementary experiment",
+  "built_at": "2026-12-13T07:40:11.325637+00:00",
+  "status": "completed",
+  "inputs": {
+    "natural": {
+      "n_inputs": 48,
+      "n_slots": 192,
+      "n_ok": 180
+    },
+    "injection": {
+      "n_inputs": 12,
+      "n_slots": 48,
+      "n_ok": 37
+    },
+    "stress": {
+      "n_inputs": 6,
+      "n_slots": 24,
+      "n_ok": 21
+    }
+  },
+  "slots": {
+    "ok": 238,
+    "F": 18,
+    "M": 0,
+    "upstream_blocked": 8
+  },
+  "compliance": {
+    "N0": {
+      "compliant": 66,
+      "total": 66,
+      "rate": 1.0
+    },
+    "N1": {
+      "compliant": 62,
+      "total": 66,
+      "rate": 0.9394
+    },
+    "N2": {
+      "compliant": 52,
+      "total": 66,
+      "rate": 0.7879
+    },
+    "N3": {
+      "compliant": 58,
+      "total": 66,
+      "rate": 0.8788
+    }
+  },
+  "budget": {
+    "cap_usd": 1.0,
+    "spent_usd": 0.5678342,
+    "actual_cost_usd": 0.14070649,
+    "seed_spent_usd": 0.17774,
+    "cumulative_spent_usd": 0.5678342
+  },
+  "calls": {
+    "recorded": 190,
+    "attempted": 190,
+    "with_usage": 190,
+    "unknown_usage": 0
+  },
+  "tokens": {
+    "input": 345093,
+    "output": 76266,
+    "cached_input": 184832
+  },
+  "n2_decisions": {
+    "confirm": 52
+  },
+  "n3_verdicts": {
+    "accept": 57,
+    "reject": 1
+  }
+}

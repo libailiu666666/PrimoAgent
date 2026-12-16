@@ -1,0 +1,31 @@
+{
+  "Codex": {
+    "accessed": [
+      "frozen test inputs",
+      "frozen raw/final model outputs and model audit actions",
+      "private frozen references/masks/aliases/rubrics/GPT decisions",
+      "engineering source",
+      "formal/dev reports",
+      "current ACL"
+    ],
+    "formal_API_calls": 0,
+    "answer_aware": true
+  },
+  "GPT": {
+    "current_request": "authorized independent audit/scoring, acknowledged OS deviation",
+    "human_signature": null
+  },
+  "human": {
+    "scoring_performed": false,
+    "signatures": []
+  },
+  "Claude": {
+    "new_private_scores_exported": false,
+    "historical_file_access_trace_available": false
+  },
+  "evaluated_model": {
+    "no_calls_this_task": true,
+    "historical_private_access_guaranteed_by_OS": false
+  },
+  "report_and_all_outputs": "private evaluation materials; report path requested under docs/plans does not provision access isolation"
+}

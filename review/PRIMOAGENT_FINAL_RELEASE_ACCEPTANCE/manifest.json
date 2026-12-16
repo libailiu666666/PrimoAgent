@@ -1,0 +1,115 @@
+{
+  "audit": "PrimoAgent Final.2R",
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "decision": "PASS WITH MINOR ISSUES",
+  "authorized_delivery_zip_sha256": "0fe440bbaf589532e7c65a0bb14a8b8f103b16da9a02c0573960bc2396f98232",
+  "report": {
+    "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\docs\\plans\\PRIMOAGENT_FINAL_RELEASE_ACCEPTANCE.md",
+    "sha256": "a11b76e1283757ba83eb9153bb174f396c4f60e73098d67b954a5fc7961b8aeb"
+  },
+  "files": {
+    "check_private_seals.py": {
+      "sha256": "b61e70bd71fc40bcd6bc81492e467acaa7a54f66e53ac843aec876b3db6041b1",
+      "bytes": 1586
+    },
+    "content_adjudications.json": {
+      "sha256": "8677e937e8c23b7bbea3fbd6ea8aa90d821adce042fb83ad8dd69e54c6be97e2",
+      "bytes": 3005
+    },
+    "copy_provenance.json": {
+      "sha256": "26ec7d4430c2151757ddca32949bbc6487da96f07998971fb3ae96c3a6cbd84b",
+      "bytes": 4099
+    },
+    "delivery_inventory.json": {
+      "sha256": "6e301201195e6afa7df80f8a7fa4b7c44a2d765f833425bcb443c621b0a069e2",
+      "bytes": 38963
+    },
+    "demo.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "demo.stdout.txt": {
+      "sha256": "72825755c906ce85cf9ef324ec3b089a4c947d02bddd7d168b2d48fe8f426334",
+      "bytes": 1462
+    },
+    "integrity.json": {
+      "sha256": "f3cd8742ac8c84050ca8de19598782096192cdbc7423e9d2e6bb9931897dd747",
+      "bytes": 1078
+    },
+    "news.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "news.stdout.txt": {
+      "sha256": "ad5ca982bd404531f3c73bbcd81cbdbf0f60a636f50aca431c3d08686f5d3c26",
+      "bytes": 1446
+    },
+    "page_resource_check.json": {
+      "sha256": "1721ea320f7015580957f05bbbbbf35a82dcbe4364892c8b82766290d9c7ef99",
+      "bytes": 200
+    },
+    "passport.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "passport.stdout.txt": {
+      "sha256": "fab14fa538aa076d8137b3c32031763dfe4ceac7c32d8495599cec72d7f82ee2",
+      "bytes": 2305
+    },
+    "private_integrity.json": {
+      "sha256": "c4a1e0b569b935a53fddb09a9ce3147b750ce0c9e4c6bd8823581cbe31be276c",
+      "bytes": 27709
+    },
+    "public_content_scan.json": {
+      "sha256": "2377cc9e38e295e34b2df408b02c4feb76c840af80399cedda541ae1ccca6c49",
+      "bytes": 40090
+    },
+    "results.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results.stdout.txt": {
+      "sha256": "68adc793f1964d61eec8b69b52f8164d28f300d8435030d7355e83099c9e2986",
+      "bytes": 3108
+    },
+    "review_public_content.py": {
+      "sha256": "2365802ae0eb6e7efe6aedd7774b1565595f528f80d010cff976f7d7e9c0759f",
+      "bytes": 5326
+    },
+    "runs.json": {
+      "sha256": "49491b7299e46766c3ac09c6efe189c656215e0b2940a2e8614059574b42f942",
+      "bytes": 6775
+    },
+    "seal_review.py": {
+      "sha256": "64f5e3e79da9f142d37aa4aac81450d3e23d768133f81216f7b84d64bbfe369c",
+      "bytes": 3645
+    },
+    "smoke.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "smoke.stdout.txt": {
+      "sha256": "b19038157e0b5d57b4957c851719673c246aee2d56ff8e9dc7ec0d93ac15a48b",
+      "bytes": 100
+    },
+    "validation.json": {
+      "sha256": "6e84c2a2be63676f6f57058955a861cba53c2727b5ee551f1d5fe63c706e97fb",
+      "bytes": 1316
+    },
+    "verify.stderr.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verify.stdout.txt": {
+      "sha256": "d60ab04f6a54679b9da324ec1d3c1c0434db819844badb215b37bdd89d153efc",
+      "bytes": 573
+    },
+    "verify_release.py": {
+      "sha256": "58168530f23e48ebccd033d08d6bd1361341b40ce000d6673f56829d467bef3f",
+      "bytes": 7698
+    }
+  },
+  "scope": "Only prior B1/B2 and M1/M2/M3 plus five default commands and 7 smoke tests; no research re-audit",
+  "research_and_software_delivery_closed": true
+}

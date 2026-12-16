@@ -1,0 +1,13 @@
+{
+  "reference_version": "p7b-v2-reference-frozen-1.0",
+  "dataset_version": "v2 (unchanged)",
+  "status": "AI-assisted reference annotations, Codex-generated and GPT-adjudicated.",
+  "frozen": true,
+  "human_gold": false,
+  "human_review_performed": false,
+  "subject_alias_version": "p7b-v2-subject-aliases-1.0",
+  "subject_matching_policy_version": "p7b-v2-subject-matching-1.0",
+  "opaque_reference_files_fingerprint": "4d009678c436ec8f8ffb8ca4b55c7aeaa14cdd5b889058cf0c54dc70893535fd",
+  "formal_experiment_authorized_by_this_package": false,
+  "model_prompts_modified": false
+}

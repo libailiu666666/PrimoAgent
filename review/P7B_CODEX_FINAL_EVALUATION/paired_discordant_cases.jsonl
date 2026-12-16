@@ -1,0 +1,2 @@
+{"record_id": "v2-492ab0ac76965adf", "review_key": "T16", "N1_full_correct": true, "N2_full_correct": false, "N3_full_correct": true, "reason": "N2非法修订（T16缺fields包装；T45动作revise但稿为null），N3保留同一正确N1；不是N3生效纠错。"}
+{"record_id": "v2-d5b528bbefb5bc87", "review_key": "T45", "N1_full_correct": true, "N2_full_correct": false, "N3_full_correct": true, "reason": "N2非法修订（T16缺fields包装；T45动作revise但稿为null），N3保留同一正确N1；不是N3生效纠错。"}

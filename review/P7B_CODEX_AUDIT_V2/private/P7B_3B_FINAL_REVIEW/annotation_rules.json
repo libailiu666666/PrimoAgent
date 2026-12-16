@@ -1,0 +1,31 @@
+{
+  "source": "user-forwarded GPT general adjudication",
+  "rules": {
+    "G01": "guidance独立于earnings作为事件类别；不得把前瞻指引自动合并入实际财报。",
+    "G02": "guidance的风险类别可归earnings；事件字段和风险字段独立。",
+    "G03": "direct包含明确行动主体以及文本明确指出的直接受影响企业；共同参与当前行动也可为direct。",
+    "G04": "indirect_or_reference为间接关系或参照；unsupported是当前所给证据不足，不是断言全文永无关联。",
+    "G05": "neutral需有正面证据支持无明显方向或方向保持不变；没有方向证据不是neutral。",
+    "G06": "unknown以value=null、abstain=true、具体字段弃权原因表达，不新增第五种方向。",
+    "G07": "mixed要求目标主体正负双侧证据；别家公司的利好不能凑目标公司的mixed，相对更好也不自动等于绝对正向增长。",
+    "G08": "同主体、同期间、同指标无法调和冲突时，相关字段弃权；不同指标可合法共存。",
+    "G09": "可准确转述未证实传闻，但不得升级为已证实事实；报道、观点和分析推断须保留归因。",
+    "G10": "电话会议缺失时间保持缺失，仅用于回顾性语义任务，不以抓取时间替代。"
+  },
+  "verbatim_user_forwarded_rules": [
+    "guidance独立于earnings作为事件类别；",
+    "guidance风险可归为earnings；",
+    "direct包含明确行动主体和文本明确指出的直接受影响企业；",
+    "indirect_or_reference为间接关系或参照；",
+    "unsupported为当前证据不足；",
+    "neutral需要正面证据支持无明显方向或方向保持不变；",
+    "unknown使用字段级弃权；",
+    "mixed需要有目标主体的正负双侧证据；",
+    "同主体、同期间、同指标存在无法调和冲突时，相关字段弃权；",
+    "未证实传闻可以准确转述，但不能作为已证实事实；",
+    "保留电话会议缺失时间，仅用于回顾性语义任务。"
+  ],
+  "operational_clarification_provenance": "Codex interpretation, not an additional GPT or human signoff",
+  "annotation_status": "Codex AI-assisted provisional annotations",
+  "no_claim_of_human_review": true
+}

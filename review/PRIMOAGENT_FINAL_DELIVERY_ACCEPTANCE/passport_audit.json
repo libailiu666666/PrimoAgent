@@ -1,0 +1,216 @@
+{
+  "sample_passports": [
+    {
+      "passport_id": "e9179697ea21fc70",
+      "id_matches": true,
+      "evidence_hash_matches": true,
+      "fill_count": 30,
+      "fill_count_matches": true,
+      "time_order_ok": true,
+      "constraints": {
+        "causal_order": true,
+        "nonnegative_weights": true,
+        "no_leverage": true,
+        "cash_safe": true,
+        "positions_within_universe": true
+      },
+      "commission_matches": true
+    },
+    {
+      "passport_id": "9f9f36733581e4aa",
+      "id_matches": true,
+      "evidence_hash_matches": true,
+      "fill_count": 30,
+      "fill_count_matches": true,
+      "time_order_ok": true,
+      "constraints": {
+        "causal_order": true,
+        "nonnegative_weights": true,
+        "no_leverage": true,
+        "cash_safe": true,
+        "positions_within_universe": true
+      },
+      "commission_matches": true
+    },
+    {
+      "passport_id": "6f0f2572a4d59c1c",
+      "id_matches": true,
+      "evidence_hash_matches": true,
+      "fill_count": 30,
+      "fill_count_matches": true,
+      "time_order_ok": true,
+      "constraints": {
+        "causal_order": true,
+        "nonnegative_weights": true,
+        "no_leverage": true,
+        "cash_safe": true,
+        "positions_within_universe": true
+      },
+      "commission_matches": true
+    }
+  ],
+  "replay_records": [
+    {
+      "file": "R1_波动率降杠杆.json",
+      "keys": [
+        "case",
+        "reproducible",
+        "frozen_log_found",
+        "frozen_log_source",
+        "mismatches",
+        "pit_ok",
+        "no_leakage",
+        "constraints_ok",
+        "traceable",
+        "n_fills",
+        "passport",
+        "passport_valid",
+        "label"
+      ],
+      "reproducible": true,
+      "mismatches": [],
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true
+    },
+    {
+      "file": "R2_换手控制.json",
+      "keys": [
+        "case",
+        "reproducible",
+        "frozen_log_found",
+        "frozen_log_source",
+        "mismatches",
+        "pit_ok",
+        "no_leakage",
+        "constraints_ok",
+        "traceable",
+        "n_fills",
+        "passport",
+        "passport_valid",
+        "label"
+      ],
+      "reproducible": true,
+      "mismatches": [],
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true
+    },
+    {
+      "file": "R3_风险目标未达.json",
+      "keys": [
+        "case",
+        "reproducible",
+        "frozen_log_found",
+        "frozen_log_source",
+        "mismatches",
+        "pit_ok",
+        "no_leakage",
+        "constraints_ok",
+        "traceable",
+        "n_fills",
+        "passport",
+        "passport_valid",
+        "label"
+      ],
+      "reproducible": true,
+      "mismatches": [],
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true
+    },
+    {
+      "file": "W3_样本不足回退.json",
+      "keys": [
+        "case",
+        "reproducible",
+        "frozen_log_found",
+        "frozen_log_source",
+        "mismatches",
+        "pit_ok",
+        "no_leakage",
+        "constraints_ok",
+        "traceable",
+        "n_fills",
+        "passport",
+        "passport_valid",
+        "label"
+      ],
+      "reproducible": true,
+      "mismatches": [],
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true
+    },
+    {
+      "file": "熊市_Bear.json",
+      "keys": [
+        "case",
+        "reproducible",
+        "frozen_log_found",
+        "frozen_log_source",
+        "mismatches",
+        "pit_ok",
+        "no_leakage",
+        "constraints_ok",
+        "traceable",
+        "n_fills",
+        "passport",
+        "passport_valid",
+        "label"
+      ],
+      "reproducible": true,
+      "mismatches": [],
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true
+    },
+    {
+      "file": "牛市_Bull.json",
+      "keys": [
+        "case",
+        "reproducible",
+        "frozen_log_found",
+        "frozen_log_source",
+        "mismatches",
+        "pit_ok",
+        "no_leakage",
+        "constraints_ok",
+        "traceable",
+        "n_fills",
+        "passport",
+        "passport_valid",
+        "label"
+      ],
+      "reproducible": true,
+      "mismatches": [],
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true
+    },
+    {
+      "file": "震荡_Neutral.json",
+      "keys": [
+        "case",
+        "reproducible",
+        "frozen_log_found",
+        "frozen_log_source",
+        "mismatches",
+        "pit_ok",
+        "no_leakage",
+        "constraints_ok",
+        "traceable",
+        "n_fills",
+        "passport",
+        "passport_valid",
+        "label"
+      ],
+      "reproducible": true,
+      "mismatches": [],
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true
+    }
+  ],
+  "scope": "embedded samples and reported frozen replay validations; no re-execution of historical engine or full input re-hash"
+}

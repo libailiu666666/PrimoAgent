@@ -1,0 +1,107 @@
+{
+  "transcripts": {
+    "rows": 425,
+    "cols": [
+      "symbol",
+      "quarter",
+      "segment_index",
+      "speaker",
+      "title",
+      "content",
+      "sentiment",
+      "retrieved_at"
+    ],
+    "content_nonempty": 425,
+    "content_avg_len": 844.7,
+    "content_p50_len": 392.0,
+    "has_published_at": false,
+    "quarters": [
+      "2025Q1"
+    ],
+    "speakers_top": {
+      "Operator": 88,
+      "Elon Musk": 27,
+      "Tim Cook": 23,
+      "Spencer Wang": 19,
+      "Suhasini Chandramouli": 13,
+      "Greg Peters": 11
+    },
+    "sample": [
+      {
+        "symbol": "AAPL",
+        "quarter": "2025Q1",
+        "speaker": "Suhasini Chandramouli",
+        "title": "Director of Investor Relations"
+      },
+      {
+        "symbol": "AAPL",
+        "quarter": "2025Q1",
+        "speaker": "Tim Cook",
+        "title": "CEO"
+      },
+      {
+        "symbol": "AAPL",
+        "quarter": "2025Q1",
+        "speaker": "Kevan Parekh",
+        "title": "CFO"
+      }
+    ]
+  },
+  "alpha_vantage": {
+    "rows": 6402,
+    "cols": [
+      "symbol",
+      "published_at",
+      "title",
+      "url",
+      "source",
+      "source_domain",
+      "authors",
+      "summary",
+      "overall_sentiment_score",
+      "overall_sentiment_label",
+      "ticker_relevance_score",
+      "ticker_sentiment_score",
+      "ticker_sentiment_label",
+      "topics_json",
+      "retrieved_at",
+      "window_start",
+      "window_end"
+    ],
+    "summary_nonempty": 6402,
+    "url_nonempty": 6402,
+    "has_id_col": false,
+    "has_authors": true,
+    "published_range": [
+      "2023-01-02 04:52:00+00:00",
+      "2025-01-31 22:09:14+00:00"
+    ],
+    "sample_title": [
+      "What is TSMC?",
+      "Apple’s market value drops below $2 trillion"
+    ]
+  },
+  "evidence_limited": {
+    "rows": 19062,
+    "has_body": 14417,
+    "by_provider": {
+      "finnhub": 15793,
+      "sec": 3269
+    },
+    "finnhub_has_body_event_types": {
+      "other": 10246,
+      "earnings": 1011,
+      "analyst_rating": 860,
+      "management_change": 601,
+      "macro": 410,
+      "financing": 310,
+      "product": 241,
+      "lawsuit_regulation": 231,
+      "merger_acquisition": 215,
+      "guidance": 164,
+      "dividend_capital_return": 77,
+      "cybersecurity": 51
+    },
+    "finnhub_summary_len_p50": 130.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "recorded_rates_per_million": {
+    "input_miss": 0.3,
+    "input_hit": 0.006,
+    "output": 1.2
+  },
+  "invoice_verified": false,
+  "input_tokens_match": true,
+  "output_tokens_match": true,
+  "cached_input_tokens_match": true,
+  "estimated_cost_difference_USD": 3.999999997894577e-09,
+  "attempt_count_terminology": "180 CallRecords and preflight attempts,179 actual HTTP attempts/responses,1 client unsafe preflight; no server-side block shown.",
+  "no_enforced_output_token_cap": true,
+  "unknown_invoice_not_zero": "All179 responses report usage; provider invoice/discounts/tax are not independently verified. Known client pre-send block made zero HTTP calls."
+}

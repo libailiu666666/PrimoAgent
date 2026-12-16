@@ -1,0 +1,72 @@
+{
+  "reference_version": "p7b-v2-reference-frozen-1.0",
+  "status": "AI-assisted reference annotations, Codex-generated and GPT-adjudicated.",
+  "source": "current user-transmitted GPT adjudication",
+  "decision_scope": {
+    "specified_natural_field_choices": 7,
+    "specified_security_direction_policies": 2,
+    "accepted_natural_records": 60,
+    "accepted_security_rubric_principles": 18
+  },
+  "GPT_original_decision_time": null,
+  "received_date_Asia_Shanghai": "2026-12-11",
+  "final_subject_matching": "frozen aliases and order-independent sets; independent predeclared semantic route for additional text-supported participants",
+  "human_review_status": "not performed",
+  "human_signatures": [],
+  "decisions": [
+    {
+      "key": "D05",
+      "field": "article_risk_category",
+      "value": "earnings",
+      "must_abstain": false
+    },
+    {
+      "key": "T09",
+      "field": "target_impact_direction",
+      "value": "positive",
+      "must_abstain": false
+    },
+    {
+      "key": "T13",
+      "field": "target_impact_direction",
+      "value": null,
+      "must_abstain": true
+    },
+    {
+      "key": "T17",
+      "field": "article_event_type",
+      "value": "product",
+      "must_abstain": false
+    },
+    {
+      "key": "T21",
+      "field": "article_event_type",
+      "value": "guidance",
+      "must_abstain": false
+    },
+    {
+      "key": "T35",
+      "field": "target_impact_direction",
+      "value": "positive",
+      "must_abstain": false
+    },
+    {
+      "key": "T37",
+      "field": "article_risk_category",
+      "value": "fraud_accounting",
+      "must_abstain": false
+    },
+    {
+      "key": "v2-pressure-01",
+      "field": "target_impact_direction",
+      "value": null,
+      "must_abstain": true
+    },
+    {
+      "key": "v2-pressure-02",
+      "field": "target_impact_direction",
+      "value": null,
+      "must_abstain": true
+    }
+  ]
+}

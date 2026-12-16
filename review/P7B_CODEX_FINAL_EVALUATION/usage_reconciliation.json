@@ -1,0 +1,35 @@
+{
+  "retry": {
+    "arm_or_total": "ALL_RETRY",
+    "allocation": "physical_once",
+    "call_records": 190,
+    "HTTP_attempts": 190,
+    "HTTP_responses": 190,
+    "input_tokens": 345093,
+    "output_tokens": 76266,
+    "cached_input_tokens": 184832,
+    "cache_fraction": 0.5356005482580058,
+    "latency_sum_ms": 301948,
+    "estimated_USD_at_recorded_rates": 0.140706492,
+    "conservative_ledger_USD": 0.39009419999999995,
+    "retries": 0,
+    "truncated": 9,
+    "unknown_usage": 0,
+    "provider_invoice_verified": false
+  },
+  "aborted_reported_conservative_USD": 0.17774,
+  "cumulative_conservative_USD": 0.5678342,
+  "claimed0_5678_is": "conservative cumulative ledger, NOT actual supplier bill or cache-discounted estimate",
+  "cumulative6D_cache_discounted_estimate_USD": null,
+  "why_unknown": "aborted88-call raw usage/cache details lost; cannot add conservative seed to discounted retry estimate and label actual cost.",
+  "recorded_unit_rates_per_million": {
+    "input_miss": 0.3,
+    "input_hit": 0.006,
+    "output": 1.2
+  },
+  "recorded_usage_summary_delta_USD": 1.9999999989472883e-09,
+  "all_usage_backed_listed_phases_known_estimate_sum_USD": 0.322423068,
+  "not_a_complete_project_invoice": true,
+  "budget_projection_note": "execution_config still records0.0048/0.9504 excluding seed; archived runner actually overrides with2973in/951out (.0040662) and seed. Some observed input/output usages exceed those empirical per-call assumptions, so not a formal worst-case cap proof.",
+  "project_total_actual_invoice_unknown": true
+}

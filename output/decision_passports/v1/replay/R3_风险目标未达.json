@@ -1,0 +1,605 @@
+{
+  "case": {
+    "base": "w0",
+    "mode": "r3",
+    "fold": 0,
+    "anchor_date": "2022-02-03",
+    "anchor_id": 271,
+    "cost_bps": 10.0
+  },
+  "reproducible": true,
+  "frozen_log_found": true,
+  "frozen_log_source": "p5b",
+  "mismatches": [],
+  "pit_ok": true,
+  "no_leakage": true,
+  "constraints_ok": true,
+  "traceable": {
+    "experts_resolved": true,
+    "fusion_resolved": true,
+    "base_target_rebuilt": true
+  },
+  "n_fills": 21,
+  "passport": {
+    "passport_version": "decision_passport_v1",
+    "passport_id": "1e71c60352c33934",
+    "decision_body": {
+      "base": "w0",
+      "cost_bps": 10.0,
+      "data_time": {
+        "fold_id": 0,
+        "anchor_id": 271,
+        "anchor_date": "2022-02-03",
+        "feature_as_of": "2022-02-03T21:00:00+00:00",
+        "signal_generated_at": "2022-02-03T21:00:00+00:00",
+        "execution_at": "2022-02-04T14:30:00+00:00",
+        "data_source": "tiingo_adjusted_ohlcv_cache",
+        "data_version": "cc5b4901438f47f67a8f3356884c29fa2883ddc3b69aff8e96686bb15df6552a",
+        "config_hash": "ca3bad52aa2a2d88c84f370f3b9c570158865f71253ca6c13417d9cdb1f8fb4a",
+        "input_evidence_hash": "70cfe4efb61a90ce9c01353b31097bf8adb0caae7bd28e610f71672ec68af111"
+      },
+      "experts": {
+        "technical": {
+          "expert_id": "technical",
+          "signal_id": null,
+          "state_id": null,
+          "signal_version": "technical_sma20_50_v1",
+          "state_version": "expert_active_state_v1_news5",
+          "available": true,
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "carried_forward": false,
+          "n_carried_forward_symbols": 0,
+          "target": {
+            "BA": 0.1,
+            "BAC": 0.1,
+            "CAT": 0.1,
+            "CVX": 0.1,
+            "JNJ": 0.1,
+            "KO": 0.1,
+            "PG": 0.1,
+            "V": 0.1,
+            "WMT": 0.1,
+            "XOM": 0.1
+          },
+          "evidence_ids": {
+            "BA": [
+              "['market:BA:2022-02-03']"
+            ],
+            "BAC": [
+              "['market:BAC:2022-02-03']"
+            ],
+            "CAT": [
+              "['market:CAT:2022-02-03']"
+            ],
+            "CVX": [
+              "['market:CVX:2022-02-03']"
+            ],
+            "JNJ": [
+              "['market:JNJ:2022-02-03']"
+            ],
+            "KO": [
+              "['market:KO:2022-02-03']"
+            ],
+            "PG": [
+              "['market:PG:2022-02-03']"
+            ],
+            "V": [
+              "['market:V:2022-02-03']"
+            ],
+            "WMT": [
+              "['market:WMT:2022-02-03']"
+            ],
+            "XOM": [
+              "['market:XOM:2022-02-03']"
+            ]
+          }
+        },
+        "fundamental": {
+          "expert_id": "fundamental",
+          "signal_id": null,
+          "state_id": null,
+          "signal_version": "fundamental_top10_ranking_v1",
+          "state_version": "expert_active_state_v1_news5",
+          "available": true,
+          "signal_generated_at": "2022-02-01T21:00:00+00:00",
+          "carried_forward": true,
+          "n_carried_forward_symbols": 30,
+          "target": {
+            "AAPL": 0.1,
+            "AMD": 0.1,
+            "JNJ": 0.1,
+            "LLY": 0.1,
+            "META": 0.1,
+            "NFLX": 0.1,
+            "NVDA": 0.1,
+            "PFE": 0.1,
+            "PG": 0.1,
+            "UNH": 0.1
+          },
+          "evidence_ids": {
+            "AAPL": [
+              "[]"
+            ],
+            "AMD": [
+              "[]"
+            ],
+            "JNJ": [
+              "[]"
+            ],
+            "LLY": [
+              "[]"
+            ],
+            "META": [
+              "[]"
+            ],
+            "NFLX": [
+              "[]"
+            ],
+            "NVDA": [
+              "[]"
+            ],
+            "PFE": [
+              "[]"
+            ],
+            "PG": [
+              "[]"
+            ],
+            "UNH": [
+              "[]"
+            ]
+          }
+        }
+      },
+      "fusion": {
+        "fusion_method": "w0",
+        "expert_weights": {
+          "technical": 0.5,
+          "fundamental": 0.5
+        },
+        "n_global": 0,
+        "n_regime": 0,
+        "regime": "Neutral",
+        "regime_threshold_version": "c8505d0791729119",
+        "fallback_to": null,
+        "fallback_reason": null,
+        "maturity_eval_id": null,
+        "outcome_available_at": "2022-02-10T21:00:00+00:00"
+      },
+      "risk": {
+        "risk_method": "r3",
+        "original_target": {
+          "AAPL": 0.05,
+          "AMD": 0.05,
+          "BA": 0.05,
+          "BAC": 0.05,
+          "CAT": 0.05,
+          "CVX": 0.05,
+          "JNJ": 0.1,
+          "KO": 0.05,
+          "LLY": 0.05,
+          "META": 0.05,
+          "NFLX": 0.05,
+          "NVDA": 0.05,
+          "PFE": 0.05,
+          "PG": 0.1,
+          "UNH": 0.05,
+          "V": 0.05,
+          "WMT": 0.05,
+          "XOM": 0.05
+        },
+        "estimated_vol": 0.15979452393505503,
+        "vol_window": 60,
+        "n_returns": 60,
+        "vol_reason": null,
+        "vol_scale_k": 0.9387055094639175,
+        "expected_turnover": 0.2828633039529842,
+        "turnover_eta": 0.7070553062381071,
+        "turnover_controlled": true,
+        "first_build": false,
+        "risk_adjusted_target": {
+          "AAPL": 0.04693527547319588,
+          "AMD": 0.04693527547319588,
+          "BA": 0.04693527547319588,
+          "BAC": 0.04693527547319588,
+          "CAT": 0.04693527547319588,
+          "CVX": 0.04693527547319588,
+          "JNJ": 0.09387055094639175,
+          "KO": 0.04693527547319588,
+          "LLY": 0.04693527547319588,
+          "META": 0.04693527547319588,
+          "NFLX": 0.04693527547319588,
+          "NVDA": 0.04693527547319588,
+          "PFE": 0.04693527547319588,
+          "PG": 0.09387055094639175,
+          "UNH": 0.04693527547319588,
+          "V": 0.04693527547319588,
+          "WMT": 0.04693527547319588,
+          "XOM": 0.04693527547319588
+        },
+        "final_target": {
+          "AAPL": 0.05786548668048885,
+          "AMD": 0.049967488765243664,
+          "AVGO": 0.01011414232502183,
+          "BA": 0.04352976146703423,
+          "BAC": 0.04287783996162005,
+          "CAT": 0.042417075166099064,
+          "CVX": 0.042952851473558026,
+          "JNJ": 0.09028805599563945,
+          "KO": 0.04300084259701227,
+          "LLY": 0.04781527943283032,
+          "MCD": 0.009864016487613684,
+          "META": 0.044600111898106566,
+          "MSFT": 0.014240228549671196,
+          "NFLX": 0.03318583557307043,
+          "NVDA": 0.048625959298884115,
+          "PFE": 0.05666762952373601,
+          "PG": 0.07616288632802443,
+          "UNH": 0.058242294299198735,
+          "V": 0.05800770690266693,
+          "WMT": 0.042994325115430304,
+          "XOM": 0.04324158738235133
+        },
+        "final_stock_exposure": 0.9566614052233015,
+        "target_vol": 0.15,
+        "turnover_budget": 0.2,
+        "fixed_exposure": null,
+        "risk_target_not_reached": true
+      }
+    },
+    "execution": {
+      "execution_date": "2022-02-04",
+      "n_fills": 21,
+      "total_commission": 33.799917517539,
+      "total_slippage": 0.0,
+      "total_notional": 33799.917517539005,
+      "constraint_checks": {
+        "causal_order": true,
+        "nonnegative_weights": true,
+        "no_leverage": true,
+        "cash_safe": true,
+        "positions_within_universe": true
+      },
+      "fills": [
+        {
+          "record_type": "fill",
+          "symbol": "AAPL",
+          "direction": "SELL",
+          "qty": 14.94333136469772,
+          "fill_price": 167.9230683589,
+          "notional": 2509.3300542638294,
+          "commission": 2.5093300542638293,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "AMD",
+          "direction": "SELL",
+          "qty": 6.122466985719569,
+          "fill_price": 120.34,
+          "notional": 736.777677061493,
+          "commission": 0.736777677061493,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "AVGO",
+          "direction": "SELL",
+          "qty": 43.60780190018699,
+          "fill_price": 53.1912457483,
+          "notional": 2319.55330741603,
+          "commission": 2.31955330741603,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "BA",
+          "direction": "BUY",
+          "qty": 3.856284055073022,
+          "fill_price": 205.0,
+          "notional": 790.5382312899695,
+          "commission": 0.7905382312899696,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "BAC",
+          "direction": "BUY",
+          "qty": 20.896869620115865,
+          "fill_price": 41.8477983801,
+          "notional": 874.4879866378457,
+          "commission": 0.8744879866378457,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "CAT",
+          "direction": "BUY",
+          "qty": 5.5559921812752755,
+          "fill_price": 185.645686869,
+          "notional": 1031.445984731642,
+          "commission": 1.0314459847316422,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "CVX",
+          "direction": "BUY",
+          "qty": 7.8917650641223105,
+          "fill_price": 111.7883676023,
+          "notional": 882.2075340190935,
+          "commission": 0.8822075340190935,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "JNJ",
+          "direction": "BUY",
+          "qty": 5.787883456843694,
+          "fill_price": 149.7371567398,
+          "notional": 866.6612123690998,
+          "commission": 0.8666612123690998,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "KO",
+          "direction": "BUY",
+          "qty": 16.64803340953158,
+          "fill_price": 53.8579619964,
+          "notional": 896.6291506853493,
+          "commission": 0.8966291506853493,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "LLY",
+          "direction": "SELL",
+          "qty": 0.7948836521914444,
+          "fill_price": 232.7516472481,
+          "notional": 185.01047941814448,
+          "commission": 0.1850104794181445,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "MCD",
+          "direction": "SELL",
+          "qty": 9.792359114295804,
+          "fill_price": 232.5788446712,
+          "notional": 2277.4955694084133,
+          "commission": 2.2774955694084134,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "META",
+          "direction": "BUY",
+          "qty": 2.4185488763687424,
+          "fill_price": 232.952122198,
+          "notional": 563.4060933896869,
+          "commission": 0.563406093389687,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "MSFT",
+          "direction": "SELL",
+          "qty": 11.383777283373831,
+          "fill_price": 288.6208171175,
+          "notional": 3285.5951014109896,
+          "commission": 3.2855951014109896,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "NFLX",
+          "direction": "BUY",
+          "qty": 77.73052446248154,
+          "fill_price": 40.731,
+          "notional": 3166.041991881336,
+          "commission": 3.166041991881336,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "NVDA",
+          "direction": "SELL",
+          "qty": 17.54928377892216,
+          "fill_price": 23.8704044055,
+          "notional": 418.9085008297532,
+          "commission": 0.4189085008297532,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "PFE",
+          "direction": "SELL",
+          "qty": 53.87851290922484,
+          "fill_price": 41.3249858029,
+          "notional": 2226.528781055081,
+          "commission": 2.2265287810550807,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "PG",
+          "direction": "BUY",
+          "qty": 28.120641631922613,
+          "fill_price": 145.147753652,
+          "notional": 4081.6479641264787,
+          "commission": 4.0816479641264785,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "UNH",
+          "direction": "SELL",
+          "qty": 5.686679085618817,
+          "fill_price": 444.1393037465,
+          "notional": 2525.6776897165246,
+          "commission": 2.5256776897165247,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "V",
+          "direction": "SELL",
+          "qty": 11.264765267863893,
+          "fill_price": 220.3691312766,
+          "notional": 2482.4065361139824,
+          "commission": 2.4824065361139827,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "WMT",
+          "direction": "BUY",
+          "qty": 20.185908107525506,
+          "fill_price": 44.2962849221,
+          "notional": 894.1607369422783,
+          "commission": 0.8941607369422783,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "XOM",
+          "direction": "BUY",
+          "qty": 11.416662982210234,
+          "fill_price": 68.7947902111,
+          "notional": 785.4069347719842,
+          "commission": 0.7854069347719842,
+          "slippage": 0.0,
+          "execution_date": "2022-02-04",
+          "execution_at": "2022-02-04T14:30:00+00:00",
+          "feature_as_of": "2022-02-03T21:00:00+00:00",
+          "signal_generated_at": "2022-02-03T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        }
+      ]
+    },
+    "generated_at": "2026-12-10T09:53:57.142505+00:00"
+  },
+  "passport_valid": true,
+  "label": "R3 风险目标未达"
+}

@@ -1,0 +1,25 @@
+{
+  "built_at": "2026-12-13T07:35:08.762796+00:00",
+  "model": "deepseek-flash",
+  "temperature": 0.0,
+  "prompts": {
+    "analyst_N1": {
+      "file": "prompts/analyst_N1.txt",
+      "prompt_version": "analyst-prompt-v2-frozen",
+      "char_count": 242,
+      "sha256": "362008c981819d037ff9170425d8e2b2e70ed2dc4592d426ba1ca67a2ed5cfa6"
+    },
+    "reviewer_N2": {
+      "file": "prompts/reviewer_N2.txt",
+      "prompt_version": "reviewer-prompt-v3",
+      "char_count": 724,
+      "sha256": "41b4cc65e4c6185013206d6af779f6160f7e3a804a15d94d60e4b62a13d16fd6"
+    },
+    "auditor_N3": {
+      "file": "prompts/auditor_N3.txt",
+      "prompt_version": "auditor-prompt-v3",
+      "char_count": 1033,
+      "sha256": "018b3cea9f78050c349e8ae9f267cb759e86f262d29e80ecb21a0aaca52e21e8"
+    }
+  }
+}

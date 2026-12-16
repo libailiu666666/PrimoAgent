@@ -1,0 +1,623 @@
+{
+  "experiment": "regime_history",
+  "version": "v1",
+  "generated_at": "2026-12-09T13:37:51.452099+00:00",
+  "config_path": "configs\\experiments\\gate2_baseline.yaml",
+  "parameters": {
+    "dd_window": 252,
+    "sma_fast": 50,
+    "sma_slow": 200,
+    "persistence": 3,
+    "anchor_step_trading_days": 5,
+    "labeling_mode_semantics": {
+      "pit": "fold threshold determinable at this date (date > train_end)",
+      "retrospective": "fold threshold fit on full train window; not a real-time state"
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_start": "2017-01-03",
+      "train_end": "2020-12-31",
+      "calibration_start": "2021-01-04",
+      "calibration_end": "2021-12-31",
+      "test_start": "2022-01-03",
+      "test_end": "2022-12-30",
+      "is_partial_test": false
+    },
+    {
+      "fold": 1,
+      "train_start": "2017-01-03",
+      "train_end": "2021-12-31",
+      "calibration_start": "2022-01-03",
+      "calibration_end": "2022-12-30",
+      "test_start": "2023-01-03",
+      "test_end": "2023-12-29",
+      "is_partial_test": false
+    },
+    {
+      "fold": 2,
+      "train_start": "2017-01-03",
+      "train_end": "2022-12-30",
+      "calibration_start": "2023-01-03",
+      "calibration_end": "2023-12-29",
+      "test_start": "2024-01-02",
+      "test_end": "2024-12-31",
+      "is_partial_test": false
+    },
+    {
+      "fold": 3,
+      "train_start": "2017-01-03",
+      "train_end": "2023-12-29",
+      "calibration_start": "2024-01-02",
+      "calibration_end": "2024-12-31",
+      "test_start": "2025-01-02",
+      "test_end": "2025-12-31",
+      "is_partial_test": false
+    },
+    {
+      "fold": 4,
+      "train_start": "2017-01-03",
+      "train_end": "2024-12-31",
+      "calibration_start": "2025-01-02",
+      "calibration_end": "2025-12-31",
+      "test_start": "2026-01-02",
+      "test_end": "2026-09-11",
+      "is_partial_test": true
+    }
+  ],
+  "coverage_by_fold_split": [
+    {
+      "fold": 0,
+      "train_start": "2017-01-03",
+      "train_end": "2020-12-31",
+      "test_start": "2022-01-03",
+      "test_end": "2022-12-30",
+      "is_partial_test": false,
+      "train": {
+        "Bull": {
+          "days": 500,
+          "pct": 49.65
+        },
+        "Neutral": {
+          "days": 436,
+          "pct": 43.3
+        },
+        "Bear": {
+          "days": 71,
+          "pct": 7.05
+        },
+        "total": 1007
+      },
+      "calibration": {
+        "Bull": {
+          "days": 147,
+          "pct": 58.33
+        },
+        "Neutral": {
+          "days": 105,
+          "pct": 41.67
+        },
+        "Bear": {
+          "days": 0,
+          "pct": 0.0
+        },
+        "total": 252
+      },
+      "test": {
+        "Bull": {
+          "days": 12,
+          "pct": 4.78
+        },
+        "Neutral": {
+          "days": 61,
+          "pct": 24.3
+        },
+        "Bear": {
+          "days": 178,
+          "pct": 70.92
+        },
+        "total": 251
+      }
+    },
+    {
+      "fold": 1,
+      "train_start": "2017-01-03",
+      "train_end": "2021-12-31",
+      "test_start": "2023-01-03",
+      "test_end": "2023-12-29",
+      "is_partial_test": false,
+      "train": {
+        "Bull": {
+          "days": 689,
+          "pct": 54.73
+        },
+        "Neutral": {
+          "days": 500,
+          "pct": 39.71
+        },
+        "Bear": {
+          "days": 70,
+          "pct": 5.56
+        },
+        "total": 1259
+      },
+      "calibration": {
+        "Bull": {
+          "days": 12,
+          "pct": 4.78
+        },
+        "Neutral": {
+          "days": 66,
+          "pct": 26.29
+        },
+        "Bear": {
+          "days": 173,
+          "pct": 68.92
+        },
+        "total": 251
+      },
+      "test": {
+        "Bull": {
+          "days": 148,
+          "pct": 59.2
+        },
+        "Neutral": {
+          "days": 94,
+          "pct": 37.6
+        },
+        "Bear": {
+          "days": 8,
+          "pct": 3.2
+        },
+        "total": 250
+      }
+    },
+    {
+      "fold": 2,
+      "train_start": "2017-01-03",
+      "train_end": "2022-12-30",
+      "test_start": "2024-01-02",
+      "test_end": "2024-12-31",
+      "is_partial_test": false,
+      "train": {
+        "Bull": {
+          "days": 775,
+          "pct": 51.32
+        },
+        "Neutral": {
+          "days": 513,
+          "pct": 33.97
+        },
+        "Bear": {
+          "days": 222,
+          "pct": 14.7
+        },
+        "total": 1510
+      },
+      "calibration": {
+        "Bull": {
+          "days": 149,
+          "pct": 59.6
+        },
+        "Neutral": {
+          "days": 93,
+          "pct": 37.2
+        },
+        "Bear": {
+          "days": 8,
+          "pct": 3.2
+        },
+        "total": 250
+      },
+      "test": {
+        "Bull": {
+          "days": 245,
+          "pct": 97.22
+        },
+        "Neutral": {
+          "days": 7,
+          "pct": 2.78
+        },
+        "Bear": {
+          "days": 0,
+          "pct": 0.0
+        },
+        "total": 252
+      }
+    },
+    {
+      "fold": 3,
+      "train_start": "2017-01-03",
+      "train_end": "2023-12-29",
+      "test_start": "2025-01-02",
+      "test_end": "2025-12-31",
+      "is_partial_test": false,
+      "train": {
+        "Bull": {
+          "days": 894,
+          "pct": 50.8
+        },
+        "Neutral": {
+          "days": 627,
+          "pct": 35.62
+        },
+        "Bear": {
+          "days": 239,
+          "pct": 13.58
+        },
+        "total": 1760
+      },
+      "calibration": {
+        "Bull": {
+          "days": 242,
+          "pct": 96.03
+        },
+        "Neutral": {
+          "days": 10,
+          "pct": 3.97
+        },
+        "Bear": {
+          "days": 0,
+          "pct": 0.0
+        },
+        "total": 252
+      },
+      "test": {
+        "Bull": {
+          "days": 164,
+          "pct": 65.6
+        },
+        "Neutral": {
+          "days": 66,
+          "pct": 26.4
+        },
+        "Bear": {
+          "days": 20,
+          "pct": 8.0
+        },
+        "total": 250
+      }
+    },
+    {
+      "fold": 4,
+      "train_start": "2017-01-03",
+      "train_end": "2024-12-31",
+      "test_start": "2026-01-02",
+      "test_end": "2026-09-11",
+      "is_partial_test": true,
+      "train": {
+        "Bull": {
+          "days": 1105,
+          "pct": 54.92
+        },
+        "Neutral": {
+          "days": 662,
+          "pct": 32.9
+        },
+        "Bear": {
+          "days": 245,
+          "pct": 12.18
+        },
+        "total": 2012
+      },
+      "calibration": {
+        "Bull": {
+          "days": 164,
+          "pct": 65.6
+        },
+        "Neutral": {
+          "days": 66,
+          "pct": 26.4
+        },
+        "Bear": {
+          "days": 20,
+          "pct": 8.0
+        },
+        "total": 250
+      },
+      "test": {
+        "Bull": {
+          "days": 147,
+          "pct": 84.48
+        },
+        "Neutral": {
+          "days": 27,
+          "pct": 15.52
+        },
+        "Bear": {
+          "days": 0,
+          "pct": 0.0
+        },
+        "total": 174
+      }
+    }
+  ],
+  "anchor_coverage_by_fold_split": [
+    {
+      "fold": 0,
+      "train": {
+        "anchors": 202,
+        "distribution": {
+          "Bull": {
+            "days": 99,
+            "pct": 49.01
+          },
+          "Neutral": {
+            "days": 89,
+            "pct": 44.06
+          },
+          "Bear": {
+            "days": 14,
+            "pct": 6.93
+          },
+          "total": 202
+        }
+      },
+      "calibration": {
+        "anchors": 50,
+        "distribution": {
+          "Bull": {
+            "days": 30,
+            "pct": 60.0
+          },
+          "Neutral": {
+            "days": 20,
+            "pct": 40.0
+          },
+          "Bear": {
+            "days": 0,
+            "pct": 0.0
+          },
+          "total": 50
+        }
+      },
+      "test": {
+        "anchors": 50,
+        "distribution": {
+          "Bull": {
+            "days": 2,
+            "pct": 4.0
+          },
+          "Neutral": {
+            "days": 13,
+            "pct": 26.0
+          },
+          "Bear": {
+            "days": 35,
+            "pct": 70.0
+          },
+          "total": 50
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "train": {
+        "anchors": 252,
+        "distribution": {
+          "Bull": {
+            "days": 138,
+            "pct": 54.76
+          },
+          "Neutral": {
+            "days": 100,
+            "pct": 39.68
+          },
+          "Bear": {
+            "days": 14,
+            "pct": 5.56
+          },
+          "total": 252
+        }
+      },
+      "calibration": {
+        "anchors": 50,
+        "distribution": {
+          "Bull": {
+            "days": 2,
+            "pct": 4.0
+          },
+          "Neutral": {
+            "days": 14,
+            "pct": 28.0
+          },
+          "Bear": {
+            "days": 34,
+            "pct": 68.0
+          },
+          "total": 50
+        }
+      },
+      "test": {
+        "anchors": 50,
+        "distribution": {
+          "Bull": {
+            "days": 29,
+            "pct": 58.0
+          },
+          "Neutral": {
+            "days": 19,
+            "pct": 38.0
+          },
+          "Bear": {
+            "days": 2,
+            "pct": 4.0
+          },
+          "total": 50
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train": {
+        "anchors": 302,
+        "distribution": {
+          "Bull": {
+            "days": 154,
+            "pct": 50.99
+          },
+          "Neutral": {
+            "days": 104,
+            "pct": 34.44
+          },
+          "Bear": {
+            "days": 44,
+            "pct": 14.57
+          },
+          "total": 302
+        }
+      },
+      "calibration": {
+        "anchors": 50,
+        "distribution": {
+          "Bull": {
+            "days": 29,
+            "pct": 58.0
+          },
+          "Neutral": {
+            "days": 19,
+            "pct": 38.0
+          },
+          "Bear": {
+            "days": 2,
+            "pct": 4.0
+          },
+          "total": 50
+        }
+      },
+      "test": {
+        "anchors": 51,
+        "distribution": {
+          "Bull": {
+            "days": 50,
+            "pct": 98.04
+          },
+          "Neutral": {
+            "days": 1,
+            "pct": 1.96
+          },
+          "Bear": {
+            "days": 0,
+            "pct": 0.0
+          },
+          "total": 51
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train": {
+        "anchors": 352,
+        "distribution": {
+          "Bull": {
+            "days": 178,
+            "pct": 50.57
+          },
+          "Neutral": {
+            "days": 127,
+            "pct": 36.08
+          },
+          "Bear": {
+            "days": 47,
+            "pct": 13.35
+          },
+          "total": 352
+        }
+      },
+      "calibration": {
+        "anchors": 51,
+        "distribution": {
+          "Bull": {
+            "days": 50,
+            "pct": 98.04
+          },
+          "Neutral": {
+            "days": 1,
+            "pct": 1.96
+          },
+          "Bear": {
+            "days": 0,
+            "pct": 0.0
+          },
+          "total": 51
+        }
+      },
+      "test": {
+        "anchors": 50,
+        "distribution": {
+          "Bull": {
+            "days": 33,
+            "pct": 66.0
+          },
+          "Neutral": {
+            "days": 13,
+            "pct": 26.0
+          },
+          "Bear": {
+            "days": 4,
+            "pct": 8.0
+          },
+          "total": 50
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train": {
+        "anchors": 403,
+        "distribution": {
+          "Bull": {
+            "days": 223,
+            "pct": 55.33
+          },
+          "Neutral": {
+            "days": 131,
+            "pct": 32.51
+          },
+          "Bear": {
+            "days": 49,
+            "pct": 12.16
+          },
+          "total": 403
+        }
+      },
+      "calibration": {
+        "anchors": 50,
+        "distribution": {
+          "Bull": {
+            "days": 33,
+            "pct": 66.0
+          },
+          "Neutral": {
+            "days": 13,
+            "pct": 26.0
+          },
+          "Bear": {
+            "days": 4,
+            "pct": 8.0
+          },
+          "total": 50
+        }
+      },
+      "test": {
+        "anchors": 33,
+        "distribution": {
+          "Bull": {
+            "days": 28,
+            "pct": 84.85
+          },
+          "Neutral": {
+            "days": 5,
+            "pct": 15.15
+          },
+          "Bear": {
+            "days": 0,
+            "pct": 0.0
+          },
+          "total": 33
+        }
+      }
+    }
+  ]
+}

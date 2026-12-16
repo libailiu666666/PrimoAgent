@@ -1,0 +1,81 @@
+{
+  "built_at": "2026-12-13T07:35:08.765020+00:00",
+  "files": {
+    "src/news_agents_v2/__init__.py": {
+      "sha256": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+      "copied_to": "source/src/news_agents_v2/__init__.py"
+    },
+    "src/news_agents_v2/adapter.py": {
+      "sha256": "0482e8a2b4272759564b7a74a3abcad6d567130e3d097a2cbcdc2e93a8837595",
+      "copied_to": "source/src/news_agents_v2/adapter.py"
+    },
+    "src/news_agents_v2/agents.py": {
+      "sha256": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+      "copied_to": "source/src/news_agents_v2/agents.py"
+    },
+    "src/news_agents_v2/cache.py": {
+      "sha256": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+      "copied_to": "source/src/news_agents_v2/cache.py"
+    },
+    "src/news_agents_v2/codex_contract.py": {
+      "sha256": "170459a829c4910c548d7f2750202a72532ced3333be4d3a4e6805546df83adc",
+      "copied_to": "source/src/news_agents_v2/codex_contract.py"
+    },
+    "src/news_agents_v2/contracts.py": {
+      "sha256": "4bcdc8cb05eb375eefcd5bf1fa84e9478e0d7fc28fb8472d176830126fa2fe6e",
+      "copied_to": "source/src/news_agents_v2/contracts.py"
+    },
+    "src/news_agents_v2/deepseek_backend.py": {
+      "sha256": "21c024e5977ca8f3b91557378614041c0a4bc1318561986ff15ccf24528169b0",
+      "copied_to": "source/src/news_agents_v2/deepseek_backend.py"
+    },
+    "src/news_agents_v2/evidence_localization.py": {
+      "sha256": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+      "copied_to": "source/src/news_agents_v2/evidence_localization.py"
+    },
+    "src/news_agents_v2/isolation.py": {
+      "sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+      "copied_to": "source/src/news_agents_v2/isolation.py"
+    },
+    "src/news_agents_v2/isolation_probe.py": {
+      "sha256": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+      "copied_to": "source/src/news_agents_v2/isolation_probe.py"
+    },
+    "src/news_agents_v2/request_builder.py": {
+      "sha256": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+      "copied_to": "source/src/news_agents_v2/request_builder.py"
+    },
+    "src/news_agents_v2/runner.py": {
+      "sha256": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+      "copied_to": "source/src/news_agents_v2/runner.py"
+    },
+    "src/news_agents_v2/safety.py": {
+      "sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+      "copied_to": "source/src/news_agents_v2/safety.py"
+    },
+    "src/news_agents_v2/schema.py": {
+      "sha256": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+      "copied_to": "source/src/news_agents_v2/schema.py"
+    },
+    "src/news_agents_v2/scorer.py": {
+      "sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+      "copied_to": "source/src/news_agents_v2/scorer.py"
+    },
+    "src/news_agents_v2/validate.py": {
+      "sha256": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+      "copied_to": "source/src/news_agents_v2/validate.py"
+    },
+    "src/news_agents_v2/vocab.py": {
+      "sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "copied_to": "source/src/news_agents_v2/vocab.py"
+    },
+    "scripts/experiments/run_p7b5b_formal.py": {
+      "sha256": "462e17a832c4322e4066ef536b865e7c5a49c0d32284477b61ed3cb1065f2bf6",
+      "copied_to": "source/scripts/experiments/run_p7b5b_formal.py"
+    },
+    "scripts/experiments/run_p7b6d_test.py": {
+      "sha256": "15a7a8070073c15de668c20dba94fafd86df3b7595393c4a4bf58969da9815a5",
+      "copied_to": "source/scripts/experiments/run_p7b6d_test.py"
+    }
+  }
+}

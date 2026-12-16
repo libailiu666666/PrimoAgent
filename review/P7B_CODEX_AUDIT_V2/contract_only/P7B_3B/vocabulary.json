@@ -1,0 +1,62 @@
+{
+  "event_types": [
+    "earnings",
+    "guidance",
+    "merger_acquisition",
+    "management_change",
+    "analyst_rating",
+    "dividend_capital_return",
+    "financing",
+    "lawsuit_regulation",
+    "product",
+    "cybersecurity",
+    "macro",
+    "operational",
+    "workforce_change",
+    "market_movement",
+    "corporate_disclosure",
+    "other",
+    null
+  ],
+  "risk_categories": [
+    "cybersecurity",
+    "lawsuit_regulation",
+    "fraud_accounting",
+    "operational",
+    "earnings",
+    "merger_acquisition",
+    "management_change",
+    "macro",
+    "other",
+    null
+  ],
+  "target_relations": [
+    "direct",
+    "indirect_or_reference",
+    "unsupported",
+    null
+  ],
+  "impact_directions": [
+    "positive",
+    "negative",
+    "neutral",
+    "mixed",
+    null
+  ],
+  "null_semantics": "null is field-level abstention, not an extra direction class",
+  "claim_status": [
+    "reported_fact",
+    "third_party_opinion_or_forecast",
+    "management_statement_or_forecast",
+    "conditional_or_unverified_claim"
+  ],
+  "no_sample_aliases_or_answer_sets": true,
+  "field_description_status": "Codex generic operational clarifications for review; not additional GPT row-level adjudications or a frozen experiment protocol",
+  "event_notes": {
+    "guidance": "Forward-looking guidance/forecast or scope clarification; not merged into earnings.",
+    "earnings": "Reported financial/operating results.",
+    "cybersecurity": "Actual reported attack/breach/exposure event; security strategy discussion alone does not establish an attack.",
+    "corporate_disclosure": "Reported corporate statement, strategy or participation action without a more specific established event.",
+    "other": "Residual actual topic/event, including expository profiles without a specific new corporate disclosure."
+  }
+}

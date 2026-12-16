@@ -1,0 +1,28 @@
+{
+  "task": "P7B.5A 真实模型开发集冒烟测试 — 执行门禁工程 manifest",
+  "date": "2026-12-11",
+  "hash_convention": "physical file bytes SHA-256 (not canonical JSON hash); matches P7B.3B engineering_change_verification.json concurrent_changes_since_task_start current_sha256",
+  "scope_conclusion": "当前工程树与 P7B.4 报告一致：11 项并行工程文件变化的物理字节 SHA-256 与冻结参考中的 current_sha256 逐项完全一致，无进一步漂移。",
+  "source_matches_p7b4_report": true,
+  "tests_rerun_this_task": true,
+  "reported_test_count": 440,
+  "reported_test_result": "440 passed in 99.30s",
+  "generator_declared_stage": "P7B.4 产物构建器：生成 v2 集成协议、typed JSON Schema、词表、提示词清单与 manifest。",
+  "files": [
+    {"path": "output/news_agent_evaluation/v2/manifest.json", "sha256": "b0aa263bea2d7cbcfaa0bab27b2666e40026cbe4b1fa17c198459b90dbd43629"},
+    {"path": "output/news_agent_evaluation/v2/prompts_manifest.json", "sha256": "83b4c7fd1b28f999d324ea1788c0d00a64dccb0e7dc1fd2b93fda28dbbb2c0b0"},
+    {"path": "output/news_agent_evaluation/v2/protocol.json", "sha256": "054861e83b99e125dda3fb473b5d5e76fba2dda63e42a8733ecd247c209b8229"},
+    {"path": "output/news_agent_evaluation/v2/schema.json", "sha256": "36c646bec635a6add3c89cdf5ceec7612b2f1e013444aad9c7397db305bbaa72"},
+    {"path": "output/news_agent_evaluation/v2/vocabulary.json", "sha256": "9f24b36ead8091c4c33a2e7678e8f9b36a4fef527ae8f0b08c7fe2ef605e0c5d"},
+    {"path": "scripts/experiments/run_p7b_v2_artifacts.py", "sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6"},
+    {"path": "src/news_agents_v2/__init__.py", "sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8"},
+    {"path": "src/news_agents_v2/adapter.py", "sha256": "a51d2800a565c581808ff5c935356337619a31e10e6a8abeffcb9b37b31a8f81"},
+    {"path": "src/news_agents_v2/vocab.py", "sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774"},
+    {"path": "tests/news_agents_v2/test_adapter.py", "sha256": "3e6cfe52fd3f8e839ba7727a9bcf3dd0f80d72dd582553f24039529d14307348"},
+    {"path": "tests/news_agents_v2/test_codex_contract.py", "sha256": "0e481835793b082fd4d122023d5763725b261462b8195588707bedcc52af7d9a"}
+  ],
+  "isolation_verification": "pending — verified by existing test_request_builder.py (4 tests, part of 440) + end-to-end check on real dev samples in orchestration",
+  "dependencies_status": {
+    "DEEPSEEK_API_KEY": "UNSET — not in bash env, not in PowerShell Process/User/Machine scope, not in .env (only OPENAI/ANTHROPIC/FINNHUB/FIRECRAWL/PERPLEXITY/ALPHA_VANTAGE/TIINGO keys present)"
+  }
+}

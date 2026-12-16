@@ -1,0 +1,581 @@
+{
+  "case": {
+    "base": "w3",
+    "mode": "r0",
+    "fold": 0,
+    "anchor_date": "2022-01-05",
+    "anchor_id": 267,
+    "cost_bps": 10.0
+  },
+  "reproducible": true,
+  "frozen_log_found": true,
+  "frozen_log_source": "p3",
+  "mismatches": [],
+  "pit_ok": true,
+  "no_leakage": true,
+  "constraints_ok": true,
+  "traceable": {
+    "experts_resolved": true,
+    "fusion_resolved": true,
+    "base_target_rebuilt": true
+  },
+  "n_fills": 19,
+  "passport": {
+    "passport_version": "decision_passport_v1",
+    "passport_id": "02a9897af51a9b96",
+    "decision_body": {
+      "base": "w3",
+      "cost_bps": 10.0,
+      "data_time": {
+        "fold_id": 0,
+        "anchor_id": 267,
+        "anchor_date": "2022-01-05",
+        "feature_as_of": "2022-01-05T21:00:00+00:00",
+        "signal_generated_at": "2022-01-05T21:00:00+00:00",
+        "execution_at": "2022-01-06T14:30:00+00:00",
+        "data_source": "tiingo_adjusted_ohlcv_cache",
+        "data_version": "cc5b4901438f47f67a8f3356884c29fa2883ddc3b69aff8e96686bb15df6552a",
+        "config_hash": "ca3bad52aa2a2d88c84f370f3b9c570158865f71253ca6c13417d9cdb1f8fb4a",
+        "input_evidence_hash": "1fe72ad1b084b45af6b6e6620dd86b9f9b30e28b231d93338fd4b14786bec9a6"
+      },
+      "experts": {
+        "technical": {
+          "expert_id": "technical",
+          "signal_id": null,
+          "state_id": null,
+          "signal_version": "technical_sma20_50_v1",
+          "state_version": "expert_active_state_v1_news5",
+          "available": true,
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "carried_forward": false,
+          "n_carried_forward_symbols": 0,
+          "target": {
+            "AAPL": 0.058823529411764705,
+            "AVGO": 0.058823529411764705,
+            "CAT": 0.058823529411764705,
+            "COST": 0.058823529411764705,
+            "CVX": 0.058823529411764705,
+            "HD": 0.058823529411764705,
+            "JNJ": 0.058823529411764705,
+            "KO": 0.058823529411764705,
+            "LLY": 0.058823529411764705,
+            "MCD": 0.058823529411764705,
+            "META": 0.058823529411764705,
+            "MSFT": 0.058823529411764705,
+            "NEE": 0.058823529411764705,
+            "PFE": 0.058823529411764705,
+            "PG": 0.058823529411764705,
+            "UNH": 0.058823529411764705,
+            "V": 0.058823529411764705
+          },
+          "evidence_ids": {
+            "AAPL": [
+              "['market:AAPL:2022-01-05']"
+            ],
+            "AVGO": [
+              "['market:AVGO:2022-01-05']"
+            ],
+            "CAT": [
+              "['market:CAT:2022-01-05']"
+            ],
+            "COST": [
+              "['market:COST:2022-01-05']"
+            ],
+            "CVX": [
+              "['market:CVX:2022-01-05']"
+            ],
+            "HD": [
+              "['market:HD:2022-01-05']"
+            ],
+            "JNJ": [
+              "['market:JNJ:2022-01-05']"
+            ],
+            "KO": [
+              "['market:KO:2022-01-05']"
+            ],
+            "LLY": [
+              "['market:LLY:2022-01-05']"
+            ],
+            "MCD": [
+              "['market:MCD:2022-01-05']"
+            ],
+            "META": [
+              "['market:META:2022-01-05']"
+            ],
+            "MSFT": [
+              "['market:MSFT:2022-01-05']"
+            ],
+            "NEE": [
+              "['market:NEE:2022-01-05']"
+            ],
+            "PFE": [
+              "['market:PFE:2022-01-05']"
+            ],
+            "PG": [
+              "['market:PG:2022-01-05']"
+            ],
+            "UNH": [
+              "['market:UNH:2022-01-05']"
+            ],
+            "V": [
+              "['market:V:2022-01-05']"
+            ]
+          }
+        },
+        "fundamental": {
+          "expert_id": "fundamental",
+          "signal_id": null,
+          "state_id": null,
+          "signal_version": "fundamental_top10_ranking_v1",
+          "state_version": "expert_active_state_v1_news5",
+          "available": true,
+          "signal_generated_at": "2022-01-03T21:00:00+00:00",
+          "carried_forward": true,
+          "n_carried_forward_symbols": 30,
+          "target": {
+            "AAPL": 0.1,
+            "AMD": 0.1,
+            "JNJ": 0.1,
+            "LLY": 0.1,
+            "META": 0.1,
+            "MSFT": 0.1,
+            "NVDA": 0.1,
+            "PFE": 0.1,
+            "UNH": 0.1,
+            "V": 0.1
+          },
+          "evidence_ids": {
+            "AAPL": [
+              "[]"
+            ],
+            "AMD": [
+              "[]"
+            ],
+            "JNJ": [
+              "[]"
+            ],
+            "LLY": [
+              "[]"
+            ],
+            "META": [
+              "[]"
+            ],
+            "MSFT": [
+              "[]"
+            ],
+            "NVDA": [
+              "[]"
+            ],
+            "PFE": [
+              "[]"
+            ],
+            "UNH": [
+              "[]"
+            ],
+            "V": [
+              "[]"
+            ]
+          }
+        }
+      },
+      "fusion": {
+        "fusion_method": "w3",
+        "expert_weights": {
+          "technical": 0.46943483275663206,
+          "fundamental": 0.5305651672433679
+        },
+        "n_global": 23,
+        "n_regime": 36,
+        "regime": "Bull",
+        "regime_threshold_version": "c8505d0791729119",
+        "fallback_to": null,
+        "fallback_reason": null,
+        "maturity_eval_id": null,
+        "outcome_available_at": "2022-01-12T21:00:00+00:00"
+      },
+      "risk": {
+        "risk_method": "r0",
+        "original_target": {
+          "AAPL": 0.08067033041590338,
+          "AMD": 0.05305651672433679,
+          "AVGO": 0.02761381369156659,
+          "CAT": 0.02761381369156659,
+          "COST": 0.02761381369156659,
+          "CVX": 0.02761381369156659,
+          "HD": 0.02761381369156659,
+          "JNJ": 0.08067033041590338,
+          "KO": 0.02761381369156659,
+          "LLY": 0.08067033041590338,
+          "MCD": 0.02761381369156659,
+          "META": 0.08067033041590338,
+          "MSFT": 0.08067033041590338,
+          "NEE": 0.02761381369156659,
+          "NVDA": 0.05305651672433679,
+          "PFE": 0.08067033041590338,
+          "PG": 0.02761381369156659,
+          "UNH": 0.08067033041590338,
+          "V": 0.08067033041590338
+        },
+        "estimated_vol": null,
+        "vol_window": null,
+        "n_returns": null,
+        "vol_reason": null,
+        "vol_scale_k": null,
+        "expected_turnover": null,
+        "turnover_eta": null,
+        "turnover_controlled": false,
+        "first_build": false,
+        "risk_adjusted_target": {},
+        "final_target": {
+          "AAPL": 0.08067033041590338,
+          "AMD": 0.05305651672433679,
+          "AVGO": 0.02761381369156659,
+          "CAT": 0.02761381369156659,
+          "COST": 0.02761381369156659,
+          "CVX": 0.02761381369156659,
+          "HD": 0.02761381369156659,
+          "JNJ": 0.08067033041590338,
+          "KO": 0.02761381369156659,
+          "LLY": 0.08067033041590338,
+          "MCD": 0.02761381369156659,
+          "META": 0.08067033041590338,
+          "MSFT": 0.08067033041590338,
+          "NEE": 0.02761381369156659,
+          "NVDA": 0.05305651672433679,
+          "PFE": 0.08067033041590338,
+          "PG": 0.02761381369156659,
+          "UNH": 0.08067033041590338,
+          "V": 0.08067033041590338
+        },
+        "final_stock_exposure": 0.9999999999999999,
+        "target_vol": null,
+        "turnover_budget": null,
+        "fixed_exposure": null,
+        "risk_target_not_reached": false
+      }
+    },
+    "execution": {
+      "execution_date": "2022-01-06",
+      "n_fills": 19,
+      "total_commission": 99.9000999000999,
+      "total_slippage": 0.0,
+      "total_notional": 99900.09990009989,
+      "constraint_checks": {
+        "causal_order": true,
+        "nonnegative_weights": true,
+        "no_leverage": true,
+        "cash_safe": true,
+        "positions_within_universe": true
+      },
+      "fills": [
+        {
+          "record_type": "fill",
+          "symbol": "AAPL",
+          "direction": "BUY",
+          "qty": 47.7694946544816,
+          "fill_price": 168.7054494885,
+          "notional": 8058.974067522816,
+          "commission": 8.058974067522817,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "AMD",
+          "direction": "BUY",
+          "qty": 38.91879962634971,
+          "fill_price": 136.19,
+          "notional": 5300.351321112566,
+          "commission": 5.300351321112567,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "AVGO",
+          "direction": "BUY",
+          "qty": 46.6952301026335,
+          "fill_price": 59.077184979,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "CAT",
+          "direction": "BUY",
+          "qty": 13.499213549528882,
+          "fill_price": 204.3543304422,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "COST",
+          "direction": "BUY",
+          "qty": 5.318965492019832,
+          "fill_price": 518.6389628865,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "CVX",
+          "direction": "BUY",
+          "qty": 26.950876660280414,
+          "fill_price": 102.3574402118,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "HD",
+          "direction": "BUY",
+          "qty": 7.635164446435653,
+          "fill_price": 361.3049549572,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "JNJ",
+          "direction": "BUY",
+          "qty": 53.461268506261845,
+          "fill_price": 150.7441610103,
+          "notional": 8058.974067522816,
+          "commission": 8.058974067522817,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "KO",
+          "direction": "BUY",
+          "qty": 52.088617781774424,
+          "fill_price": 52.9601833162,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "LLY",
+          "direction": "BUY",
+          "qty": 32.3111344350092,
+          "fill_price": 249.4178619365,
+          "notional": 8058.974067522816,
+          "commission": 8.058974067522817,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "MCD",
+          "direction": "BUY",
+          "qty": 11.49606047538291,
+          "fill_price": 239.9624421181,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "META",
+          "direction": "BUY",
+          "qty": 25.18054181970906,
+          "fill_price": 320.0476830572,
+          "notional": 8058.974067522815,
+          "commission": 8.058974067522815,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "MSFT",
+          "direction": "BUY",
+          "qty": 26.768549871840538,
+          "fill_price": 301.0612867005,
+          "notional": 8058.974067522816,
+          "commission": 8.058974067522817,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "NEE",
+          "direction": "BUY",
+          "qty": 35.25239430046574,
+          "fill_price": 78.2534860724,
+          "notional": 2758.6227464102485,
+          "commission": 2.7586227464102486,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "NVDA",
+          "direction": "BUY",
+          "qty": 192.57996803659628,
+          "fill_price": 27.5228590759,
+          "notional": 5300.351321112566,
+          "commission": 5.300351321112567,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "PFE",
+          "direction": "BUY",
+          "qty": 188.85363343072734,
+          "fill_price": 42.6731216187,
+          "notional": 8058.974067522816,
+          "commission": 8.058974067522817,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "PG",
+          "direction": "BUY",
+          "qty": 18.966976059093188,
+          "fill_price": 145.4434664659,
+          "notional": 2758.622746410248,
+          "commission": 2.758622746410248,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "UNH",
+          "direction": "BUY",
+          "qty": 18.211303695892557,
+          "fill_price": 442.5259279675,
+          "notional": 8058.974067522817,
+          "commission": 8.058974067522817,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        },
+        {
+          "record_type": "fill",
+          "symbol": "V",
+          "direction": "BUY",
+          "qty": 38.36695455302056,
+          "fill_price": 210.0498765516,
+          "notional": 8058.974067522817,
+          "commission": 8.058974067522817,
+          "slippage": 0.0,
+          "execution_date": "2022-01-06",
+          "execution_at": "2022-01-06T14:30:00+00:00",
+          "feature_as_of": "2022-01-05T21:00:00+00:00",
+          "signal_generated_at": "2022-01-05T21:00:00+00:00",
+          "causal_order_ok": true,
+          "nonnegative_qty_ok": true
+        }
+      ]
+    },
+    "generated_at": "2026-12-10T09:53:54.337153+00:00"
+  },
+  "passport_valid": true,
+  "label": "牛市(Bull)"
+}

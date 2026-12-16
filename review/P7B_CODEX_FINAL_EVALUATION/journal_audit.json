@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "input_begin": 66,
+    "slot": 264,
+    "call_begin": 190,
+    "call_end": 190,
+    "input_end": 66
+  },
+  "errors": [],
+  "orphan_begins": [],
+  "unfinished_inputs": [],
+  "unique_slot_events": 264,
+  "input_order_matches_public": true,
+  "recomputed_cumulative_conservative_USD": 0.5678341999999998,
+  "durability_limit": "call_end is called AFTER analyze/review/audit parsing, not before; _write buffered, flush at input_end, no fsync. Current190 pairs complete, but not a proof of crash-proof per-response durable logging.",
+  "event_timestamps": "No per-event wall-clock timestamps; t is event type.",
+  "no_runtime_failure_test_executed_by_this_audit": true
+}

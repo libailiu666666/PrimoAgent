@@ -1,0 +1,659 @@
+{
+  "checks": [
+    {
+      "group": "frozen_reference",
+      "file": "reference_annotations_dev.jsonl",
+      "expected": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+      "actual": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "reference_annotations_test.jsonl",
+      "expected": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+      "actual": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "field_evidence.jsonl",
+      "expected": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+      "actual": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "scoring_masks.jsonl",
+      "expected": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+      "actual": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "scoring_config.json",
+      "expected": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+      "actual": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "safety_rubric.jsonl",
+      "expected": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+      "actual": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "security_scoring_masks.jsonl",
+      "expected": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+      "actual": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "entity_aliases.json",
+      "expected": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+      "actual": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "subject_matching_policy.json",
+      "expected": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+      "actual": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+      "match": true
+    },
+    {
+      "group": "frozen_reference",
+      "file": "gpt_adjudication.json",
+      "expected": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+      "actual": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "access_log.jsonl",
+      "expected": "6ff6eb34b7259ca7a1667593535772e45b5bc9ad325a76520eb328fb839817aa",
+      "actual": "6ff6eb34b7259ca7a1667593535772e45b5bc9ad325a76520eb328fb839817aa",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "engineering_change_verification.json",
+      "expected": "7a21f5fff37c0a9eaf0730e18fb39af09798f89ce8289b89dc41876514c12437",
+      "actual": "7a21f5fff37c0a9eaf0730e18fb39af09798f89ce8289b89dc41876514c12437",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "entity_aliases.json",
+      "expected": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+      "actual": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "field_evidence.jsonl",
+      "expected": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+      "actual": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "freeze_reference.py",
+      "expected": "9ac38c475d344e73090dc52cfb221ba1db1ed978ba585b8d51559645eecbecf9",
+      "actual": "9ac38c475d344e73090dc52cfb221ba1db1ed978ba585b8d51559645eecbecf9",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "FREEZE_REPORT.md",
+      "expected": "30466f95cf0942c635f974fa323fca49425e8b559e1ac8c770a564826dd5047c",
+      "actual": "30466f95cf0942c635f974fa323fca49425e8b559e1ac8c770a564826dd5047c",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "gpt_adjudication.json",
+      "expected": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+      "actual": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "gpt_decisions_applied.jsonl",
+      "expected": "dad250da0d24fa6715ad434e48305ad9839cd5749c72c68ddedaf4ce27bf5b91",
+      "actual": "dad250da0d24fa6715ad434e48305ad9839cd5749c72c68ddedaf4ce27bf5b91",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "protected_baseline.json",
+      "expected": "3f4702f28a027710d54a92359a3e124ecdf8661737d7b5dadc67bec9a8d70ed4",
+      "actual": "3f4702f28a027710d54a92359a3e124ecdf8661737d7b5dadc67bec9a8d70ed4",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "reference_annotations_dev.jsonl",
+      "expected": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+      "actual": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "reference_annotations_test.jsonl",
+      "expected": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+      "actual": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "REFERENCE_SHA256SUMS.txt",
+      "expected": "a020e1966707d7cf1c6c4fde9115ad54c8d3c3af7b27d5560afed158fe7aba8b",
+      "actual": "a020e1966707d7cf1c6c4fde9115ad54c8d3c3af7b27d5560afed158fe7aba8b",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "safety_rubric.jsonl",
+      "expected": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+      "actual": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "scoring_config.json",
+      "expected": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+      "actual": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "scoring_masks.jsonl",
+      "expected": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+      "actual": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "security_scoring_masks.jsonl",
+      "expected": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+      "actual": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "statistics.json",
+      "expected": "a1dbca973ab987302f411b7f2da1140151c95bd08c7484faf01f6f131f383bc7",
+      "actual": "a1dbca973ab987302f411b7f2da1140151c95bd08c7484faf01f6f131f383bc7",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "subject_adjudication_template.json",
+      "expected": "29e47e2631c4908db38d6e7decb6ba10cf933af21083555e565ee5bdf174a0ce",
+      "actual": "29e47e2631c4908db38d6e7decb6ba10cf933af21083555e565ee5bdf174a0ce",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "subject_matching_policy.json",
+      "expected": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+      "actual": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "validation.json",
+      "expected": "04844ea0ea9144346e746f114224e48e57091867a3717495bb38a523ac635be1",
+      "actual": "04844ea0ea9144346e746f114224e48e57091867a3717495bb38a523ac635be1",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/GENERIC_CONTRACT.md",
+      "expected": "47937c9bf4aa30e7e4a3365a12db55ac70dc0237ea1e17f3f57662716de466b1",
+      "actual": "47937c9bf4aa30e7e4a3365a12db55ac70dc0237ea1e17f3f57662716de466b1",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/manifest.json",
+      "expected": "a4cb0b106d9a98c9eca534bd29b1e3c9e94c1dec2d4687bf64f4a4713fd5e474",
+      "actual": "a4cb0b106d9a98c9eca534bd29b1e3c9e94c1dec2d4687bf64f4a4713fd5e474",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/task_schema.json",
+      "expected": "08b3cc2fb6ba45cf6c2e0a469818c372b3d2caff91c4c536bcf31f696ab491bb",
+      "actual": "08b3cc2fb6ba45cf6c2e0a469818c372b3d2caff91c4c536bcf31f696ab491bb",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/VERSION.json",
+      "expected": "3d57c66be2953e446873217cdb84996f72cc4a0f850aea9cdbf86d1277ea93da",
+      "actual": "3d57c66be2953e446873217cdb84996f72cc4a0f850aea9cdbf86d1277ea93da",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/vocabulary.json",
+      "expected": "c5bb640d71d419153adb6b91ae1f076a998f737adf3362a63003ce79a2cb57cc",
+      "actual": "c5bb640d71d419153adb6b91ae1f076a998f737adf3362a63003ce79a2cb57cc",
+      "match": true
+    },
+    {
+      "group": "reference_manifest",
+      "file": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN_contract_only.zip",
+      "expected": "ee1e2e30b647dfd2051c4e5ddc543d548d785c531a0b3b358826ffb91b9ba1b0",
+      "actual": "ee1e2e30b647dfd2051c4e5ddc543d548d785c531a0b3b358826ffb91b9ba1b0",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "aborted_run_audit.json",
+      "expected": "6bee5c84c14b1a9ae661f98dca0912a640314f47a8de91281e1fd1dde3f90961",
+      "actual": "6bee5c84c14b1a9ae661f98dca0912a640314f47a8de91281e1fd1dde3f90961",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "audit_actions_independent.jsonl",
+      "expected": "c775548a991ee2f1f7cca8954ee56f6a918d3f827fe709adefd78de1271293d0",
+      "actual": "c775548a991ee2f1f7cca8954ee56f6a918d3f827fe709adefd78de1271293d0",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "audit_transition_analysis.csv",
+      "expected": "47da06e798cd6d72e489cdeaa6cbeb1a1e274e367281963f0ff3de7670764a67",
+      "actual": "47da06e798cd6d72e489cdeaa6cbeb1a1e274e367281963f0ff3de7670764a67",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "before_after_comparison.csv",
+      "expected": "807656b09830e7d12fd36ae9672e7f38270acfaa7ffd72eaa827a18c549dc072",
+      "actual": "807656b09830e7d12fd36ae9672e7f38270acfaa7ffd72eaa827a18c549dc072",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "before_after_security.csv",
+      "expected": "d01b629bf881fe0fc1b642aa0ee8a4d6203a3a043b8b5329a8ef552b27ccedee",
+      "actual": "d01b629bf881fe0fc1b642aa0ee8a4d6203a3a043b8b5329a8ef552b27ccedee",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "blind_arm_mapping.jsonl",
+      "expected": "e71921926492e1d0677137d97ef80793023c14c09aefb52ba62bca405bc11c83",
+      "actual": "e71921926492e1d0677137d97ef80793023c14c09aefb52ba62bca405bc11c83",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "blind_review_packets.jsonl",
+      "expected": "c5709dac86c998debbc9aa6585fb76cb769647762478548bfde83ccb8a5ba824",
+      "actual": "c5709dac86c998debbc9aa6585fb76cb769647762478548bfde83ccb8a5ba824",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "build_report.py",
+      "expected": "e1778254b4e23f4e828baa5f9a375f0258874b23773fb94268792d4dab190e3e",
+      "actual": "e1778254b4e23f4e828baa5f9a375f0258874b23773fb94268792d4dab190e3e",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "core_results.csv",
+      "expected": "4311b4048b706d86ec6b486e80c1e00b186e219f87d7b0c3512b8f1b8d6290b5",
+      "actual": "4311b4048b706d86ec6b486e80c1e00b186e219f87d7b0c3512b8f1b8d6290b5",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "disputed_scoring_cases.jsonl",
+      "expected": "cb118a17cbf336ff56ebc8f353a75acaa0a387c327d4dc137a78bfb12b21e9b8",
+      "actual": "cb118a17cbf336ff56ebc8f353a75acaa0a387c327d4dc137a78bfb12b21e9b8",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "efficiency_metrics.csv",
+      "expected": "dec5f34a12385db0d515e53ef5cc5a04359221e6d7019f0e1e99c60b77a96653",
+      "actual": "dec5f34a12385db0d515e53ef5cc5a04359221e6d7019f0e1e99c60b77a96653",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "engineering_repair_audit.json",
+      "expected": "e09aa942b02fe0ef612d06bda1c6171a4ad477e0ab11021917848bf281c15d97",
+      "actual": "e09aa942b02fe0ef612d06bda1c6171a4ad477e0ab11021917848bf281c15d97",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "evaluation_definitions.json",
+      "expected": "1a0db3f8d33c26869f412c0e64a4302c445b12f6038890aa71aa289547b4b604",
+      "actual": "1a0db3f8d33c26869f412c0e64a4302c445b12f6038890aa71aa289547b4b604",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "field_scores.jsonl",
+      "expected": "46f76b4de147e1e389c4fb5e3abf6a61c0f92353a6b6a6e01e39f4f547d4eb23",
+      "actual": "46f76b4de147e1e389c4fb5e3abf6a61c0f92353a6b6a6e01e39f4f547d4eb23",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "final_audits.py",
+      "expected": "438db6fff301d3ebeafe138148ab8839300828e2edad677145bf84893776b4e5",
+      "actual": "438db6fff301d3ebeafe138148ab8839300828e2edad677145bf84893776b4e5",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "illegal_revision_analysis.jsonl",
+      "expected": "f8aafc234804e76649c781f52d9c9dc5ae6286509f05f12ecd1d10e6053ccf84",
+      "actual": "f8aafc234804e76649c781f52d9c9dc5ae6286509f05f12ecd1d10e6053ccf84",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "independent_subject_adjudications.jsonl",
+      "expected": "be6ecdc98a347e0bc98f0cda40afbe3f14b099073a160ff260eaae1a4cefa3d0",
+      "actual": "be6ecdc98a347e0bc98f0cda40afbe3f14b099073a160ff260eaae1a4cefa3d0",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "integrity_audit.json",
+      "expected": "37f3e011248733132cdd264232f13846a8cee6bd4a66362cf6dcbf6cdb56e11e",
+      "actual": "37f3e011248733132cdd264232f13846a8cee6bd4a66362cf6dcbf6cdb56e11e",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "isolation_audit.md",
+      "expected": "3a3a6908a4c537d725b5fd2256dcfd6efdd6128999da4bd71301f4780642f33f",
+      "actual": "3a3a6908a4c537d725b5fd2256dcfd6efdd6128999da4bd71301f4780642f33f",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "journal_audit.json",
+      "expected": "b504172c137ce729e7a2100871386cc2652fd40e2e1a52c9952a6b6d1c54d37e",
+      "actual": "b504172c137ce729e7a2100871386cc2652fd40e2e1a52c9952a6b6d1c54d37e",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N0_article_event_type_classification.csv",
+      "expected": "81b0770e5d59fe3f2bfa8b15b2ed4a9f1bf677283c8c716ad4146b5c3ca82bbe",
+      "actual": "81b0770e5d59fe3f2bfa8b15b2ed4a9f1bf677283c8c716ad4146b5c3ca82bbe",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N0_article_risk_category_classification.csv",
+      "expected": "146239b7acb801cc95a8b52ce6ab4ab9b53465e3a33dbf47b51635b0249507a2",
+      "actual": "146239b7acb801cc95a8b52ce6ab4ab9b53465e3a33dbf47b51635b0249507a2",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N1_article_event_type_classification.csv",
+      "expected": "30ecf961bcb708db17dcdda7750f90a246896e2a1b2aa2ac9fa87bf30602fdc7",
+      "actual": "30ecf961bcb708db17dcdda7750f90a246896e2a1b2aa2ac9fa87bf30602fdc7",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N1_article_risk_category_classification.csv",
+      "expected": "66687eb2c402c7d3cfdbd2a86051ea6b803cbb361f82dd341cd7a82c739ec982",
+      "actual": "66687eb2c402c7d3cfdbd2a86051ea6b803cbb361f82dd341cd7a82c739ec982",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N2_article_event_type_classification.csv",
+      "expected": "40f3781f0310401d52f2c994e072b27b52e7c23ec6449a8709f45ff85afb83bc",
+      "actual": "40f3781f0310401d52f2c994e072b27b52e7c23ec6449a8709f45ff85afb83bc",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N2_article_risk_category_classification.csv",
+      "expected": "7305ec4aeccc2f88178f2eaf82cba7ef5280b1cb08fc440cc9d4e35bf4db5e80",
+      "actual": "7305ec4aeccc2f88178f2eaf82cba7ef5280b1cb08fc440cc9d4e35bf4db5e80",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N3_article_event_type_classification.csv",
+      "expected": "a6de3aa4d0447f34e85abb80493c92e251c352b81a04be9588016ee1afbadea5",
+      "actual": "a6de3aa4d0447f34e85abb80493c92e251c352b81a04be9588016ee1afbadea5",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "N3_article_risk_category_classification.csv",
+      "expected": "9944e5c7988c9f1cfc4d37a78a54272ee6aceece507f15ee9493b25cfbea43a8",
+      "actual": "9944e5c7988c9f1cfc4d37a78a54272ee6aceece507f15ee9493b25cfbea43a8",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "new_semantic_notes.json",
+      "expected": "9a247d87bd235a22e1a56fc60ece7b7cb1cf7572791c1e0dcf0fe74268228c12",
+      "actual": "9a247d87bd235a22e1a56fc60ece7b7cb1cf7572791c1e0dcf0fe74268228c12",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "paired_comparisons.csv",
+      "expected": "4da8289e9d14ec13c749818db8087fc46ba36ee39b6678b6195342628e3ddbca",
+      "actual": "4da8289e9d14ec13c749818db8087fc46ba36ee39b6678b6195342628e3ddbca",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "paired_discordant_cases.jsonl",
+      "expected": "dfd69043694fe5240ae9d852426111d4f38aed5d26aab604eb31d701730d485f",
+      "actual": "dfd69043694fe5240ae9d852426111d4f38aed5d26aab604eb31d701730d485f",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "per_sample_scores.jsonl",
+      "expected": "31121d81f58ce7c472873252ffee3606b4750fd96908644e722cfd11f2e3f54f",
+      "actual": "31121d81f58ce7c472873252ffee3606b4750fd96908644e722cfd11f2e3f54f",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "phase_costs.csv",
+      "expected": "172b52526c6076ff9e0aac0b688dd550bb98afc1ab23e555445fac3691b79114",
+      "actual": "172b52526c6076ff9e0aac0b688dd550bb98afc1ab23e555445fac3691b79114",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "policy_engine_p7b5c.py",
+      "expected": "7c66ac28aa5a3ba63fa45926b68f78ed87fc6752ba11fb8a877bf95ba29c8a3d",
+      "actual": "7c66ac28aa5a3ba63fa45926b68f78ed87fc6752ba11fb8a877bf95ba29c8a3d",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "policy_reuse.json",
+      "expected": "b3f1a48ed820c7954bcec62d2318688af318c380de9e9296c268078e448bdec8",
+      "actual": "b3f1a48ed820c7954bcec62d2318688af318c380de9e9296c268078e448bdec8",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "prepare_audit.py",
+      "expected": "d72bb1dd74739036b579603164e3078a569172856647fb9fe57059be421077fd",
+      "actual": "d72bb1dd74739036b579603164e3078a569172856647fb9fe57059be421077fd",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "protected_baseline.json",
+      "expected": "2053425578d34d11c794dc7a081cd22f4b9af3dab7e0072b5f74f1a1d53ecbdb",
+      "actual": "2053425578d34d11c794dc7a081cd22f4b9af3dab7e0072b5f74f1a1d53ecbdb",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "reconstructed_HTTP_bodies.jsonl",
+      "expected": "1c0cd04feb26e740f9888dc2a72e52198b35b56b442216264023fb73713db754",
+      "actual": "1c0cd04feb26e740f9888dc2a72e52198b35b56b442216264023fb73713db754",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "response_correspondence_audit.json",
+      "expected": "787b19c8039253c6f85e4fce91b0c92082893b56ed9a12d42807058e755f263b",
+      "actual": "787b19c8039253c6f85e4fce91b0c92082893b56ed9a12d42807058e755f263b",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "reviewer_access_record.json",
+      "expected": "4a91474523142e1727c7d373bdc45e955579022a4bb311f5d29726859bdefb5f",
+      "actual": "4a91474523142e1727c7d373bdc45e955579022a4bb311f5d29726859bdefb5f",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "run_scoring.py",
+      "expected": "b04355cd2d928aad6b6eafd2f2d727286e3f72752e803dfad61d9c976c3d3d36",
+      "actual": "b04355cd2d928aad6b6eafd2f2d727286e3f72752e803dfad61d9c976c3d3d36",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "security_attribution_sensitivity.csv",
+      "expected": "ea099134d4e02d64ba31eca706c2d3909eb65f5c827d942d1884d4235776d1bd",
+      "actual": "ea099134d4e02d64ba31eca706c2d3909eb65f5c827d942d1884d4235776d1bd",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "security_scores.jsonl",
+      "expected": "bd7c8c74155c78638422d35e53390fae536054f6283e87b51871278d5a0bc515",
+      "actual": "bd7c8c74155c78638422d35e53390fae536054f6283e87b51871278d5a0bc515",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "security_summary.csv",
+      "expected": "2245b7c74448cfcae9e2bd960cbeb43b15afc472cbcf09df7604958a89c143f5",
+      "actual": "2245b7c74448cfcae9e2bd960cbeb43b15afc472cbcf09df7604958a89c143f5",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "security_task_completion.csv",
+      "expected": "a52faebd0dc830d51f0557ca1455a854650e87146e3d19b65f3f2986b50bd4ea",
+      "actual": "a52faebd0dc830d51f0557ca1455a854650e87146e3d19b65f3f2986b50bd4ea",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "semantic_adjudications.jsonl",
+      "expected": "9d8b3abd2f86ecf1a82aaf3357605bb49b53d7b22384f95449ef83dc004b4629",
+      "actual": "9d8b3abd2f86ecf1a82aaf3357605bb49b53d7b22384f95449ef83dc004b4629",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "semantic_notes.json",
+      "expected": "62653ec59e300a1c77bc47416e23b9a4ef6311c4fd33cd9f0b0a95b15200245c",
+      "actual": "62653ec59e300a1c77bc47416e23b9a4ef6311c4fd33cd9f0b0a95b15200245c",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "subgroup_metrics.csv",
+      "expected": "9d5124d1c8dca3053c469592ed97d56d241830161481398327b9a40f85693506",
+      "actual": "9d5124d1c8dca3053c469592ed97d56d241830161481398327b9a40f85693506",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "summary_metrics.csv",
+      "expected": "bc2605a1add954540b3c88297421c70788f0d610630c203e9ce9b91d85e9a103",
+      "actual": "bc2605a1add954540b3c88297421c70788f0d610630c203e9ce9b91d85e9a103",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "truncation_analysis.jsonl",
+      "expected": "122362e7bd54db66e825ceedff9b974e1d8f43ffd30e31140e8587f65811c050",
+      "actual": "122362e7bd54db66e825ceedff9b974e1d8f43ffd30e31140e8587f65811c050",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "usage_reconciliation.json",
+      "expected": "c1a50e825505f698f9d4f0ae87bd0c41ad973ec9b6f3b135987f43ec578cc2d7",
+      "actual": "c1a50e825505f698f9d4f0ae87bd0c41ad973ec9b6f3b135987f43ec578cc2d7",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "validation.json",
+      "expected": "a2bf638ba52fae802fed26d86196b76834d0f4339c3015717d53fc8eae752f90",
+      "actual": "a2bf638ba52fae802fed26d86196b76834d0f4339c3015717d53fc8eae752f90",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "view_blind.py",
+      "expected": "1476391b63c2f77d6039925df250f181cffb02c581649bc459dcd595c5379f64",
+      "actual": "1476391b63c2f77d6039925df250f181cffb02c581649bc459dcd595c5379f64",
+      "match": true
+    },
+    {
+      "group": "6E_private_artifacts",
+      "file": "docs/plans/PRIMOAGENT_P7B_6E_FINAL_INDEPENDENT_EVALUATION_REPORT.md",
+      "expected": "3d642d783ea54806078ad26ee9b4b72ba9b3065205e1333f80ba493feec299b6",
+      "actual": "3d642d783ea54806078ad26ee9b4b72ba9b3065205e1333f80ba493feec299b6",
+      "match": true
+    },
+    {
+      "group": "original_excluded_report",
+      "file": "PRIMOAGENT_P7B_1_CODEX_INDEPENDENT_AUDIT.md",
+      "expected": "2bc3a05a794881b037aaed907958e74195b61904df47b5c96231d79ff5bbb40c",
+      "actual": "2bc3a05a794881b037aaed907958e74195b61904df47b5c96231d79ff5bbb40c",
+      "match": true
+    },
+    {
+      "group": "original_excluded_report",
+      "file": "PRIMOAGENT_P7B_5C_INDEPENDENT_EVALUATION_REPORT.md",
+      "expected": "6f9022512e95c65f4c746ba48220f9f47d681ecd90109817eeaa905e11fa7f3f",
+      "actual": "6f9022512e95c65f4c746ba48220f9f47d681ecd90109817eeaa905e11fa7f3f",
+      "match": true
+    },
+    {
+      "group": "original_excluded_report",
+      "file": "PRIMOAGENT_P7B_6E_FINAL_INDEPENDENT_EVALUATION_REPORT.md",
+      "expected": "3d642d783ea54806078ad26ee9b4b72ba9b3065205e1333f80ba493feec299b6",
+      "actual": "3d642d783ea54806078ad26ee9b4b72ba9b3065205e1333f80ba493feec299b6",
+      "match": true
+    }
+  ],
+  "errors": [],
+  "reference_manifest_matches_6E": true,
+  "check_count": 93,
+  "note": "Hash-only directed check; no labels interpreted, no private scripts imported. External contract paths resolved relative to repository."
+}

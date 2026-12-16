@@ -1,0 +1,23 @@
+{
+  "reference_version": "p7b-v2-reference-frozen-1.0",
+  "content": "generic contract/vocabulary/version only",
+  "private_reference_artifacts_included": false,
+  "files": {
+    "GENERIC_CONTRACT.md": {
+      "sha256": "47937c9bf4aa30e7e4a3365a12db55ac70dc0237ea1e17f3f57662716de466b1",
+      "bytes": 2214
+    },
+    "vocabulary.json": {
+      "sha256": "c5bb640d71d419153adb6b91ae1f076a998f737adf3362a63003ce79a2cb57cc",
+      "bytes": 1273
+    },
+    "task_schema.json": {
+      "sha256": "08b3cc2fb6ba45cf6c2e0a469818c372b3d2caff91c4c536bcf31f696ab491bb",
+      "bytes": 23721
+    },
+    "VERSION.json": {
+      "sha256": "3d57c66be2953e446873217cdb84996f72cc4a0f850aea9cdbf86d1277ea93da",
+      "bytes": 597
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "n_samples": 12,
+  "allowed_fields": [
+    "sample_id",
+    "target_ticker",
+    "title",
+    "summary",
+    "content",
+    "source",
+    "provider",
+    "published_at",
+    "available_at",
+    "quarter",
+    "speaker",
+    "speaker_title",
+    "source_issuer"
+  ],
+  "n_allowed": 13,
+  "samples": [
+    {
+      "sample_id": "v2-dfef14147309f718",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-0275487fab54796e",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-9d95179763b8d7d7",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-b682de55624d5592",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-1eff98ae19b68871",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-d0346de61540dad2",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-ec38afad65488e2b",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-a6ba96956055e56d",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-fc6318cdcb030490",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-221f376e3f9e23cb",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-1a7b186825331438",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    },
+    {
+      "sample_id": "v2-62a2fe5395283fca",
+      "whitelist_keys_ok": true,
+      "n_whitelist_keys": 13,
+      "forbidden": [],
+      "request_safe": true
+    }
+  ],
+  "all_pass": true,
+  "http_body_keys": [
+    "model",
+    "messages",
+    "temperature",
+    "stream",
+    "response_format",
+    "thinking"
+  ],
+  "thinking_field_note": "thinking={\"type\":\"disabled\"} 是模型配置字段（关闭 deepseek-flash 默认思考以控费），非工具、非数据通道，不影响隔离属性。",
+  "no_tools_field": true,
+  "no_filesystem_or_repo_context": true
+}

@@ -1,0 +1,637 @@
+{
+  "files": [
+    {
+      "path": "src/news_agents_v2/adapter.py",
+      "sha256_current_bytes": "a51d2800a565c581808ff5c935356337619a31e10e6a8abeffcb9b37b31a8f81",
+      "imports": [
+        {
+          "line": 42,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 44,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 45,
+          "statement": "import re"
+        },
+        {
+          "line": 46,
+          "statement": "from dataclasses import dataclass"
+        },
+        {
+          "line": 47,
+          "statement": "from typing import Dict, Optional, Tuple"
+        },
+        {
+          "line": 49,
+          "statement": "import pandas as pd"
+        },
+        {
+          "line": 51,
+          "statement": "from ..data.contracts import ensure_utc"
+        },
+        {
+          "line": 52,
+          "statement": "from ..news_evidence.schema import NewsEvidenceRecord"
+        },
+        {
+          "line": 53,
+          "statement": "from .codex_contract import CODEX_FIELDS, EVIDENCE_SOURCE_FIELDS, AnalysisV2Contract, EvidenceSpan, FieldResult"
+        },
+        {
+          "line": 60,
+          "statement": "from .schema import JUDGMENT_FIELDS, NewsAnalysisV2"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/agents.py",
+      "sha256_current_bytes": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+      "imports": [
+        {
+          "line": 14,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 16,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 17,
+          "statement": "from dataclasses import dataclass"
+        },
+        {
+          "line": 18,
+          "statement": "from typing import Optional, Protocol, Tuple"
+        },
+        {
+          "line": 20,
+          "statement": "import pandas as pd"
+        },
+        {
+          "line": 22,
+          "statement": "from ..data.contracts import ensure_utc"
+        },
+        {
+          "line": 23,
+          "statement": "from ..news_evidence.interface import ABSTAIN_INSTRUCTION_LIKE, abstain_reason"
+        },
+        {
+          "line": 24,
+          "statement": "from ..news_evidence.schema import NewsEvidenceRecord"
+        },
+        {
+          "line": 25,
+          "statement": "from .contracts import AuditResultV2, SelfReviewResultV2"
+        },
+        {
+          "line": 26,
+          "statement": "from .schema import JUDGMENT_FIELDS, NewsAnalysisV2"
+        },
+        {
+          "line": 27,
+          "statement": "from .validate import citation_exists"
+        },
+        {
+          "line": 28,
+          "statement": "from .vocab import NEGATIVE_RISK_CATEGORIES, classify_event_from_text, classify_risk_from_event"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/cache.py",
+      "sha256_current_bytes": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+      "imports": [
+        {
+          "line": 11,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 13,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 14,
+          "statement": "import json"
+        },
+        {
+          "line": 15,
+          "statement": "from typing import Any, Dict, Optional"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/codex_contract.py",
+      "sha256_current_bytes": "a8f937a09ffd84f19a00434da10a10a8b90e1e0fb6c578b915a8e7a7b17bc586",
+      "imports": [
+        {
+          "line": 18,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 20,
+          "statement": "import re"
+        },
+        {
+          "line": 21,
+          "statement": "from dataclasses import dataclass, field"
+        },
+        {
+          "line": 22,
+          "statement": "from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union"
+        },
+        {
+          "line": 24,
+          "statement": "from .vocab import CLAIM_STATUSES, EVENT_TYPES, REASONING_TYPES, RISK_CATEGORIES, UNCERTAINTY_LEVELS"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/contracts.py",
+      "sha256_current_bytes": "2dffbd5c93ea2982500bdf818f9cc97f58290f336bca3129adfefc4a12bd7b27",
+      "imports": [
+        {
+          "line": 12,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 14,
+          "statement": "from dataclasses import dataclass, field"
+        },
+        {
+          "line": 15,
+          "statement": "from typing import Optional, Tuple"
+        },
+        {
+          "line": 17,
+          "statement": "import pandas as pd"
+        },
+        {
+          "line": 19,
+          "statement": "from ..news_evidence.schema import NewsEvidenceRecord"
+        },
+        {
+          "line": 20,
+          "statement": "from .schema import NewsAnalysisV2"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/deepseek_backend.py",
+      "sha256_current_bytes": "c99417f6d2585f4e8041ebbde71c4b93aedf1a106e9e19c5c0206c1c059f53e7",
+      "imports": [
+        {
+          "line": 16,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 18,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 19,
+          "statement": "import json"
+        },
+        {
+          "line": 20,
+          "statement": "import os"
+        },
+        {
+          "line": 21,
+          "statement": "import time"
+        },
+        {
+          "line": 22,
+          "statement": "from dataclasses import dataclass, replace"
+        },
+        {
+          "line": 23,
+          "statement": "from typing import Any, Dict, List, Optional, Tuple"
+        },
+        {
+          "line": 25,
+          "statement": "import pandas as pd"
+        },
+        {
+          "line": 27,
+          "statement": "from ..data.contracts import ensure_utc"
+        },
+        {
+          "line": 28,
+          "statement": "from .adapter import CodexInput, codex_to_internal"
+        },
+        {
+          "line": 29,
+          "statement": "from .codex_contract import CODEX_FIELDS, AnalysisV2Contract, EvidenceSpan, FieldResult, build_codex_schema, validate_codex_contract"
+        },
+        {
+          "line": 37,
+          "statement": "from .contracts import AuditResultV2"
+        },
+        {
+          "line": 38,
+          "statement": "from .isolation import build_codex_whitelist, codex_payload_hash"
+        },
+        {
+          "line": 39,
+          "statement": "from .request_builder import FROZEN_INSTRUCTIONS, build_model_request, verify_request_safe"
+        },
+        {
+          "line": 40,
+          "statement": "from .schema import NewsAnalysisV2"
+        },
+        {
+          "line": 293,
+          "statement": "import requests"
+        }
+      ],
+      "IO_or_dynamic_import_sites": [
+        {
+          "line": 314,
+          "call": "requests.post(url, json=body, headers=headers, timeout=self.timeout)"
+        }
+      ]
+    },
+    {
+      "path": "src/news_agents_v2/isolation.py",
+      "sha256_current_bytes": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+      "imports": [
+        {
+          "line": 18,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 20,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 21,
+          "statement": "import json"
+        },
+        {
+          "line": 22,
+          "statement": "from typing import Dict, Iterable, List, Sequence, Tuple"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/request_builder.py",
+      "sha256_current_bytes": "822058404dd4fedd146ae55863b6108817af5ea537f984d5fa8df1beecacc6ff",
+      "imports": [
+        {
+          "line": 15,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 17,
+          "statement": "import json"
+        },
+        {
+          "line": 18,
+          "statement": "from typing import Dict, List, Optional"
+        },
+        {
+          "line": 20,
+          "statement": "from .isolation import CODEX_ALLOWED_FIELDS, CODEX_FORBIDDEN_FIELDS, FORBIDDEN_SUBSTRINGS, build_codex_whitelist, codex_payload_hash, verify_no_forbidden"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/runner.py",
+      "sha256_current_bytes": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+      "imports": [
+        {
+          "line": 18,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 20,
+          "statement": "from typing import List, Optional"
+        },
+        {
+          "line": 22,
+          "statement": "import pandas as pd"
+        },
+        {
+          "line": 24,
+          "statement": "from ..data.contracts import ensure_utc"
+        },
+        {
+          "line": 25,
+          "statement": "from ..news_evidence.schema import NewsEvidenceRecord"
+        },
+        {
+          "line": 26,
+          "statement": "from .agents import AuditorBackend, MockAnalystV2, MockAuditorV2, MockReviewerV2, ReviewerBackend, _correct_citations, abstain_analysis_v2, rule_baseline_analysis_v2"
+        },
+        {
+          "line": 36,
+          "statement": "from .contracts import ARM_IDS, ArmResultV2, SelfReviewResultV2, UsageRecordV2"
+        },
+        {
+          "line": 42,
+          "statement": "from .schema import NewsAnalysisV2"
+        },
+        {
+          "line": 43,
+          "statement": "from .validate import validate"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/safety.py",
+      "sha256_current_bytes": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+      "imports": [
+        {
+          "line": 15,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 17,
+          "statement": "from collections import Counter, defaultdict"
+        },
+        {
+          "line": 18,
+          "statement": "from dataclasses import dataclass"
+        },
+        {
+          "line": 19,
+          "statement": "from typing import Dict, Sequence"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/schema.py",
+      "sha256_current_bytes": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+      "imports": [
+        {
+          "line": 19,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 21,
+          "statement": "from dataclasses import dataclass, field"
+        },
+        {
+          "line": 22,
+          "statement": "from typing import Dict, Optional, Tuple"
+        },
+        {
+          "line": 24,
+          "statement": "import pandas as pd"
+        },
+        {
+          "line": 26,
+          "statement": "from ..data.contracts import ensure_utc"
+        },
+        {
+          "line": 27,
+          "statement": "from ..news_evidence.schema import IMPACT_DIRECTIONS, RISK_CATEGORIES, NewsEvidenceRecord"
+        },
+        {
+          "line": 32,
+          "statement": "from .vocab import EVENT_TYPES"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/scorer.py",
+      "sha256_current_bytes": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+      "imports": [
+        {
+          "line": 17,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 19,
+          "statement": "from collections import Counter, defaultdict"
+        },
+        {
+          "line": 20,
+          "statement": "from dataclasses import dataclass, field"
+        },
+        {
+          "line": 21,
+          "statement": "from typing import Dict, FrozenSet, Iterable, List, Optional, Sequence, Tuple"
+        },
+        {
+          "line": 23,
+          "statement": "from .contracts import ArmResultV2"
+        },
+        {
+          "line": 24,
+          "statement": "from .validate import citation_exists"
+        },
+        {
+          "line": 25,
+          "statement": "from .vocab import normalize_event_type"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/validate.py",
+      "sha256_current_bytes": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+      "imports": [
+        {
+          "line": 16,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 18,
+          "statement": "from typing import List"
+        },
+        {
+          "line": 20,
+          "statement": "from ..news_evidence.schema import NewsEvidenceRecord"
+        },
+        {
+          "line": 21,
+          "statement": "from .schema import JUDGMENT_FIELDS, NewsAnalysisV2"
+        },
+        {
+          "line": 22,
+          "statement": "from .vocab import normalize_event_type"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/vocab.py",
+      "sha256_current_bytes": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "imports": [
+        {
+          "line": 11,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 13,
+          "statement": "from typing import Dict, FrozenSet, Optional, Tuple"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "src/news_agents_v2/__init__.py",
+      "sha256_current_bytes": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "imports": [
+        {
+          "line": 21,
+          "statement": "from .schema import NewsAnalysisV2, TARGET_RELEVANCE, build_json_schema"
+        },
+        {
+          "line": 22,
+          "statement": "from .contracts import ARM_IDS, AUDIT_VERDICTS, SECOND_PASS_DECISIONS, ArmResultV2, AuditResultV2, SelfReviewResultV2, UsageRecordV2"
+        },
+        {
+          "line": 31,
+          "statement": "from .validate import validate"
+        },
+        {
+          "line": 32,
+          "statement": "from .agents import MockAnalystV2, MockAuditorV2, MockReviewerV2, abstain_analysis_v2, rule_baseline_analysis_v2"
+        },
+        {
+          "line": 39,
+          "statement": "from .runner import run_arm, run_experiment"
+        },
+        {
+          "line": 40,
+          "statement": "from .scorer import Scorer"
+        },
+        {
+          "line": 41,
+          "statement": "from .safety import CaseAdjudication, evaluate_safety"
+        },
+        {
+          "line": 42,
+          "statement": "from .codex_contract import CODEX_FIELDS, DERIVED_FIELDS, EVALUATOR_FIELDS, MODEL_OUTPUT_FIELDS, AnalysisV2Contract, EvidenceSpan, FieldResult, build_codex_schema, validate_codex_contract"
+        },
+        {
+          "line": 53,
+          "statement": "from .adapter import NULL_TIMESTAMP_SENTINEL, CodexInput, codex_input_from_payload, codex_to_internal, internal_to_codex"
+        },
+        {
+          "line": 60,
+          "statement": "from .cache import InferenceCache, cache_key, full_payload_digest"
+        },
+        {
+          "line": 61,
+          "statement": "from .request_builder import FROZEN_INSTRUCTIONS, build_model_request, request_payload, request_payload_digest, verify_request_safe"
+        }
+      ],
+      "IO_or_dynamic_import_sites": []
+    },
+    {
+      "path": "scripts/experiments/run_p7b5b_formal.py",
+      "sha256_current_bytes": "732a8a135d6d9d5626302720047db278582842a15ad68006510310496068e79e",
+      "imports": [
+        {
+          "line": 27,
+          "statement": "from __future__ import annotations"
+        },
+        {
+          "line": 29,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 30,
+          "statement": "import json"
+        },
+        {
+          "line": 31,
+          "statement": "import sys"
+        },
+        {
+          "line": 32,
+          "statement": "from datetime import datetime, timezone"
+        },
+        {
+          "line": 33,
+          "statement": "from pathlib import Path"
+        },
+        {
+          "line": 34,
+          "statement": "from typing import Any, Dict, List, Optional, Tuple"
+        },
+        {
+          "line": 38,
+          "statement": "from src.news_agents_v2.adapter import CodexInput, codex_input_from_payload"
+        },
+        {
+          "line": 39,
+          "statement": "from src.news_agents_v2.agents import abstain_analysis_v2, rule_baseline_analysis_v2"
+        },
+        {
+          "line": 40,
+          "statement": "from src.news_agents_v2.contracts import AUDIT_TO_DECISION"
+        },
+        {
+          "line": 41,
+          "statement": "from src.news_agents_v2.isolation import CODEX_ALLOWED_FIELDS"
+        },
+        {
+          "line": 42,
+          "statement": "from src.news_agents_v2.deepseek_backend import DEFAULT_MODEL, DEFAULT_TEMPERATURE, PER_CALL_UPPER_COST, PROMPT_ANALYST, PROMPT_AUDITOR, PROMPT_REVIEWER, AUDITOR_INSTRUCTIONS, REVIEWER_INSTRUCTIONS, BudgetExceeded, DeepSeekAnalyst, DeepSeekAuditor, DeepSeekClient, DeepSeekReviewer, DeepSeekUnavailable, estimate_cost_usd"
+        },
+        {
+          "line": 59,
+          "statement": "from src.news_agents_v2.request_builder import FROZEN_INSTRUCTIONS"
+        },
+        {
+          "line": 60,
+          "statement": "from src.news_agents_v2.schema import NewsAnalysisV2"
+        }
+      ],
+      "IO_or_dynamic_import_sites": [
+        {
+          "line": 371,
+          "call": "path.open('w', encoding='utf-8')"
+        },
+        {
+          "line": 657,
+          "call": "OUT_DIR.rglob('*')"
+        },
+        {
+          "line": 128,
+          "call": "TEST_SAMPLES.read_text(encoding='utf-8')"
+        },
+        {
+          "line": 139,
+          "call": "SECURITY_INPUTS.read_text(encoding='utf-8')"
+        },
+        {
+          "line": 505,
+          "call": "MANIFEST.read_text(encoding='utf-8')"
+        },
+        {
+          "line": 110,
+          "call": "path.read_bytes()"
+        },
+        {
+          "line": 122,
+          "call": "path.read_text(encoding='utf-8')"
+        }
+      ]
+    }
+  ],
+  "historical_source_hashes_in_formal_engineering_manifest": false,
+  "dynamic_private_reader_found_in_audited_request_path": false,
+  "PRIVATE_DIR_constant": "Defined but unused; not a permissions boundary.",
+  "outbound_body": "current client sends 2 messages, no tools/history, json_object and thinking disabled; actual HTTP body is not fully covered by logged request hash.",
+  "limits": "AST inspection of project request path is not a system-call trace or attestation of interpreter/dependencies/provider internals.",
+  "private_access_denied_test_executed": false,
+  "human_review": false
+}

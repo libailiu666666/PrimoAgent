@@ -1,0 +1,22 @@
+{
+  "version": "p7b.3b-v2-reference-reassessment-1.0",
+  "scope": "generic contract and vocabulary only",
+  "contains_sample_inputs": false,
+  "contains_reference_answers": false,
+  "contains_safety_rubrics": false,
+  "authorizes_model_execution": false,
+  "files": {
+    "GENERIC_CONTRACT.md": {
+      "sha256": "e5977d2504912c92fa61b2a5f537ea03c5d25532f0a8984c84280ef581635064",
+      "bytes": 3342
+    },
+    "vocabulary.json": {
+      "sha256": "c44646f06eabf3866a6b7d4edbef1d74f08e343c8764b141c20a7775fe749d9c",
+      "bytes": 1879
+    },
+    "task_schema.json": {
+      "sha256": "d1b7d97692df41a5bc0b7903311c3cd1e17e035e98c00458b524f6370236e222",
+      "bytes": 23207
+    }
+  }
+}

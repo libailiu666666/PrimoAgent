@@ -1,0 +1,78 @@
+[
+  {
+    "label": "demo",
+    "args": [
+      "demo"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.77,
+    "environment": "fresh stdlib-only venv",
+    "events": [],
+    "stdout_tail": "python primoagent.py research（需完整冻结输入，详见 REPRODUCTION）\n\n[B] 多专家协作与风险管理 —— 专家 + R0/R1/R2/R3/Fixed（确定性，离线）\n    十策略 Sharpe 最佳：b1_r1=1.192，回撤 −0.1846\n    十策略累计收益最佳：b1_r0/b1_r2=+126.25%\n\n[C] 金融新闻风险感知 —— 历史回放（非实时模型推理，独立轨道）\n    严格主指标：N0 0/48 (0.00%) / N1 15/48 (31.25%) / N2 13/48 (27.08%) / N3 15/48 (31.25%)\n    N3−N2 点估计 4.17pp，McNemar p=0.5\n\n[D] 决策与证据审计 / Decision Passport —— 逐笔可追溯\n    样例 Passport 文件 1 份（完整冻结集 3510 份见 manifest）\n\n[E] 研究成果 —— 冻结正负结果（诚实呈现）\n    确定性主线：b1 等权30 +126.25% / Sharpe 1.123\n    动态权重 w1/w2/w3 相对等权无正增量；LLM 审计角色无已实现增量——均如实报告\n\n静态展示页已生成：demo/index.html（浏览器直接打开，无需服务器）\n\n静态展示页已写入：C:\\Users\\DELL\\Desktop\\primoagent\\Final2R_tmp_x63waiwk\\unpacked\\PrimoAgent_Final_Delivery\\demo\\index.html\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "results",
+    "args": [
+      "results"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.318,
+    "environment": "fresh stdlib-only venv",
+    "events": [],
+    "stdout_tail": "0\n  N2     13/48 (27.08%)        0.6715        0.7021\n  N3     15/48 (31.25%)        0.7633        0.7490\n\n  N3−N2 点估计 4.17pp，精确 McNemar p=0.5，95% 保守区间 [-8.37, 15.88]pp\n  结论：未确证独立审计优于自审，也不表示等效；两条差异来自自审非法修订造成的任务损失\n\n[已核验的负向/中性结果]\n  - 动态权重 w1/w2/w3 相对等权 w0 无正增量；w2 追错专家（押对率 38.9%）\n  - 短期命中率无持续性（trailing 押对率 0.472 < 0.5）\n  - w3 相对 w2 增量来源机制不可辨识（regime 信息与收缩正则化无法分离）\n  - 专家无选股 alpha（credit≈0 且略负），b1 靠低换手 + 全市场暴露领先\n  - 波动率目标 R1 以收益换风险：b1 Sharpe +0.069；w0 仅回撤改善\n\n[关键限制]\n  - 测试集已见，属事后工程修复验证；OS 权限隔离未部署，非严格隔离盲测\n  - 样本小、类别不均、部分会议时间缺失、同控制安全样本依赖\n  - token 截断（max_tokens=1000）造成 9 处 invalid_json\n  - AI 辅助裁决（GPT 裁决参考版本，无人工 Gold 认证）\n  - 确定性结果区间 2022-2026，重叠窗口非 IID，30 股池幸存者偏差，仅两专家相对差\n\n注意：以上为历史区间描述性结果，不构成未来收益承诺。\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "news",
+    "args": [
+      "news"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.386,
+    "environment": "fresh stdlib-only venv",
+    "events": [],
+    "stdout_tail": "理）\n==============================================================================\n\n【历史成绩标注】本域展示的是已完成的 P7B 新闻理解实验的冻结聚合结果，\n是「对固定 66 输入样本的聚合历史成绩展示」，不是对当前新闻的实时模型推理，\n也不包含逐篇新闻输入/输出的完整回放，更不构成对组合决策的实时融合。\n该轨道为独立实验轨道，未并入确定性主线。\n\n  数据集：48 自然样本 + 12 事实保持指令注入 + 6 可靠性压力 = 66 输入；四臂，固定分母。\n  四臂：N0 规则基线 / N1 单轮分析 / N2 自审 / N3 独立审计\n  严格主指标（政策正确完成率）：\n    N0: 0/48 (0.00%)\n    N1: 15/48 (31.25%)\n    N2: 13/48 (27.08%)\n    N3: 15/48 (31.25%)\n  事件16类 Macro-F1（值层）：N0 0.4266 / N1 0.7633 / N2 0.6715 / N3 0.7633\n  风险9类 Macro-F1（值层）：N0 0.4932 / N1 0.7490 / N2 0.7021 / N3 0.7490\n  修订闭环：5 次非法修订 / 0 次有效，未被真实模型行为实证\n  调用成本：190 次 HTTP 调用，估算约 $0.14071（$0.56783 为保守预算占用，非真实账单）\n\n如需重现该实验需 DeepSeek API key + 付费调用 + GPT 授权，默认交付包不执行。\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "passport",
+    "args": [
+      "passport"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.4,
+    "environment": "fresh stdlib-only venv",
+    "events": [],
+    "stdout_tail": "3, 'ORCL': 0.03333333333333333, 'PFE': 0.03333333333333333, 'PG': 0.03333333333333333, 'TSLA': 0.03333333333333333, 'UNH': 0.03333333333333333, 'V': 0.03333333333333333, 'WMT': 0.03333333333333333, 'XOM': 0.03333333333333333} final_exposure=1.0\n    estimated_vol=None vol_scale_k=None risk_target_not_reached=False\n\n  [execution]\n    execution_date=2022-01-06 n_fills=30 notional=99900.09990009989 commission=99.90009990009997\n    constraint_checks={\"causal_order\": true, \"nonnegative_weights\": true, \"no_leverage\": true, \"cash_safe\": true, \"positions_within_universe\": true}\n    first_fill=BUY AAPL qty=19.7386 @ 168.71 (causal_order_ok=True)\n\n说明：decision_body 于决策收盘冻结（不可变），execution 于 T+1 开盘成交后追加。\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "verify",
+    "args": [
+      "verify"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.353,
+    "environment": "fresh stdlib-only venv",
+    "events": [],
+    "stdout_tail": "辅助文件存在性检查：\n  [OK] 统一入口: primoagent.py\n  [OK] demo 运行器: run_demo.py\n  [OK] 冻结结果: frozen_results.json\n  [OK] README: README.md\n  [OK] 源码 src/: src\n  [OK] 测试 tests/: tests\n  [OK] LICENSE: LICENSE\n  [OK] .env.example: .env.example\n\n说明：本检查仅验证关键文件/目录存在，不执行敏感内容扫描，也不核对 SHA256SUMS\n     物理哈希；敏感内容排除与文件完整性由交付打包/验收流程独立执行\n     （见 manifest.json 与 SHA256SUMS.txt）。\n\n检查结果：通过\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "smoke",
+    "args": [
+      "tests/test_delivery_smoke.py",
+      "-q",
+      "--import-mode=importlib",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.902,
+    "environment": "fresh stdlib-only venv; explicit installed pytest site path",
+    "events": [],
+    "stdout_tail": ".......                                                                  [100%]\n7 passed in 0.04s\n",
+    "stderr_tail": ""
+  }
+]

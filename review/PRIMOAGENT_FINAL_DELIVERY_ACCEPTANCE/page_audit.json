@@ -1,0 +1,125 @@
+{
+  "images": [
+    {
+      "path": "data/figures/p3_fig1_nav_8_strategies_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1320,
+        660
+      ],
+      "bytes": 184020
+    },
+    {
+      "path": "data/figures/p3_fig2_w0_w3_drawdown_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1320,
+        550
+      ],
+      "bytes": 124672
+    },
+    {
+      "path": "data/figures/p3_fig3_w0_w3_return_vs_cost.png",
+      "exists": true,
+      "dimensions": [
+        880,
+        550
+      ],
+      "bytes": 72593
+    },
+    {
+      "path": "data/figures/p3_fig4_per_fold_return_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1320,
+        550
+      ],
+      "bytes": 30810
+    },
+    {
+      "path": "data/figures/p3_fig5_w2_w3_weights_regime.png",
+      "exists": true,
+      "dimensions": [
+        1320,
+        550
+      ],
+      "bytes": 126014
+    },
+    {
+      "path": "data/figures/p3_fig6_turnover_cost_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1430,
+        550
+      ],
+      "bytes": 56658
+    },
+    {
+      "path": "data/figures/p5b_fig1_nav_10_arms_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1320,
+        660
+      ],
+      "bytes": 188048
+    },
+    {
+      "path": "data/figures/p5b_fig2_drawdown_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1320,
+        550
+      ],
+      "bytes": 186460
+    },
+    {
+      "path": "data/figures/p5b_fig3_return_vol_scatter_10bps.png",
+      "exists": true,
+      "dimensions": [
+        880,
+        660
+      ],
+      "bytes": 39366
+    },
+    {
+      "path": "data/figures/p5b_fig4_turnover_cost_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1540,
+        550
+      ],
+      "bytes": 51672
+    },
+    {
+      "path": "data/figures/p5b_fig5_exposure_vs_realized_vol.png",
+      "exists": true,
+      "dimensions": [
+        1320,
+        550
+      ],
+      "bytes": 92995
+    },
+    {
+      "path": "data/figures/p5b_fig6_per_fold_sharpe_10bps.png",
+      "exists": true,
+      "dimensions": [
+        1430,
+        550
+      ],
+      "bytes": 30290
+    }
+  ],
+  "image_count": 12,
+  "table_count": 3,
+  "script_count": 0,
+  "missing_resources": [],
+  "external_resources": [],
+  "source_sha256": "4234682f28b4f377d51855435b7563cc2048f5e0f4c37e97cf74bd8874ec24c1",
+  "five_domain_labels": [
+    "金融数据",
+    "风险管理",
+    "新闻",
+    "Passport",
+    "研究成果"
+  ]
+}

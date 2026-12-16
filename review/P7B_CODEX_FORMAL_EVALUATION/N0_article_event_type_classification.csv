@@ -1,0 +1,17 @@
+﻿arm,field,label,tp,fp,fn,support,precision,recall,f1,prediction_contract_gate
+N0,article_event_type,earnings,0,0,11,11,0,0.0,0.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,guidance,1,3,1,2,0.25,0.5,0.3333333333333333,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,merger_acquisition,3,3,0,3,0.5,1.0,0.6666666666666666,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,management_change,4,5,0,4,0.4444444444444444,1.0,0.6153846153846154,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,analyst_rating,2,2,0,2,0.5,1.0,0.6666666666666666,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,dividend_capital_return,2,0,1,3,1.0,0.6666666666666666,0.8,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,financing,0,0,1,1,0,0.0,0.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,lawsuit_regulation,2,8,2,4,0.2,0.5,0.2857142857142857,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,product,3,1,3,6,0.75,0.5,0.6,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,cybersecurity,3,1,0,3,0.75,1.0,0.8571428571428571,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,macro,1,0,0,1,1.0,1.0,1.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,operational,0,0,3,3,0,0.0,0.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,workforce_change,1,0,0,1,1.0,1.0,1.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,market_movement,0,1,0,0,0.0,0,0.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,corporate_disclosure,0,0,1,1,0,0.0,0.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_event_type,other,0,0,3,3,0,0.0,0.0,frozen slot accepted; label metric separate from citations/semantics

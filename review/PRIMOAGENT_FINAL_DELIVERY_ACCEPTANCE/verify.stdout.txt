@@ -1,0 +1,12 @@
+交付完整性自检：
+  [OK] 统一入口: primoagent.py
+  [OK] demo 运行器: run_demo.py
+  [OK] 冻结结果: frozen_results.json
+  [OK] README: README.md
+  [OK] 源码 src/: src
+  [OK] 测试 tests/: tests
+  [OK] LICENSE: LICENSE
+  [OK] .env.example: .env.example
+  [OK] 未发现 .env / private / 逐条原始响应文件
+
+自检结果：通过

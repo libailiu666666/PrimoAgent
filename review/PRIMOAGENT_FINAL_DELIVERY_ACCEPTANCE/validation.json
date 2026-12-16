@@ -1,0 +1,45 @@
+{
+  "evaluation": "Codex AI-assisted independent software delivery acceptance",
+  "delivery_acceptance": "BLOCKED",
+  "original_directory_unchanged": true,
+  "original_zip_unchanged": true,
+  "sha256_verified_entries": 361,
+  "sha256_errors": 0,
+  "all_six_entries_attempted": true,
+  "successful_default_entries": [
+    "demo",
+    "results",
+    "news",
+    "passport",
+    "verify"
+  ],
+  "observed_light_tests": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "full_test_collection_only": 493,
+  "full_test_suite_executed": false,
+  "network_or_source_guard_events": [],
+  "page_images_decoded": 12,
+  "page_tables": 3,
+  "page_missing_resources": [],
+  "full_browser_render_verified": false,
+  "quantitative_return_checks": 18,
+  "all_return_rounding_checks_pass": true,
+  "credential_candidates": 8,
+  "confirmed_credentials_found": 0,
+  "confirmed_private_report_disclosure": true,
+  "final_research_document_conflicts": true,
+  "blocking_issues": [
+    "B1: private assessment/reference content and identity paths in public package",
+    "B2: contradictory final research descriptions"
+  ],
+  "report_exists": true,
+  "research_experiments_run": false,
+  "paid_model_api_calls": 0,
+  "frozen_references_modified": false,
+  "delivery_source_modified": false,
+  "git_commit_or_push": false
+}

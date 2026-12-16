@@ -1,0 +1,37 @@
+{
+  "finnhub": {
+    "n_rows": 83737,
+    "id_count": 83737,
+    "id_unique": 64819,
+    "summary_nonempty": 81143,
+    "summary_avg_len": 203.4,
+    "summary_p50_len": 145.0
+  },
+  "alpha_vantage": {
+    "n_rows": 6402,
+    "summary_nonempty": 6402,
+    "authors_nonempty": 6402,
+    "summary_avg_len": 474.6,
+    "summary_p50_len": 476.0
+  },
+  "sec_unified": {
+    "n_rows": 3269,
+    "form_counts": {
+      "8-K": 2486,
+      "10-Q": 590,
+      "10-K": 193
+    },
+    "summary_nonempty": 0,
+    "url_nonempty": 3269
+  },
+  "finnhub_unified": {
+    "n_rows": 83649,
+    "summary_nonempty": 81056,
+    "by_quality": {
+      "1": 67856,
+      "2": 15793
+    },
+    "pub_min": "2025-09-18T01:00:00+00:00",
+    "pub_max": "2026-09-13T15:50:03+00:00"
+  }
+}

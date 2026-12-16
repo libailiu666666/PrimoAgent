@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "25a02d43e982c92aa7d5c6169b19eb6d2f688add052c57038d2a197e1b360c2e",
+  "work": "C:\\Users\\DELL\\Desktop\\primoagent\\Final2_tmp_8zdt_gyl",
+  "extracted_root": "C:\\Users\\DELL\\Desktop\\primoagent\\Final2_tmp_8zdt_gyl\\unpacked\\PrimoAgent_Final_Delivery",
+  "zip_file_count": 362,
+  "original_file_count": 362,
+  "extracted_file_count": 362,
+  "zip_crc_error": null,
+  "unsafe_entries": [],
+  "directory_zip_identical": true,
+  "missing_from_zip": [],
+  "extra_in_zip": [],
+  "different_in_zip": [],
+  "checksum_entries": 361,
+  "checksum_missing": [],
+  "checksum_bad": [],
+  "checksum_uncovered": [
+    "SHA256SUMS.txt"
+  ],
+  "total_bytes": 4240419,
+  "archive_bytes": 2361953,
+  "original_directory_unchanged": true,
+  "original_zip_unchanged": true,
+  "runtime_changed_files": [],
+  "runtime_added_files": []
+}

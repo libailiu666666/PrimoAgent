@@ -1,0 +1,10 @@
+﻿arm,field,label,tp,fp,fn,support,precision,recall,f1,prediction_contract_gate
+N0,article_risk_category,cybersecurity,3,1,1,4,0.75,0.75,0.75,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,lawsuit_regulation,1,9,3,4,0.1,0.25,0.14285714285714285,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,fraud_accounting,0,0,1,1,0,0.0,0.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,operational,1,4,3,4,0.2,0.25,0.2222222222222222,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,earnings,4,0,9,13,1.0,0.3076923076923077,0.47058823529411764,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,merger_acquisition,3,3,0,3,0.5,1.0,0.6666666666666666,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,management_change,4,5,0,4,0.4444444444444444,1.0,0.6153846153846154,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,macro,1,0,0,1,1.0,1.0,1.0,frozen slot accepted; label metric separate from citations/semantics
+N0,article_risk_category,other,6,1,8,14,0.8571428571428571,0.42857142857142855,0.5714285714285714,frozen slot accepted; label metric separate from citations/semantics

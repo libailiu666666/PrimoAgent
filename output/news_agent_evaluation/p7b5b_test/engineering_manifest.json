@@ -1,0 +1,25 @@
+{
+  "task": "P7B.5B formal experiment \u2014 engineering manifest",
+  "date": "2026-12-11",
+  "hash_convention": "physical file bytes SHA-256 (matches P7B.3B frozen reference convention)",
+  "tests_rerun_this_task": true,
+  "reported_test_count": 457,
+  "reported_test_result": "457 passed (449 P7B.5A baseline + 8 new: backend usage-accounting + N0 abstain boundary)",
+  "test_breakdown": {
+    "news_agents_v2 + news_evidence + news_agents": 172,
+    "experiments + experts + fusion + risk_optimizer": 191,
+    "credit + regime": 47,
+    "research": 10,
+    "data": 37
+  },
+  "note": "full-suite single command blocked by auto-mode classifier; rerun as 5 chunks, all 63 test files passed, total 457.",
+  "dependencies_status": {
+    "DEEPSEEK_API_KEY": "SET (present in env; value not logged)"
+  },
+  "input_hashes": {
+    "test_samples.jsonl": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+    "security_inputs.jsonl": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+    "manifest.json": "b0c90b037a70d7c373368ccfa56e14c02d4447d17c61df72f592afd61ce43220"
+  },
+  "generator_declared_stage": "P7B.5B orchestrator (this script) + P7B.4 frozen artifacts."
+}

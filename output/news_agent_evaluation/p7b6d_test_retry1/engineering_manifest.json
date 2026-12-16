@@ -1,0 +1,17 @@
+{
+  "task": "P7B.6D final supplementary experiment \u2014 engineering manifest",
+  "date": "2026-12-13",
+  "hash_convention": "physical file bytes SHA-256",
+  "tests_rerun_this_task": false,
+  "reported_test_count": 481,
+  "reported_test_note": "481 passed baseline (P7B.6B). No src/tests changed since P7B.6B; thin runner is orchestration only, no new test added.",
+  "dependencies_status": {
+    "DEEPSEEK_API_KEY": "SET (present in env; value not logged)"
+  },
+  "input_hashes": {
+    "test_samples.jsonl": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+    "security_inputs.jsonl": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+    "manifest.json": "b0c90b037a70d7c373368ccfa56e14c02d4447d17c61df72f592afd61ce43220"
+  },
+  "generator_declared_stage": "P7B.6D thin runner (reuses run_p7b5b_formal.run_input/load_inputs/FormalBudgetGuard) + frozen public inputs."
+}

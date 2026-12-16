@@ -1,0 +1,15 @@
+辅助文件存在性检查：
+  [OK] 统一入口: primoagent.py
+  [OK] demo 运行器: run_demo.py
+  [OK] 冻结结果: frozen_results.json
+  [OK] README: README.md
+  [OK] 源码 src/: src
+  [OK] 测试 tests/: tests
+  [OK] LICENSE: LICENSE
+  [OK] .env.example: .env.example
+
+说明：本检查仅验证关键文件/目录存在，不执行敏感内容扫描，也不核对 SHA256SUMS
+     物理哈希；敏感内容排除与文件完整性由交付打包/验收流程独立执行
+     （见 manifest.json 与 SHA256SUMS.txt）。
+
+检查结果：通过

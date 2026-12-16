@@ -1,0 +1,59 @@
+{
+  "task": "P7B.6D final supplementary experiment (first attempt)",
+  "status": "aborted",
+  "aborted_at": "2026-12-13T14:40:00+00:00",
+  "note": "本文件如实记录首次 P7B.6D 运行的执行故障现场。该次运行已标记 aborted，不计入正式评分。",
+  "crash": {
+    "location": "input index 33 / 66 (0-based 32)",
+    "sample_id": "v2-5c2175005b87eb96",
+    "input_type": "natural",
+    "stage": "N0 rule baseline -> internal_to_codex (deterministic, FREE, before any API call)",
+    "exception_type": "ValueError",
+    "message": "non-abstain requires >=1 evidence span",
+    "traceback": [
+      "File run_p7b6d_test.py line 503 in main: results.append(formal.run_input(spec, inp, analyst, reviewer, auditor, budget))",
+      "File run_p7b5b_formal.py line 238 in run_input: n0_contract = internal_to_codex(n0, inp)",
+      "File adapter.py line 354 in internal_to_codex: fields['target_relation'] = _make(...)",
+      "File adapter.py line 292 in _make: return FieldResult(...)",
+      "File codex_contract.py line 154 in __post_init__: raise ValueError('non-abstain requires >=1 evidence span')"
+    ]
+  },
+  "root_cause": {
+    "summary": "rule_baseline_analysis_v2 在 direct=False（ticker 不在文本且事件非公司级）时产出 target_relevance='unsupported'（负向判断，非弃权），但 field_evidence 不包含 'target_relevance' 键（无逐字证据）。internal_to_codex 无条件把 target_relation 映射为非弃权 FieldResult，而 FieldResult 要求非弃权至少 1 条逐字证据 span，故触发 ValueError。",
+    "triggering_input": {
+      "target_relevance": "unsupported",
+      "article_event_type": "macro",
+      "article_risk_category": "macro",
+      "actual_entities": [],
+      "field_evidence_keys": ["article_event_type", "article_risk_category"],
+      "target_relevance_has_evidence": false
+    },
+    "code_sites": {
+      "adapter.py": "internal_to_codex lines 353-357 无条件 _make('target_relation', ..., 'target_relevance', False, None, ...)",
+      "agents.py": "rule_baseline_analysis_v2 line 142-143 仅 direct=True 时设置 evidence_map['target_relevance']"
+    }
+  },
+  "loss": {
+    "inputs_completed_before_crash": 32,
+    "llm_calls_made": 88,
+    "spent_usd": 0.177740,
+    "results_lost": "32 输入全部结果槽与调用记录仅存在于内存，崩溃前未写盘（write_post_run_artifacts 在崩溃点之后），全部丢失",
+    "recoverable_raw_responses": "none",
+    "recoverable_note": "首次运行未实现增量持久化；raw_responses.jsonl / final_outputs.jsonl 均在崩溃点之后才写，故无任何可恢复的原始响应或调用记录。88 次付费调用已发生但结果丢失，费用 $0.177740 计入累计预算。"
+  },
+  "inputs_skipped_due_to_crash": {
+    "input_indexes": "33..66",
+    "n": 34
+  },
+  "preserved_artifacts": [
+    "execution_config.json",
+    "prompts_manifest.json",
+    "prompts/",
+    "source/",
+    "source_manifest.json",
+    "isolation_evidence.json",
+    "engineering_manifest.json"
+  ],
+  "crash_log_file": "p7b6d_test_run.log",
+  "resolution_authorized_by": "GPT message 3 (minimal N0 contract fix + one re-run)"
+}

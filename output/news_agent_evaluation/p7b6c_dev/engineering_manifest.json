@@ -1,0 +1,14 @@
+{
+  "task": "P7B.6C dev-set real LLM acceptance \u2014 engineering manifest",
+  "date": "2026-12-12",
+  "hash_convention": "physical file bytes SHA-256",
+  "tests_rerun_this_task": false,
+  "reported_test_count": 481,
+  "dependencies_status": {
+    "DEEPSEEK_API_KEY": "SET (present in env; value not logged)"
+  },
+  "input_hashes": {
+    "dev_samples.jsonl": "848fbadead6a5c01e774d258d28fda4074215449c6fd5db4f7c370c8c00b771b"
+  },
+  "generator_declared_stage": "P7B.6C dev runner (reuses run_p7b5b_formal.run_input) + frozen public inputs."
+}

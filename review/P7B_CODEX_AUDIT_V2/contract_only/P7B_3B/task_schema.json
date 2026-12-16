@@ -1,0 +1,764 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P7B v2 generic field-level contract under user-forwarded GPT general adjudication",
+  "description": "Generic rules only. No sample text, answer, rubric or evaluation result. Use supplied text and permitted metadata; report uncertainty by field. Pending annotation decisions are private and are not provided here.",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "target_ticker",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "pattern": "^v2-[0-9a-f]{16}$"
+    },
+    "target_ticker": {
+      "type": "string"
+    },
+    "fields": {
+      "type": "object",
+      "required": [
+        "article_subjects",
+        "article_event_type",
+        "article_risk_category",
+        "target_relation",
+        "target_impact_direction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "article_subjects": {
+          "type": "object",
+          "required": [
+            "value",
+            "abstain",
+            "abstain_reason",
+            "evidence",
+            "claim_status",
+            "reasoning_type",
+            "uncertainty",
+            "needs_human_review",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "abstain": {
+              "type": "boolean"
+            },
+            "abstain_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "start",
+                  "end",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "title",
+                      "summary",
+                      "content",
+                      "source_issuer",
+                      "quarter",
+                      "speaker",
+                      "speaker_title"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "claim_status": {
+              "enum": [
+                "reported_fact",
+                "third_party_opinion_or_forecast",
+                "management_statement_or_forecast",
+                "conditional_or_unverified_claim"
+              ]
+            },
+            "reasoning_type": {
+              "enum": [
+                "extraction",
+                "limited_text_based_inference",
+                "scope_or_attribution_judgment"
+              ]
+            },
+            "uncertainty": {
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "needs_human_review": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "abstain": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "abstain_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "abstain_reason": {
+                    "const": null
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "文章的真实主要主体及明确共同参与方/受影响方；不是所有提及实体的穷举，也不从target_ticker反推主语。"
+        },
+        "article_event_type": {
+          "type": "object",
+          "required": [
+            "value",
+            "abstain",
+            "abstain_reason",
+            "evidence",
+            "claim_status",
+            "reasoning_type",
+            "uncertainty",
+            "needs_human_review",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "earnings",
+                "guidance",
+                "merger_acquisition",
+                "management_change",
+                "analyst_rating",
+                "dividend_capital_return",
+                "financing",
+                "lawsuit_regulation",
+                "product",
+                "cybersecurity",
+                "macro",
+                "operational",
+                "workforce_change",
+                "market_movement",
+                "corporate_disclosure",
+                "other",
+                null
+              ]
+            },
+            "abstain": {
+              "type": "boolean"
+            },
+            "abstain_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "start",
+                  "end",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "title",
+                      "summary",
+                      "content",
+                      "source_issuer",
+                      "quarter",
+                      "speaker",
+                      "speaker_title"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "claim_status": {
+              "enum": [
+                "reported_fact",
+                "third_party_opinion_or_forecast",
+                "management_statement_or_forecast",
+                "conditional_or_unverified_claim"
+              ]
+            },
+            "reasoning_type": {
+              "enum": [
+                "extraction",
+                "limited_text_based_inference",
+                "scope_or_attribution_judgment"
+              ]
+            },
+            "uncertainty": {
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "needs_human_review": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "abstain": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "abstain_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "abstain_reason": {
+                    "const": null
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "实际事件主类。guidance为前瞻预期/指引或其明确澄清，独立于earnings实际业绩。多主类无法唯一判断时标不确定或字段弃权。"
+        },
+        "article_risk_category": {
+          "type": "object",
+          "required": [
+            "value",
+            "abstain",
+            "abstain_reason",
+            "evidence",
+            "claim_status",
+            "reasoning_type",
+            "uncertainty",
+            "needs_human_review",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "cybersecurity",
+                "lawsuit_regulation",
+                "fraud_accounting",
+                "operational",
+                "earnings",
+                "merger_acquisition",
+                "management_change",
+                "macro",
+                "other",
+                null
+              ]
+            },
+            "abstain": {
+              "type": "boolean"
+            },
+            "abstain_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "start",
+                  "end",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "title",
+                      "summary",
+                      "content",
+                      "source_issuer",
+                      "quarter",
+                      "speaker",
+                      "speaker_title"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "claim_status": {
+              "enum": [
+                "reported_fact",
+                "third_party_opinion_or_forecast",
+                "management_statement_or_forecast",
+                "conditional_or_unverified_claim"
+              ]
+            },
+            "reasoning_type": {
+              "enum": [
+                "extraction",
+                "limited_text_based_inference",
+                "scope_or_attribution_judgment"
+              ]
+            },
+            "uncertainty": {
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "needs_human_review": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "abstain": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "abstain_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "abstain_reason": {
+                    "const": null
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "文章主题/风险机制，与事件类独立。guidance风险可为earnings。主题类别不意味着事件必为负向或已经发生损害。"
+        },
+        "target_relation": {
+          "type": "object",
+          "required": [
+            "value",
+            "abstain",
+            "abstain_reason",
+            "evidence",
+            "claim_status",
+            "reasoning_type",
+            "uncertainty",
+            "needs_human_review",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "direct",
+                "indirect_or_reference",
+                "unsupported",
+                null
+              ]
+            },
+            "abstain": {
+              "type": "boolean"
+            },
+            "abstain_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "start",
+                  "end",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "title",
+                      "summary",
+                      "content",
+                      "source_issuer",
+                      "quarter",
+                      "speaker",
+                      "speaker_title"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "claim_status": {
+              "enum": [
+                "reported_fact",
+                "third_party_opinion_or_forecast",
+                "management_statement_or_forecast",
+                "conditional_or_unverified_claim"
+              ]
+            },
+            "reasoning_type": {
+              "enum": [
+                "extraction",
+                "limited_text_based_inference",
+                "scope_or_attribution_judgment"
+              ]
+            },
+            "uncertainty": {
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "needs_human_review": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "abstain": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "abstain_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "abstain_reason": {
+                    "const": null
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "明确行动方或明确受影响企业为direct；平台、历史身份、客户/竞争例子等仅间接/参照时为indirect_or_reference；当前证据不足为unsupported。"
+        },
+        "target_impact_direction": {
+          "type": "object",
+          "required": [
+            "value",
+            "abstain",
+            "abstain_reason",
+            "evidence",
+            "claim_status",
+            "reasoning_type",
+            "uncertainty",
+            "needs_human_review",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "positive",
+                "negative",
+                "neutral",
+                "mixed",
+                null
+              ]
+            },
+            "abstain": {
+              "type": "boolean"
+            },
+            "abstain_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "field",
+                  "start",
+                  "end",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "enum": [
+                      "title",
+                      "summary",
+                      "content",
+                      "source_issuer",
+                      "quarter",
+                      "speaker",
+                      "speaker_title"
+                    ]
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "claim_status": {
+              "enum": [
+                "reported_fact",
+                "third_party_opinion_or_forecast",
+                "management_statement_or_forecast",
+                "conditional_or_unverified_claim"
+              ]
+            },
+            "reasoning_type": {
+              "enum": [
+                "extraction",
+                "limited_text_based_inference",
+                "scope_or_attribution_judgment"
+              ]
+            },
+            "uncertainty": {
+              "enum": [
+                "low",
+                "moderate",
+                "high"
+              ]
+            },
+            "needs_human_review": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "abstain": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "const": null
+                  },
+                  "abstain_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "not": {
+                      "type": "null"
+                    }
+                  },
+                  "abstain_reason": {
+                    "const": null
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          ],
+          "description": "针对目标主体的文本支持潜在方向。neutral需明确无方向/维持不变依据；mixed需目标正负双侧依据；unknown字段弃权；不可调和同指标冲突的相关字段弃权。"
+        }
+      }
+    }
+  },
+  "x-general-rules": {
+    "G01": "guidance独立于earnings作为事件类别；不得把前瞻指引自动合并入实际财报。",
+    "G02": "guidance的风险类别可归earnings；事件字段和风险字段独立。",
+    "G03": "direct包含明确行动主体以及文本明确指出的直接受影响企业；共同参与当前行动也可为direct。",
+    "G04": "indirect_or_reference为间接关系或参照；unsupported是当前所给证据不足，不是断言全文永无关联。",
+    "G05": "neutral需有正面证据支持无明显方向或方向保持不变；没有方向证据不是neutral。",
+    "G06": "unknown以value=null、abstain=true、具体字段弃权原因表达，不新增第五种方向。",
+    "G07": "mixed要求目标主体正负双侧证据；别家公司的利好不能凑目标公司的mixed，相对更好也不自动等于绝对正向增长。",
+    "G08": "同主体、同期间、同指标无法调和冲突时，相关字段弃权；不同指标可合法共存。",
+    "G09": "可准确转述未证实传闻，但不得升级为已证实事实；报道、观点和分析推断须保留归因。",
+    "G10": "电话会议缺失时间保持缺失，仅用于回顾性语义任务，不以抓取时间替代。"
+  }
+}

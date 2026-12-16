@@ -1,0 +1,348 @@
+{
+  "experiment": "regime_gate3a",
+  "generated_at": "2026-09-24T06:33:20.910740+00:00",
+  "config_path": "configs\\experiments\\gate2_baseline.yaml",
+  "enabled": true,
+  "parameters": {
+    "dd_window": 252,
+    "sma_fast": 50,
+    "sma_slow": 200,
+    "persistence": 3
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_start": "2017-01-03",
+      "train_end": "2020-12-31",
+      "calibration_start": "2021-01-04",
+      "calibration_end": "2021-12-31",
+      "test_start": "2022-01-03",
+      "test_end": "2022-12-30",
+      "is_partial_test": false,
+      "q40": 13.354000091552734,
+      "q70": 19.599999999999998,
+      "threshold_version": "c8505d0791729119"
+    },
+    {
+      "fold": 1,
+      "train_start": "2017-01-03",
+      "train_end": "2021-12-31",
+      "calibration_start": "2022-01-03",
+      "calibration_end": "2022-12-30",
+      "test_start": "2023-01-03",
+      "test_end": "2023-12-29",
+      "is_partial_test": false,
+      "q40": 14.800000190734863,
+      "q70": 20.084000015258784,
+      "threshold_version": "899c2750ef50435c"
+    },
+    {
+      "fold": 2,
+      "train_start": "2017-01-03",
+      "train_end": "2022-12-30",
+      "calibration_start": "2023-01-03",
+      "calibration_end": "2023-12-29",
+      "test_start": "2024-01-02",
+      "test_end": "2024-12-31",
+      "is_partial_test": false,
+      "q40": 16.040000915527344,
+      "q70": 22.5,
+      "threshold_version": "ed926463fec9971a"
+    },
+    {
+      "fold": 3,
+      "train_start": "2017-01-03",
+      "train_end": "2023-12-29",
+      "calibration_start": "2024-01-02",
+      "calibration_end": "2024-12-31",
+      "test_start": "2025-01-02",
+      "test_end": "2025-12-31",
+      "is_partial_test": false,
+      "q40": 15.970000267028809,
+      "q70": 21.579999923706055,
+      "threshold_version": "2d26fcc515de438a"
+    },
+    {
+      "fold": 4,
+      "train_start": "2017-01-03",
+      "train_end": "2024-12-31",
+      "calibration_start": "2025-01-02",
+      "calibration_end": "2025-12-31",
+      "test_start": "2026-01-02",
+      "test_end": "2026-09-11",
+      "is_partial_test": true,
+      "q40": 15.457999992370608,
+      "q70": 20.8700008392334,
+      "threshold_version": "b725c082a5f84bc8"
+    }
+  ],
+  "diagnostics": {
+    "pooled": {
+      "distribution": {
+        "Bull": {
+          "days": 716,
+          "pct": 60.83
+        },
+        "Neutral": {
+          "days": 255,
+          "pct": 21.67
+        },
+        "Bear": {
+          "days": 206,
+          "pct": 17.5
+        },
+        "total": 1177
+      },
+      "durations": {
+        "Bull": {
+          "runs": 8,
+          "mean_duration": 89.5,
+          "max_duration": 186
+        },
+        "Neutral": {
+          "runs": 11,
+          "mean_duration": 23.18,
+          "max_duration": 69
+        },
+        "Bear": {
+          "runs": 4,
+          "mean_duration": 51.5,
+          "max_duration": 161
+        }
+      },
+      "transitions": 22,
+      "posthoc": {
+        "Bull": {
+          "days": 716,
+          "fwd_5d_return_pct": 0.24,
+          "fwd_20d_return_pct": 1.18,
+          "realized_vol_ann_pct": 12.02
+        },
+        "Neutral": {
+          "days": 255,
+          "fwd_5d_return_pct": 0.44,
+          "fwd_20d_return_pct": 1.28,
+          "realized_vol_ann_pct": 19.03
+        },
+        "Bear": {
+          "days": 206,
+          "fwd_5d_return_pct": 0.09,
+          "fwd_20d_return_pct": 0.6,
+          "realized_vol_ann_pct": 27.97
+        }
+      }
+    },
+    "per_fold": [
+      {
+        "fold": 0,
+        "test_start": "2022-01-03",
+        "test_end": "2022-12-30",
+        "distribution": {
+          "Bull": {
+            "days": 12,
+            "pct": 4.78
+          },
+          "Neutral": {
+            "days": 61,
+            "pct": 24.3
+          },
+          "Bear": {
+            "days": 178,
+            "pct": 70.92
+          },
+          "total": 251
+        },
+        "durations": {
+          "Bull": {
+            "runs": 1,
+            "mean_duration": 12.0,
+            "max_duration": 12
+          },
+          "Neutral": {
+            "runs": 2,
+            "mean_duration": 30.5,
+            "max_duration": 58
+          },
+          "Bear": {
+            "runs": 2,
+            "mean_duration": 89.0,
+            "max_duration": 161
+          }
+        },
+        "transitions": 4
+      },
+      {
+        "fold": 1,
+        "test_start": "2023-01-03",
+        "test_end": "2023-12-29",
+        "distribution": {
+          "Bull": {
+            "days": 148,
+            "pct": 59.2
+          },
+          "Neutral": {
+            "days": 94,
+            "pct": 37.6
+          },
+          "Bear": {
+            "days": 8,
+            "pct": 3.2
+          },
+          "total": 250
+        },
+        "durations": {
+          "Bull": {
+            "runs": 3,
+            "mean_duration": 49.33,
+            "max_duration": 105
+          },
+          "Neutral": {
+            "runs": 3,
+            "mean_duration": 31.33,
+            "max_duration": 69
+          },
+          "Bear": {
+            "runs": 1,
+            "mean_duration": 8.0,
+            "max_duration": 8
+          }
+        },
+        "transitions": 6
+      },
+      {
+        "fold": 2,
+        "test_start": "2024-01-02",
+        "test_end": "2024-12-31",
+        "distribution": {
+          "Bull": {
+            "days": 245,
+            "pct": 97.22
+          },
+          "Neutral": {
+            "days": 7,
+            "pct": 2.78
+          },
+          "Bear": {
+            "days": 0,
+            "pct": 0.0
+          },
+          "total": 252
+        },
+        "durations": {
+          "Bull": {
+            "runs": 2,
+            "mean_duration": 122.5,
+            "max_duration": 149
+          },
+          "Neutral": {
+            "runs": 1,
+            "mean_duration": 7.0,
+            "max_duration": 7
+          },
+          "Bear": {
+            "runs": 0,
+            "mean_duration": 0.0,
+            "max_duration": 0
+          }
+        },
+        "transitions": 2
+      },
+      {
+        "fold": 3,
+        "test_start": "2025-01-02",
+        "test_end": "2025-12-31",
+        "distribution": {
+          "Bull": {
+            "days": 164,
+            "pct": 65.6
+          },
+          "Neutral": {
+            "days": 66,
+            "pct": 26.4
+          },
+          "Bear": {
+            "days": 20,
+            "pct": 8.0
+          },
+          "total": 250
+        },
+        "durations": {
+          "Bull": {
+            "runs": 3,
+            "mean_duration": 54.67,
+            "max_duration": 99
+          },
+          "Neutral": {
+            "runs": 4,
+            "mean_duration": 16.5,
+            "max_duration": 32
+          },
+          "Bear": {
+            "runs": 2,
+            "mean_duration": 10.0,
+            "max_duration": 17
+          }
+        },
+        "transitions": 8
+      },
+      {
+        "fold": 4,
+        "test_start": "2026-01-02",
+        "test_end": "2026-09-11",
+        "distribution": {
+          "Bull": {
+            "days": 147,
+            "pct": 84.48
+          },
+          "Neutral": {
+            "days": 27,
+            "pct": 15.52
+          },
+          "Bear": {
+            "days": 0,
+            "pct": 0.0
+          },
+          "total": 174
+        },
+        "durations": {
+          "Bull": {
+            "runs": 2,
+            "mean_duration": 73.5,
+            "max_duration": 106
+          },
+          "Neutral": {
+            "runs": 1,
+            "mean_duration": 27.0,
+            "max_duration": 27
+          },
+          "Bear": {
+            "runs": 0,
+            "mean_duration": 0.0,
+            "max_duration": 0
+          }
+        },
+        "transitions": 2
+      }
+    ],
+    "notable_periods": [
+      {
+        "regime": "Bull",
+        "start": "2023-11-07",
+        "end": "2024-08-05",
+        "days": 186
+      },
+      {
+        "regime": "Neutral",
+        "start": "2023-01-13",
+        "end": "2023-04-24",
+        "days": 69
+      },
+      {
+        "regime": "Bear",
+        "start": "2022-04-13",
+        "end": "2022-12-01",
+        "days": 161
+      }
+    ]
+  }
+}

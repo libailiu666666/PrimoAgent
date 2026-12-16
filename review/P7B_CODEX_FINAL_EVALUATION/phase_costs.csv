@@ -1,0 +1,6 @@
+﻿phase,usage_verified_responses,estimated_USD,source,unknown_cost_component,summary_keys
+p7b5a_dev,,0.02089588,historical summary only,2 invalid responses not retained/charged in5A summary; actual missing expense unknown,"['built_at', 'n_samples', 'n_llm_calls', 'n_calls_attempted', 'n_outputs', 'budget_cap_usd', 'spent_usd', 'actual_cost_usd', 'input_tokens', 'output_tokens', 'cached_input_tokens', 'models_seen', 'calls_by_stage', 'compliance', 'price_note']"
+p7b5b_test,179,0.155774364,retained raw response usage,False,
+p7b6c_dev,34,0.025942212,retained raw response usage,False,
+p7b6d_retry1,190,0.140706492,raw usage,False,
+p7b6d_aborted,0,,log counter88 and conservative seed0.177740 only,True,

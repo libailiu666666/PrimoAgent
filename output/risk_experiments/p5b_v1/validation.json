@@ -1,0 +1,15 @@
+{
+  "n_fills": 245268,
+  "causal_invariant_fills_ok": 245268,
+  "causal_invariant_fills_violations": 0,
+  "risk_decisions": 9360,
+  "leverage_violations": 0,
+  "negative_weight_violations": 0,
+  "r0_gate": {
+    "checked": 40,
+    "failures": 0,
+    "ok": true
+  },
+  "n_folds": 5,
+  "n_strategies": 10
+}

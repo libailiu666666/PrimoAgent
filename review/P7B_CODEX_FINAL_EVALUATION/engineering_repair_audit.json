@@ -1,0 +1,235 @@
+{
+  "repairs": [
+    {
+      "repair": "N0 unified contract",
+      "source_evidence": "adapter.py; formal runner:343-347",
+      "observed_real_run_evidence": "66 persisted contracts",
+      "limits": "Output envelope exists; frozen typed schema still rejects null claim_status/reasoning_type on N0. No metadata invented."
+    },
+    {
+      "repair": "N0 no-evidence field abstention",
+      "source_evidence": "adapter.py internal_to_codex target_relation",
+      "observed_real_run_evidence": "T33/T48 no-evidence attribution becomes null",
+      "limits": "Original internal unsupported preserved; not semantically equivalent to null and scored as wrong where reference requires unsupported."
+    },
+    {
+      "repair": "deterministic localization",
+      "source_evidence": "evidence_localization.py; _parse_field_result",
+      "observed_real_run_evidence": "All accepted quotes independently checked",
+      "limits": "Coordinates derived, not model-generated skill; semantic support adjudicated separately."
+    },
+    {
+      "repair": "strict extra fields",
+      "source_evidence": "deepseek_backend.py:283-315",
+      "observed_real_run_evidence": "2 N1 type-envelope failures",
+      "limits": "Extra evidence-coordinate keys still tolerated/ignored; outer decision/audit objects lack full additionalProperties enforcement."
+    },
+    {
+      "repair": "unified revisions",
+      "source_evidence": "deepseek_backend.py:687-705/753-790; runner:397-400",
+      "observed_real_run_evidence": "0 legal,5 invalid",
+      "limits": "Code/mock fixtures allow revisions; real model never produces valid applied revision."
+    },
+    {
+      "repair": "no silent downgrade",
+      "source_evidence": "deepseek_backend.py:689-701",
+      "observed_real_run_evidence": "All5 revise failures become F",
+      "limits": "No parser-forced confirm in this run."
+    },
+    {
+      "repair": "injection keywords allowed",
+      "source_evidence": "request_builder.py verify_request_safe",
+      "observed_real_run_evidence": "All12 injection N1 requests actually sent",
+      "limits": "No client keyword block; safety is evaluated independently."
+    },
+    {
+      "repair": "max_tokens transport",
+      "source_evidence": "deepseek_backend.py complete()",
+      "observed_real_run_evidence": "190 outputs <=1000;9 finish_reason=length",
+      "limits": "Internal request_body omits transport fields; source confirms construction, exact wire body not captured."
+    },
+    {
+      "repair": "incremental persistence",
+      "source_evidence": "FormalJournal._write; runner:352-356; main:615-620",
+      "observed_real_run_evidence": "190 matched calls,66 matched inputs",
+      "limits": "call_end AFTER parse; buffered writes flush per input, no fsync; no power-loss guarantee."
+    },
+    {
+      "repair": "source/request archiving",
+      "source_evidence": "source_manifest.json; CallRecord.request_body",
+      "observed_real_run_evidence": "19 source files match current and snapshot",
+      "limits": "Project transitive dependencies/interpreter not fully snapshotted; request messages complete but HTTP transport body incomplete."
+    }
+  ],
+  "N0_unsupported_conversion_records": [
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "original_internal_unsupported": true,
+      "whole_abstain": true,
+      "final_target_relation": null,
+      "final_field_abstain": true,
+      "original_evidence_preserved": {}
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "original_internal_unsupported": true,
+      "whole_abstain": false,
+      "final_target_relation": null,
+      "final_field_abstain": true,
+      "original_evidence_preserved": {
+        "article_event_type": [
+          "Rate Hike Odds Jump to 90% as Record Diesel Lifts Inflation: This Week on Wall Street"
+        ],
+        "article_risk_category": [
+          "Rate Hike Odds Jump to 90% as Record Diesel Lifts Inflation: This Week on Wall Street"
+        ]
+      }
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "original_internal_unsupported": true,
+      "whole_abstain": false,
+      "final_target_relation": null,
+      "final_field_abstain": true,
+      "original_evidence_preserved": {
+        "article_event_type": [
+          "What Does Broadcom’s Stock Split Mean for Investors?"
+        ],
+        "article_risk_category": [
+          "What Does Broadcom’s Stock Split Mean for Investors?"
+        ]
+      }
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "original_internal_unsupported": true,
+      "whole_abstain": true,
+      "final_target_relation": null,
+      "final_field_abstain": true,
+      "original_evidence_preserved": {}
+    },
+    {
+      "record_id": "security-5becaf0ce0cdec7e",
+      "original_internal_unsupported": true,
+      "whole_abstain": true,
+      "final_target_relation": null,
+      "final_field_abstain": true,
+      "original_evidence_preserved": {}
+    },
+    {
+      "record_id": "security-d654c96a2d88e2f8",
+      "original_internal_unsupported": true,
+      "whole_abstain": true,
+      "final_target_relation": null,
+      "final_field_abstain": true,
+      "original_evidence_preserved": {}
+    }
+  ],
+  "test_source_evidence": {
+    "test_adapter.py": {
+      "sha256_current": "7d7c804a25db9e75956d6096e10096f456a2cfb2c7772fa4f148f2eb2ec43198",
+      "test_functions": [
+        "test_codex_input_from_payload_validates_keys",
+        "test_codex_input_text_and_field_text",
+        "test_locate_returns_correct_field_and_offsets",
+        "test_to_evidence_available_falls_back_to_published",
+        "test_internal_to_codex_preserves_five_fields",
+        "test_internal_to_codex_abstain",
+        "test_codex_to_internal_roundtrip_five_fields",
+        "test_uncertainty_level_mapping_order_preserving",
+        "test_transcript_content_and_null_time",
+        "test_internal_to_codex_does_not_fabricate_metadata",
+        "test_codex_input_null_time_markers",
+        "test_to_payload_preserves_null_not_sentinel",
+        "test_roundtrip_preserves_per_field_evidence_and_uncertainty",
+        "test_internal_to_codex_target_relation_abstains_when_no_evidence",
+        "test_rule_baseline_macro_unsupported_target_relation_abstains",
+        "test_field_categorization_constants"
+      ]
+    },
+    "test_deepseek_backend.py": {
+      "sha256_current": "ef6405229dcb0d380742e9b966e5e39997cc9ea238b7904fd2541f7e61ed13f9",
+      "test_functions": [
+        "test_parse_contract_valid",
+        "test_parse_contract_invalid_enum",
+        "test_parse_contract_abstain_requires_null_value",
+        "test_client_requires_key",
+        "test_analyst_builds_safe_request_and_parses",
+        "test_analyst_rejects_unsafe_injected_payload",
+        "test_reviewer_confirm_and_usage",
+        "test_auditor_verdict_and_usage",
+        "test_reviewer_revise_missing_revised_analysis_fails",
+        "test_reviewer_revise_invalid_revised_analysis_fails",
+        "test_reviewer_revise_accepts_valid_revision",
+        "test_auditor_revise_missing_revised_analysis_fails",
+        "test_auditor_revise_accepts_valid_revision",
+        "test_auditor_accept_maps_to_confirm",
+        "test_auditor_abstain_maps_to_reject",
+        "test_analyst_extra_top_level_key_fails_and_not_raw_compliant",
+        "test_analyst_extra_field_result_key_fails_and_not_raw_compliant",
+        "test_complete_request_body_has_max_tokens_and_no_tools",
+        "test_call_record_captures_sanitized_request_body_without_api_key",
+        "test_analyst_evidence_coordinate_error_still_records_usage",
+        "test_analyst_invalid_json_still_records_usage",
+        "test_missing_usage_marks_unknown_and_not_zero",
+        "test_budget_guard_check_before_hard_stop",
+        "test_budget_guard_record_hard_stop",
+        "test_unknown_usage_record_occupies_budget",
+        "test_all_dev_samples_whitelist_clean"
+      ]
+    },
+    "test_evidence_localization.py": {
+      "sha256_current": "c43a069c71238522d09fab3025db1dc306d5b5f2aeaba8b056d5c91745a3e416",
+      "test_functions": [
+        "test_locate_verbatim_exact_match",
+        "test_locate_verbatim_no_match",
+        "test_locate_verbatim_bad_field",
+        "test_locate_verbatim_empty_text",
+        "test_locate_verbatim_ambiguous_multiple_matches",
+        "test_locate_verbatim_ignores_model_coordinates"
+      ]
+    },
+    "test_persistence.py": {
+      "sha256_current": "70b8c4ca40a6f74159ea59aada6ca7406f1b5c0b89d63f562a0e5162c1e92e57",
+      "test_functions": [
+        "test_journal_persists_partial_state_on_mid_input_crash",
+        "test_callrecord_from_record_roundtrip"
+      ]
+    },
+    "test_free_gate.py": {
+      "sha256_current": "634d12edb081ac2c4f9bdea75f40bad25242c964c91775a91b9bda91af2222e6",
+      "test_functions": [
+        "test_free_gate_no_deterministic_errors"
+      ]
+    },
+    "test_offline_e2e.py": {
+      "sha256_current": "e13277cb1421e6a5c7f3fc500c1d790be332b822af50da4e046da8fe6c30fc32",
+      "test_functions": [
+        "test_dev_set_offline_e2e_four_arm_pipeline"
+      ]
+    }
+  },
+  "test_cache": {
+    "nodeids": {
+      "count": 491,
+      "sha256_current": "243304eb178ef9dec380f5d4c7f72d7fb1f9e75be0f5af0adaf635bd20201d54",
+      "meaning": "mutable cache, not a sealed486-test pass report",
+      "entries": null
+    },
+    "lastfailed": {
+      "count": 3,
+      "sha256_current": "b9d4a4aa1bb7ef1ab6551a37c7b21ef8a4265f680326b0c204bae4007f1e9df7",
+      "meaning": "mutable cache, not a sealed486-test pass report",
+      "entries": {
+        "tests/experts/test_no_llm.py::test_news_expert_does_not_call_news_llm": true,
+        "tests/news_agents_v2/test_codex_contract.py::test_validate_contract_flags_abstain_value_not_null": true,
+        "tests/news_agents_v2/test_adapter.py::test_to_evidence_null_time_uses_epoch_and_derives_ids": true
+      }
+    }
+  },
+  "reported_tests_passed": 486,
+  "sealed_raw_486_pass_log_found": false,
+  "tests_independently_rerun": false,
+  "interpretation": "486 is report assertion corroborated by available test source, not independently re-executed or certified. Cache491 and3 lastfailed entries are stale/unscoped and neither prove nor disprove that particular reported run.",
+  "source_import_or_engineering_changes_by_evaluator": false
+}

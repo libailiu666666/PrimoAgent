@@ -1,0 +1,84 @@
+{
+  "validated_at": "2026-10-04T15:48:09.880870+00:00",
+  "tracks": {
+    "track_a": {
+      "records": 77288,
+      "counts_by_expert": {
+        "fundamental": 3608,
+        "technical": 73680
+      },
+      "neutral_records": 2398,
+      "duplicate_ids": 0,
+      "future_records": 0,
+      "time_chain_violations": 0,
+      "independent_historical_replay_counts": [
+        40298,
+        63968,
+        71828
+      ]
+    },
+    "track_b": {
+      "records": 21203,
+      "counts_by_expert": {
+        "fundamental": 968,
+        "technical": 19648,
+        "news": 587
+      },
+      "neutral_records": 61,
+      "duplicate_ids": 0,
+      "future_records": 0,
+      "time_chain_violations": 0,
+      "independent_historical_replay_counts": [
+        10752,
+        17064,
+        19740
+      ]
+    }
+  },
+  "original_baseline_files_unchanged": 573,
+  "gate3b_frozen_hashes_unchanged": 183,
+  "stage2_outputs_unchanged": 72,
+  "test_results": {
+    "command": "python -m pytest tests --import-mode=importlib -q",
+    "original_tests_passed": 133,
+    "new_credit_tests_passed": 26,
+    "total_passed": 159,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scope": {
+    "dynamic_weight": false,
+    "ai_safety_integration": false,
+    "event_study_rerun": false
+  },
+  "implementation_hashes": [
+    {
+      "path": "src/credit/__init__.py",
+      "sha256": "a6a2057cc01fe2b26870d8172ff487a86648a9471ba7dfac92f2413aaa93e3c4"
+    },
+    {
+      "path": "src/credit/ledger.py",
+      "sha256": "4903212f5455b6e9c6f59381c1bcf9baf7669c0b5d6861259e03c75f5ea4f66f"
+    },
+    {
+      "path": "tests/credit/test_ledger.py",
+      "sha256": "2548eb9c6bfc4b2abe58aac1ad2581ac51edc5d22c80aac882b3f0a2395ef776"
+    },
+    {
+      "path": "scripts/experiments/build_credit_ledger.py",
+      "sha256": "35a91dbd6d468f9c786445424d20dfdc7e9799737e2559081455f75e10140b4c"
+    },
+    {
+      "path": "scripts/quality/validate_credit_ledger.py",
+      "sha256": "32a358b82b334d5dcb100456aa16107f8a273f268b0eb9f4c855b31979dff572"
+    },
+    {
+      "path": "docs/plans/CAUSAL_CREDIT_LEDGER_SPEC.md",
+      "sha256": "bba01223e7b7c0bc65dec6a73896a6b6953caf2467bbeeecb38eec56d2cbf404"
+    },
+    {
+      "path": "output/credit_ledger/v1/manifest.json",
+      "sha256": "c6ceef1a04d2907b6775748d82686350e070b1126dc7299aec11864d9940845c"
+    }
+  ]
+}

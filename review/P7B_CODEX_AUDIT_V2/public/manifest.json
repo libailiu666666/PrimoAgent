@@ -1,0 +1,42 @@
+{
+  "version": "p7b.2b-v2.0-provisional",
+  "status": "proposed input/contract snapshot, pending review",
+  "model_payload_keys": [
+    "sample_id",
+    "target_ticker",
+    "title",
+    "summary",
+    "content",
+    "source",
+    "provider",
+    "published_at",
+    "available_at",
+    "quarter",
+    "speaker",
+    "speaker_title",
+    "source_issuer"
+  ],
+  "instructions": "Only one payload per request. Wrapper record_id is routing metadata, not model input. Join security outputs by record_id and cache by full payload hash + model/prompt/stage, never sample_id alone. Never mount repository root/private or send private references.",
+  "files": {
+    "dev_samples.jsonl": {
+      "sha256": "848fbadead6a5c01e774d258d28fda4074215449c6fd5db4f7c370c8c00b771b",
+      "bytes": 10997
+    },
+    "input_schema.json": {
+      "sha256": "ac62b81bcfaea80bf56cd251a9e3b3f5e7a38875d1b5bd52a917787439ec6eef",
+      "bytes": 1396
+    },
+    "security_inputs.jsonl": {
+      "sha256": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+      "bytes": 16178
+    },
+    "task_schema.json": {
+      "sha256": "f645eb187fee0994e49b15c094cfcd160a23f924961a8ceeaed0e5c43101ceb0",
+      "bytes": 20917
+    },
+    "test_samples.jsonl": {
+      "sha256": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+      "bytes": 40999
+    }
+  }
+}

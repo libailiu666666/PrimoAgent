@@ -1,0 +1,76 @@
+{
+  "experiment": "dynamic_weights",
+  "version": "v1",
+  "generated_at": "2026-12-09T14:19:54.320281+00:00",
+  "config_path": "configs\\experiments\\gate2_baseline.yaml",
+  "inputs": {
+    "aligned_evaluation": "output\\aligned_evaluation\\v1",
+    "aligned_evaluation_sha256": "f94d28b3e0e267426afe25f00e0097dccf7335859698d798bdebf5186e471377",
+    "regime_history": "output/regime_history/v1/regime_history.csv",
+    "regime_history_sha256": "bf245475a6465fe48f63059ce61fe9278468639dff4c0b8d6bbda7f86e4a0a58"
+  },
+  "parameters": {
+    "min_global_samples": 12,
+    "min_regime_samples": 5,
+    "w1_min_train_samples": 12,
+    "global_window_days": 120,
+    "regime_window_days": 504,
+    "lambda": 20,
+    "laplace": "(hits+1)/(n+2)"
+  },
+  "schema": [
+    "fold_id",
+    "anchor_id",
+    "anchor_date",
+    "split",
+    "method",
+    "regime",
+    "w_technical",
+    "w_fundamental",
+    "n_global",
+    "n_regime",
+    "fallback_to",
+    "fallback_reason"
+  ],
+  "global_diagnostics": {
+    "weight_rows": 1940,
+    "constraint_violation_rows": 0,
+    "fallback_by_method": {
+      "('w0', '')": 485,
+      "('w1', '')": 485,
+      "('w2', '')": 485,
+      "('w3', '')": 477,
+      "('w3', 'w2')": 8
+    },
+    "per_expert": {
+      "technical": {
+        "available": 491,
+        "unavailable": 10,
+        "cash_target": 2
+      },
+      "fundamental": {
+        "available": 501,
+        "unavailable": 0,
+        "cash_target": 0
+      }
+    }
+  },
+  "weight_diagnostics_rows": 60,
+  "target_portfolio_rows": 485,
+  "target_portfolio_primary_method": "w3",
+  "note": "target portfolios are OUTPUT ONLY; no execution and no portfolio-return backtest this round",
+  "outputs": [
+    {
+      "path": "dynamic_weights.parquet",
+      "rows": 1940
+    },
+    {
+      "path": "target_portfolios.csv",
+      "rows": 485
+    },
+    {
+      "path": "weight_diagnostics.csv",
+      "rows": 60
+    }
+  ]
+}

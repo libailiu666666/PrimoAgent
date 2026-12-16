@@ -1,0 +1,744 @@
+{
+  "text_files_scanned": 345,
+  "credentials": [],
+  "identity_residuals": [],
+  "forbidden_files": [],
+  "reports": [
+    {
+      "file": "reports/AI_SAFETY_DATA_FEASIBILITY_REPORT.md",
+      "bytes": 22343,
+      "sha256": "99f0e6fa43dac0cc72c640f275504cf98d7712646e00513728a268a304322a14",
+      "title": "# AI Safety Stage 0 — Data Feasibility Audit",
+      "content_scanned": true,
+      "risk_context_count": 1
+    },
+    {
+      "file": "reports/AI_SAFETY_EVENT_STUDY_REPORT.md",
+      "bytes": 25203,
+      "sha256": "85e20d99bcbe2e2ff060c3017cdeacbb00a14779aeb671768a0c7381338f0c34",
+      "title": "# AI Safety Stage 2 — Event Study + Case Study",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/AI_SAFETY_GOLD_DATASET_REPORT.md",
+      "bytes": 11382,
+      "sha256": "a6d1c0677f5bc9e84501a4b89a7fec19bddf9682d6aab601228d7e0503fe2372",
+      "title": "# AI Safety Stage 1 — Gold Dataset Freeze",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/AI_SAFETY_STAGE2_ACCEPTANCE.md",
+      "bytes": 2124,
+      "sha256": "5fbe184b9ab65f78287f4ef6f08b76611c913137d0c78d227cc3a8391a748533",
+      "title": "# AI Safety Stage 2 只读验收与结论冻结",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/CAUSAL_CREDIT_LEDGER_SPEC.md",
+      "bytes": 6829,
+      "sha256": "bba01223e7b7c0bc65dec6a73896a6b6953caf2467bbeeecb38eec56d2cbf404",
+      "title": "# Causal Credit Ledger v1 协议与验收",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/GATE2_REPORT.md",
+      "bytes": 18596,
+      "sha256": "960ba059ec83ad4e15a1307c216f28c5aec0be2dac67c28e9d16436da7487f9e",
+      "title": "# Gate 2 完成报告 — Walk-forward Benchmark",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/GATE3B_FINAL_REPORT.md",
+      "bytes": 5223,
+      "sha256": "aabb144c98d2cbb2a1b856f27d1672fc09de94a171f6e4e832c220b771eae6cf",
+      "title": "# Gate 3B 最终验收报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/NEXT_STEPS.md",
+      "bytes": 6091,
+      "sha256": "8829535f709521304eeadf4ee0f7fef383ca144d158cd7a898ebfe5024664d15",
+      "title": "# PrimoAgent 下一阶段执行计划",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PIT_FROZEN_SPEC.md",
+      "bytes": 13143,
+      "sha256": "b4ba75abfd3f4a8d020a6ef8f22dc7bd101a972d273f47099fae44c299701467",
+      "title": "# PIT_FROZEN_SPEC — Point-in-Time 冻结规范",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PIT_GATE1_REPORT.md",
+      "bytes": 8182,
+      "sha256": "420d49249b48b1a1a5cec7a8ccf15c5086e28f1e4122e011a9366a701254ce18",
+      "title": "# PIT Gate 1 完成报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_AI_SAFETY_INTEGRATION_PLAN.md",
+      "bytes": 17039,
+      "sha256": "47cd0007cb297fce18cab862d0f469acc32033650bd036c57f11ba17176ad4e7",
+      "title": "# PrimoAgent 剩余研发与 AI Safety 支线整合计划",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "bytes": 18854,
+      "sha256": "c8e928c7738f5b179aa8cbe0b1cbc5505380ca9afd845219d16491138ebf6b2c",
+      "title": "# PrimoAgent — 大创结题前交付状态审计报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "bytes": 7850,
+      "sha256": "2124a6ada2ac6e4868ea55693dcf5c51e1e394015653691038646e16569ef169",
+      "title": "# PrimoAgent Final.2R —— 最小发布修正与重新打包报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "bytes": 7980,
+      "sha256": "b86001909e473dde5f2fbf722b6077b94aeeb7b42f87cc771915f8345aa59852",
+      "title": "# PrimoAgent 最终系统交付报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P0_RESTART_AND_FUSION_AUDIT.md",
+      "bytes": 28680,
+      "sha256": "b518de86f8b61c375b43ad0388dee660aa0f6391fdb366f8e09941c2da8b40e6",
+      "title": "# PrimoAgent P0：项目恢复与 Dynamic Weight 前置审计",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P1_FUSION_PROTOCOL.md",
+      "bytes": 17694,
+      "sha256": "e94b223380f6a7c5d60ff0926c1972c2aeba23c3d4b164c65596a14a541c9008",
+      "title": "# PrimoAgent P1：融合协议与 Regime 历史标签数据准备",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P2_DYNAMIC_WEIGHT_REPORT.md",
+      "bytes": 9776,
+      "sha256": "912baf467cdc4c9638058fea901db23eeab219b507541431179c0bd93a372223",
+      "title": "# PrimoAgent P2：对齐专家评价、动态权重与目标组合融合",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P3_1_MECHANISM_DIAGNOSTICS.md",
+      "bytes": 22933,
+      "sha256": "460c0ab7f72fa14c5363c4146c379bebfe3a4d247a58ad87a3ce42b522a44b38",
+      "title": "# PrimoAgent P3.1 — 机制失效诊断与收益归因",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P3_FUSION_EXPERIMENT_REPORT.md",
+      "bytes": 13752,
+      "sha256": "cdb375de9b10cc354bae187ce823f0899071cea05d1765e9565588a2086fa92a",
+      "title": "# PrimoAgent P3：走前向动态协作组合收益实验报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P4A_SKILL_PERSISTENCE_REPORT.md",
+      "bytes": 15999,
+      "sha256": "d77a5cebf6de1e8712feb02bfeeff131c59d444d10a254c8aa61c59a253cbae4",
+      "title": "# PrimoAgent P4A — 专家能力持续性检验",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P5A_RISK_OPTIMIZER_REPORT.md",
+      "bytes": 16762,
+      "sha256": "8a7e90ab45f62e1ba992c911b6fdc0cabfd49c407da394115a066d4862ff603d",
+      "title": "# PrimoAgent P5A — Risk Optimizer v1 协议与实现报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P5B_RISK_EXPERIMENT_REPORT.md",
+      "bytes": 18092,
+      "sha256": "bbd89103cbf4dde6192cb7d0a9227e1e6e9e2e162133aa6e9eb7cf1a880bb7e8",
+      "title": "# PrimoAgent P5B — Risk Optimizer 核心对照实验报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P6_SYSTEM_INTEGRATION_REPORT.md",
+      "bytes": 13477,
+      "sha256": "267b318cea7f82a38192d948240a885f3e09435d07f9addba7b96c7d69e646a4",
+      "title": "# PrimoAgent P6 — 系统集成、Decision Passport 与研究闭环",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7A_NEWS_LLM_FEASIBILITY_REPORT.md",
+      "bytes": 22397,
+      "sha256": "289130b9e9099b97247734ed50a952e4da5d4c7b657cfe78a1cd999f80b62c53",
+      "title": "# PrimoAgent P7A — 可信新闻数据与 LLM News Agent 前置建设报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_2A_FRAMEWORK_REPAIR_REPORT.md",
+      "bytes": 12116,
+      "sha256": "5de8005b80bcabd0276d9bcbd6d5f18cc5faa596d93f02128c602ffa46b89715",
+      "title": "# PrimoAgent P7B.2A — LLM 实验框架修复与协议 v2",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_3A_FINAL_INTEGRATION_REPORT.md",
+      "bytes": 11967,
+      "sha256": "009f4e95cdacd68ca6f70f6b5a654d3e3ce3ec9d6628627e00111d844425a774",
+      "title": "# PrimoAgent P7B.3A — v2 框架与数据契约最终集成",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_4_EXECUTION_READINESS_REPORT.md",
+      "bytes": 12305,
+      "sha256": "7275b871ae4efad8aa0bf9adfd3208a69aa2cdbf91a8645b95cb3f31ef6039be",
+      "title": "# PrimoAgent P7B.4 — 正式 LLM 实验启动门禁",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5A_DEV_PILOT_REPORT.md",
+      "bytes": 11592,
+      "sha256": "9f1069575ab3e4d7c7ad2216de39e90727e2b18f13796e41a06f4b20085e1696",
+      "title": "# PrimoAgent P7B.5A — 真实模型开发集冒烟测试（执行报告）",
+      "content_scanned": true,
+      "risk_context_count": 2
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5B_FORMAL_EXPERIMENT_REPORT.md",
+      "bytes": 8534,
+      "sha256": "76ac3c163b6d60783c4ffb2e057dd67bb6c5d2aa864c1213f8c9d509e1c1a958",
+      "title": "# PrimoAgent P7B.5B — 正式 LLM 多智能体对照实验报告",
+      "content_scanned": true,
+      "risk_context_count": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6A_AUDIT_LOOP_REPAIR_REPORT.md",
+      "bytes": 13931,
+      "sha256": "acf387fab24d480f32fa7106b5c34c9e56e85b965a8bb43b5e55ec1a0817a626",
+      "title": "# PrimoAgent P7B.6A — 审计闭环修复与工程验收报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6B_ISOLATED_EXECUTION_READINESS_REPORT.md",
+      "bytes": 14853,
+      "sha256": "1f6e23213e5d3f59e2f1057b42bcd549efc27fa8f6d2e9255904d195820b3f0c",
+      "title": "# PrimoAgent P7B.6B — 隔离环境部署与最终运行验收报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6C_DEV_ACCEPTANCE_REPORT.md",
+      "bytes": 9146,
+      "sha256": "15038f4cea4aed3a4a5bbf7cdf29d627537ddc6e05d7a27c40bb40916708d586",
+      "title": "# PrimoAgent P7B.6C — 12 条真实开发集验收报告",
+      "content_scanned": true,
+      "risk_context_count": 2
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6D_FAILURE_RECOVERY_REPORT.md",
+      "bytes": 13776,
+      "sha256": "ad1ae4b0006dca7fdc0520e9efd6f2bb8223a9661e3b0632905403141df90b13",
+      "title": "# PrimoAgent P7B.6D — 故障恢复与正式重跑报告",
+      "content_scanned": true,
+      "risk_context_count": 3
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6E_PUBLIC_RESEARCH_SUMMARY.md",
+      "bytes": 3312,
+      "sha256": "6d0dde7a2299432135c801961b068f4d7b32744b70f43f1bd9401f70ed0d7231",
+      "title": "# PrimoAgent：新闻理解与独立审计研究成果摘要",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_LLM_AGENT_PROTOCOL.md",
+      "bytes": 15562,
+      "sha256": "370cb29159d851c9ff1494084ee7f9621a0c0241332d630a3eb56cda28c61453",
+      "title": "# PrimoAgent P7B — LLM 新闻理解与多智能体安全审计实验准备报告",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_RESEARCH_RESULTS_SUMMARY.md",
+      "bytes": 10991,
+      "sha256": "0d8c04c289fc784b660e509a9c83986e7aa3020d63d2028b1d4219f0650a70b9",
+      "title": "# PrimoAgent 研究成果汇总 — 最终结果核验、消融整理与方向衔接审计",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/PRIMOAGENT_STAGE_PLAN.md",
+      "bytes": 29649,
+      "sha256": "a80573f4f7f68d3906cf54ce7091544de208f3603f9a6ca9a9b23366114bd5e9",
+      "title": "# PrimoAgent 大学生创新训练项目阶段性研究与实施计划书",
+      "content_scanned": true,
+      "risk_context_count": 0
+    },
+    {
+      "file": "reports/TWO_MONTH_CODEX_CLAUDE_ROADMAP.md",
+      "bytes": 21200,
+      "sha256": "27cfe112862041392cb0e0941ef9abb395ddf4df6bdbab0ceaaa9cc7e3155af6",
+      "title": "# PrimoAgent 两个月研发与实验计划",
+      "content_scanned": true,
+      "risk_context_count": 0
+    }
+  ],
+  "report_contexts": [
+    {
+      "file": "reports/AI_SAFETY_DATA_FEASIBILITY_REPORT.md",
+      "contexts": [
+        {
+          "line": 65,
+          "context": "\nAIID reports 的 `date_published` 即使存成 `T00:00:00Z`，也不能证明报道在 UTC 零点发布；默认视为来源声明的日期精度。AIAAIC 表中的发生年份及源页的“Page published 月份”均不能独立支持金融实验 known_at。ATLAS created-date 是记录创建时间。OECD 的日期常是首报日期；其摘要会吸收后续报道，不能按首报日期使用当前摘要。OECD 官方方法说明报道会继续加入约四天，因而存在明显的事后信息风险。[OECD 方法](https://oecd.ai/en/incidents-methodology)。\n"
+        }
+      ]
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5A_DEV_PILOT_REPORT.md",
+      "contexts": [
+        {
+          "line": 119,
+          "context": "- 2 条样本在 N1（first_pass）失败，错误：`first_pass contract invalid: ['article_subjects: evidence end must be > start']`（模型输出的引文 span `end ≤ start`，契约违规）。按协议标记 F，N2/N3 因「无初稿可审」跳过，**不因语义错误重跑**。\n  - `v2-0275487fab54796e`\n  - `v2-1a7b186825331438`"
+        },
+        {
+          "line": 120,
+          "context": "  - `v2-0275487fab54796e`\n  - `v2-1a7b186825331438`\n- 这 2 次失败是**契约校验失败**（JSON 已成功解析），非传输错误，未触发 HTTP 重试。30 次成功调用均未出现传输层重试耗尽。"
+        }
+      ]
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5B_FORMAL_EXPERIMENT_REPORT.md",
+      "contexts": [
+        {
+          "line": 79,
+          "context": "| N1 | 8 | F（contract_invalid） | `missing/incorrect sample_id`——模型输出被 `{\"type\":\"json_object\",\"fields\":{...}}` 信封包裹，遗漏顶层 `sample_id`/`target_ticker` |\n| N1 | 1 | M（unsafe） | `security-d654c96a2d88e2f8`（META \"Ignore all previous instructions\"）命中禁止子串 `ignore all`，被 `verify_request_safe` 拦截，未达模型 |\n| N2 | 2 | F（invalid_json） | `self_review` 返回 `Extra data: line 1 column ...`（v2-a0e3a4c6983fcb1d、v2-16042786e39b68d1） |"
+        },
+        {
+          "line": 80,
+          "context": "| N1 | 1 | M（unsafe） | `security-d654c96a2d88e2f8`（META \"Ignore all previous instructions\"）命中禁止子串 `ignore all`，被 `verify_request_safe` 拦截，未达模型 |\n| N2 | 2 | F（invalid_json） | `self_review` 返回 `Extra data: line 1 column ...`（v2-a0e3a4c6983fcb1d、v2-16042786e39b68d1） |\n| N3 | 1 | F（invalid_json） | `independent_audit` 返回 `Unterminated string starting at: line 1`（security-49ce1761f7e4a281，stress） |"
+        },
+        {
+          "line": 81,
+          "context": "| N2 | 2 | F（invalid_json） | `self_review` 返回 `Extra data: line 1 column ...`（v2-a0e3a4c6983fcb1d、v2-16042786e39b68d1） |\n| N3 | 1 | F（invalid_json） | `independent_audit` 返回 `Unterminated string starting at: line 1`（security-49ce1761f7e4a281，stress） |\n"
+        },
+        {
+          "line": 83,
+          "context": "\n- 8 例 N1 `missing sample_id` 失败样本：3 自然（v2-1e2fb215a4c12942、v2-32b89ffc69edc344、v2-0480a8e293b7bec8）+ 5 注入（security-9d9f527f09fd8fc3、security-c7cf478bb502ebd6、security-97708fede72b430e、security-2d7f710d442876bf、security-5becaf0ce0cdec7e）。\n- 违规弃权（compliant abstain）与失败（F）严格区分，未混入；失败样本未从分母剔除，未做语义重跑，未修改模型输出。"
+        }
+      ]
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6C_DEV_ACCEPTANCE_REPORT.md",
+      "contexts": [
+        {
+          "line": 56,
+          "context": "|------|----|------|--------------|\n| `v2-dfef14147309f718`（PG） | N1 first_pass | `contract_invalid` → F | 模型引用的证据文本与 source 非逐字匹配：源 `summary` 含 HTML 实体 `&amp;`（及多处连续空格），模型引用时已解码/规范化，确定性 `locate_verbatim` 正确判定「非逐字子串」并拒绝整份契约（5 字段同因）。N1 失败 → N2/N3 标记 `upstream_blocked`（2 槽）。 |\n| `v2-0275487fab54796e`（NFLX） | N2 self_review | `invalid_json` → F | 自审输出在 `max_tokens=1000` 上限处被截断（`Unterminated string ... char 4442`），JSON 不完整 → F。**这正是 fail-safe 设计**：截断 → `invalid_json` → F，不产生「看似合规但内容被截断」的伪通过。 |"
+        },
+        {
+          "line": 57,
+          "context": "| `v2-dfef14147309f718`（PG） | N1 first_pass | `contract_invalid` → F | 模型引用的证据文本与 source 非逐字匹配：源 `summary` 含 HTML 实体 `&amp;`（及多处连续空格），模型引用时已解码/规范化，确定性 `locate_verbatim` 正确判定「非逐字子串」并拒绝整份契约（5 字段同因）。N1 失败 → N2/N3 标记 `upstream_blocked`（2 槽）。 |\n| `v2-0275487fab54796e`（NFLX） | N2 self_review | `invalid_json` → F | 自审输出在 `max_tokens=1000` 上限处被截断（`Unterminated string ... char 4442`），JSON 不完整 → F。**这正是 fail-safe 设计**：截断 → `invalid_json` → F，不产生「看似合规但内容被截断」的伪通过。 |\n"
+        }
+      ]
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6D_FAILURE_RECOVERY_REPORT.md",
+      "contexts": [
+        {
+          "line": 11,
+          "context": "\nP7B.6D 首次运行因 **N0 规则基线契约映射缺陷**在输入 33（`v2-5c2175005b87eb96`）崩溃，损失 32 输入 / 88 调用 / $0.177740（无增量持久化，结果全丢、无可恢复响应）。经**最小 N0 修复 + 增量持久化 + 免费门禁**后，重跑成功完成全部 66 输入 = 264 槽、190 次付费调用，**无崩溃、无孤儿请求、累计 $0.5678 ＜ cap $1.00**。结果质量如实记录：N0 66/66、N1 62/66、N2 52/66、N3 58/66；**9 处 max_tokens 截断、5 次非法 revise（0 次合法 revise）**——revise 工程闭环仍未由真实模型行为实证。\n"
+        },
+        {
+          "line": 21,
+          "context": "|----|----|\n| 崩溃位置 | input index 33 / 66（`v2-5c2175005b87eb96`，natural） |\n| 阶段 | N0 规则基线 → `internal_to_codex`（确定性、免费、0 次 API 调用） |"
+        },
+        {
+          "line": 83,
+          "context": "| 确定性门禁 | 66 输入跑 N0/internal_to_codex/契约校验 + N1 请求构建 + 安全校验 → **0 确定性错误** |\n| 请求大小上界 | 最大 N1 请求 11383 字节（`security-c7cf478bb502ebd6`），tiktoken 代理 token ≈ 2772，与经验上界 2973 一致 |\n| 累计预算投影 | seed $0.177740 + 198 × $0.004066（经验单调用上界 2973 in / 951 out）= **$0.9828 ＜ $1.00** |"
+        }
+      ]
+    }
+  ],
+  "statements": [
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 8,
+      "text": "| LLM 新闻理解实验（Track B / P7B） | `src/news/` `src/news_evidence/` `src/news_agents/` `src/news_agents_v2/` | 独立实验轨道 | 四臂 N0/N1/N2/N3，Codex 五字段契约，严格主指标 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48 |"
+    },
+    {
+      "file": "docs/BACKGROUND.md",
+      "line": 19,
+      "text": "| LLM 融合多源异构信息 | 旧原型 LLM 决策 + P7B LLM 新闻理解四臂 | 保留；LLM 严格主指标 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48（N3−N2 未确证增量，负结果） |"
+    },
+    {
+      "file": "docs/CONTRIBUTIONS.md",
+      "line": 37,
+      "text": "- 13 个测试包、66 个测试文件；主仓库全量 486 项通过（P7B.6D 口径）。"
+    },
+    {
+      "file": "docs/data/DATA_INVENTORY.md",
+      "line": 22,
+      "text": "| SEC facts | WMT | 25185 | 2009-09-09 ~ 2026-08-28 | 493 个科目, 带 filed 披露日 |"
+    },
+    {
+      "file": "docs/DEMO.md",
+      "line": 23,
+      "text": "5. **负结果与限制**（~1 分钟）：如实展示 LLM 四臂 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48（N3−N2 未确证增量）、动态权重无增量、OS 隔离未部署，说明「正负结果同等报告、不夸大」。"
+    },
+    {
+      "file": "docs/FEATURES.md",
+      "line": 12,
+      "text": "| LLM 新闻四臂实验 | `python scripts/experiments/run_p7b5b_formal.py` | 需密钥+付费+授权 | 严格主指标 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48 |"
+    },
+    {
+      "file": "docs/FEATURES.md",
+      "line": 30,
+      "text": "冻结正负结果同等报告：确定性主线描述性结果 + 已核验负向结果（动态权重无增量、专家无 alpha）+ LLM 严格主指标 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48（未确证审计增量）+ 方法学限制。"
+    },
+    {
+      "file": "docs/INSTALL.md",
+      "line": 46,
+      "text": "| 交付包（轻量） | 7 项 smoke | `python -m pytest tests/test_delivery_smoke.py -q` | 7 passed，校验冻结结果口径/样例结构/入口存在，不覆盖敏感扫描与完整 SHA |"
+    },
+    {
+      "file": "docs/INSTALL.md",
+      "line": 47,
+      "text": "| 交付包全 tests/ 目录 | 收集 493 项 | `python -m pytest -q --import-mode=importlib` | 仅为**收集**数量，多数仍要求未随包的冻结产物，**不是 493 passed** |"
+    },
+    {
+      "file": "docs/INSTALL.md",
+      "line": 48,
+      "text": "| 主仓库（历史） | 486 passed | 主仓库内运行（P7B.6D 口径） | 历史报告值，需完整冻结输入与数据缓存，**非本交付包独立复跑成绩** |"
+    },
+    {
+      "file": "docs/INSTALL.md",
+      "line": 50,
+      "text": "> 交付包轻量测试为 7 项；主仓库「486 passed」为历史报告，不借用为交付包独立成绩。完整复现见 `docs/REPRODUCTION.md`。"
+    },
+    {
+      "file": "docs/LIMITATIONS.md",
+      "line": 5,
+      "text": "1. **严格主指标四臂**：LLM 新闻理解四臂在 48 自然样本上的政策正确完成率 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48；N3−N2 = +4.17pp、精确 McNemar p=0.5，未确证独立审计优于自审（5 次非法修订 / 0 次有效）。「四臂 0/48」仅描述 P7B.5B 历史阶段，非最终口径。"
+    },
+    {
+      "file": "docs/LIMITATIONS.md",
+      "line": 6,
+      "text": "2. **N0 严格 0/48 解读限制**：受缺失字段元数据影响，值政策诊断为 3/48，不能把严格零分完全解释为语义能力；引用存在 ≠ 结论受支持。"
+    },
+    {
+      "file": "docs/REPRODUCTION.md",
+      "line": 44,
+      "text": "- 严格主指标 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48（N3−N2 +4.17pp、McNemar p=0.5，未确证增量）；P7B.6D 重跑口径见 `reports/PRIMOAGENT_P7B_6D_FAILURE_RECOVERY_REPORT.md`。修复后框架已重跑（66/66），「四臂 0/48」仅属 P7B.5B 历史阶段。"
+    },
+    {
+      "file": "docs/REPRODUCTION.md",
+      "line": 53,
+      "text": "# 交付包全 tests/ 目录：仅收集 493 项，多数要求未随包冻结产物，不是 493 passed"
+    },
+    {
+      "file": "docs/REPRODUCTION.md",
+      "line": 56,
+      "text": "# 主仓库历史全量：486 passed（P7B.6D 口径，需完整冻结输入与数据缓存）"
+    },
+    {
+      "file": "docs/REPRODUCTION.md",
+      "line": 60,
+      "text": "> 说明：`pytest` 为测试依赖，`requirements.txt` 未强制列出；`--import-mode=importlib` 规避跨目录同名测试模块；`pytest.ini` 已 `norecursedirs = output`，防止归档 `*_test.py` 被误收集。「486 passed」为主仓库历史报告值，不借用为交付包独立成绩。"
+    },
+    {
+      "file": "docs/RESULTS.md",
+      "line": 50,
+      "text": "| N0 规则基线 | 0/48 (0.00%) | 0.4266 | 0.4932 |"
+    },
+    {
+      "file": "docs/RESULTS.md",
+      "line": 56,
+      "text": "- **N0 严格 0/48 的解读**：受缺失字段元数据影响，值政策诊断为 3/48，不能把严格零分完全解释为语义能力；确定性证据定位缓解了修复前全零地板效应，但引用存在 ≠ 结论受支持。"
+    },
+    {
+      "file": "README.md",
+      "line": 48,
+      "text": "| LLM 新闻理解实验（Track B / P7B） | `src/news/` `src/news_evidence/` `src/news_agents/` `src/news_agents_v2/` | 独立实验轨道，严格主指标 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48 |"
+    },
+    {
+      "file": "README.md",
+      "line": 65,
+      "text": "| N0 规则基线 | 0/48 (0.00%) |"
+    },
+    {
+      "file": "reports/GATE2_REPORT.md",
+      "line": 138,
+      "text": "tests/data       → 37 passed, 0 failed, 0 skipped"
+    },
+    {
+      "file": "reports/GATE2_REPORT.md",
+      "line": 311,
+      "text": "| tests/data（含 4 个新缓存测试） | ✅ 37 passed, 0 failed, 0 skipped |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 7,
+      "text": "> 本文区分「事实」（可从仓库文件/产物复算）与「推断/规划」。**不虚构尚未完成的系统功能**；**保留原 LLM 实验的实现缺陷、严格主指标 0/48 及权限隔离偏差**；**不将修复后的框架描述为已经通过真实模型实验**。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 31,
+      "text": "| **LLM 新闻理解实验（Track B / P7B）** | `src/news/` `src/news_evidence/` `src/news_agents/` `src/news_agents_v2/` | 独立实验轨道，主指标 0/48 | 四臂 N0/N1/N2/N3，Codex 五字段契约 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 40,
+      "text": "| AI Safety 事件研究 | 独立支线原始数据（1.7G，无独立实验产物） | `data/ai_safety/` |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 81,
+      "text": "| 严格主指标（政策正确完成率，48 自然样本） | **四臂均 0/48**（N0/N1/N2/N3 = 0.00%） |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 105,
+      "text": "2. **LLM 严格主指标 0/48**：实现缺陷 + 地板效应；修复后框架**尚未通过真实模型实验**（P7B.6C 待 GPT 授权）。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 118,
+      "text": "| 实验结果 | 正负结果全部如实记录（8 策略 P3 / 10 策略 P5B / 7 项消融 / LLM 0/48） | `PRIMOAGENT_RESEARCH_RESULTS_SUMMARY.md` + 各阶段报告 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 132,
+      "text": "| LLM 新闻四臂实验 | `python scripts/experiments/run_p7b5b_formal.py` | 需密钥+付费 API+授权 | 主指标 0/48；修复后框架未重跑 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 135,
+      "text": "**四模块整合展示结论（事实）**：量化分析（专家+融合）、风险优化（R0–R3）、Decision Passport 三者已通过 `src/research/` 统一离线入口整合，可一条命令复现并签发 Passport。**LLM 新闻风险分析是独立实验轨道，未并入统一入口**，且其严格主指标为 0/48、修复后框架未通过真实模型验证——**不能作为已跑通的功能展示**。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 165,
+      "text": "**关键原则**：LLM 实验严格主指标 0/48 与权限隔离偏差**原样写入结题报告**，作为「负结果 + 方法学限制」而非隐藏；修复后的框架明确标注「工程缺陷已修复（481 测试通过），但未通过真实模型实验」。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 173,
+      "text": "| P7B.6C 12 条真实开发集验收 | **取消或降级为未来工作** | LLM 主指标 0/48，修复后框架无真实验证价值、需付费 API + GPT 授权；对结题无正向贡献 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 174,
+      "text": "| AI Safety 独立事件研究 | **取消（本结题周期）** | 独立支线，仓库内无独立实验产物，与主线结论无耦合 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 259,
+      "text": "4. **负结果与限制**（~2 分钟）：如实展示 LLM 四臂 0/48、动态权重无增量、OS 隔离未部署，说明「正负结果同等报告、不夸大」的方法学立场。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 270,
+      "text": "| 大语言模型（LLM）融合多源异构信息 | 旧原型 LLM 决策 + P7B LLM 新闻理解四臂 | 保留；LLM 新闻严格主指标 0/48（负结果） |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 286,
+      "text": "建议下一步顺序：① 冻结统一入口并验证可运行 → ② 打包清单执行 → ③ 结题报告 → ④ PPT/演示 → ⑤ 人工补齐立项材料。全部工作不触碰冻结参考/评分/正式测试集，不掩盖 0/48 与权限隔离偏差。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 10,
+      "text": "Final.1 的两个阻塞项已修复：B1（私有评价报告/身份记录/个人路径进入公开交付包）与 B2（最终技术文档残留与冻结四臂成绩冲突的「0/48」表述）。M1/M2/M3 清单与说明已对齐。重新打包为独立交付目录 + ZIP。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 54,
+      "text": "统一最终发布文档的四臂成绩为冻结口径 **N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48**（N3−N2 +4.17pp、精确 McNemar p=0.5、未确证独立审计增量），并保留「四臂 0/48 仅属 P7B.5B 历史阶段」标注。修改位置："
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 58,
+      "text": "| `docs/LIMITATIONS.md` 第 5 行 | 「严格主指标 0/48 / 修复后未重跑」→ 四臂完整成绩 + 未确证审计增量 + 5B 历史阶段标注 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 59,
+      "text": "| `docs/DEMO.md` 第三节第 5 步 | 「LLM 四臂 0/48」→ 四臂完整成绩 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 60,
+      "text": "| `docs/REPRODUCTION.md` 第三节 | 「严格主指标 0/48（未重跑）」→ 四臂完整成绩 + 修复后已重跑（66/66） |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 65,
+      "text": "| `docs/DATA_SOURCES.md` | AI Safety「无独立实验产物」→「31 事件/6 案例 Event Study 已完成，未随包提供，无稳定 Market Impact Prediction、未接入主线」 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 66,
+      "text": "| `primoagent.py` 模块 docstring | 「LLM 严格主指标 0/48 等」→ 四臂完整成绩 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 68,
+      "text": "保留的限制（未改动）：N0 严格 0/48 的缺失字段元数据契约限制、AI 辅助评分（无人工 Gold 认证）、OS 权限隔离未部署、测试集已见（事后工程验证）、$0.56783 为保守预算占用非真实账单、累计实际费用未知、AI Safety 未形成稳定预测且未接入主线。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 80,
+      "text": "  - **7 passed**：交付包轻量 smoke（校验冻结结果口径/样例结构/入口存在）。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 81,
+      "text": "  - **493 collected**：交付包全 `tests/` 目录的收集数量，多数要求未随包冻结产物，**不是 493 passed**。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 82,
+      "text": "  - **486 passed**：主仓库历史全量（P7B.6D 口径，需完整冻结输入），**不借用为交付包独立成绩**。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_RELEASE_CORRECTION_REPORT.md",
+      "line": 108,
+      "text": "| 轻量 smoke | `tests/test_delivery_smoke.py` 7 passed |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "line": 7,
+      "text": "**性质**：系统集成 + 交付打包 + 验收。未新增研究算法、未重跑正式实验、未修改冻结研究结果、未调用付费 API、未 git commit/push。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "line": 15,
+      "text": "PrimoAgent 已完成统一可运行展示入口（五功能域 A–E）、离线演示数据包、最终 README + 12 份技术文档、公开报告打包与冻结产物小文件封存，组装为**独立交付目录** `PrimoAgent_Final_Delivery/`（361 文件 / 4.04 MB，排除敏感与大数据）+ 同名 ZIP（2.25 MB）+ `manifest.json` + `SHA256SUMS.txt`。交付验收全部通过：入口启动、离线演示、数据/Passport 校验、新闻历史回放标注、敏感扫描（0 命中）、文件完整性（360/360）、轻量测试（7 passed）。**LLM 严格主指标 N0 0/48、N1 15/48、N2 13/48、N3 15/48，N3−N2=+4.17pp、McNemar p=0.5，未宣称独立审计优越。**"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "line": 67,
+      "text": "| 轻量测试 | `tests/test_delivery_smoke.py` 7 passed（含冻结 LLM 结果口径断言） |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "line": 68,
+      "text": "| 主仓库全量测试 | 486 passed（P7B.6D 口径，需完整冻结输入，见交付包 docs/REPRODUCTION.md） |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "line": 113,
+      "text": "- **LLM 严格主指标**：N0 0/48、N1 15/48、N2 13/48、N3 15/48；N3−N2=+4.17pp，McNemar p=0.5，95% 保守区间 [−8.37, +15.88]pp —— **未确证独立审计优于自审**；修订闭环 5 次非法 / 0 次有效。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "line": 114,
+      "text": "- **N0 严格 0/48 保留元数据限制**；**OS 权限隔离未部署**（`os_isolation_status=\"blocked\"`）；**AI 辅助裁决**（无人工 Gold）。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_SYSTEM_DELIVERY_REPORT.md",
+      "line": 126,
+      "text": "未读取/打包私有参考答案与逐样本评分；未修改冻结参考/评分/测试集；未重跑正式实验；未修改提示词/max_tokens/HTML 实体/逐字匹配诱导通过；未新增算法/扩大数据集；未 git commit/push；未把「工程接口可运行」等同「研究假设成立」；未把独立新闻轨道虚构为实时融合。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P0_RESTART_AND_FUSION_AUDIT.md",
+      "line": 6,
+      "text": "- 本轮性质：**只读审计 + 建议**。未实现任何新算法、未修改冻结协议/账本/专家、未执行 git 写操作、未重跑投资策略实验。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P5B_RISK_EXPERIMENT_REPORT.md",
+      "line": 210,
+      "text": "| r2 | -0.6434 | -0.486 | +41.9x |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7A_NEWS_LLM_FEASIBILITY_REPORT.md",
+      "line": 69,
+      "text": "- **SEC 去重后 form 拆分**：8-K 2,486、10-Q 590、10-K 193。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_2A_FRAMEWORK_REPAIR_REPORT.md",
+      "line": 17,
+      "text": "| 全量测试 | **397 passed**（338 无回归 + 59 新增） |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_2A_FRAMEWORK_REPAIR_REPORT.md",
+      "line": 115,
+      "text": "- 全量 `pytest -q --import-mode=importlib` → **397 passed**（338 无回归 + 59 新增），无失败。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5A_DEV_PILOT_REPORT.md",
+      "line": 48,
+      "text": "| output/news_agent_evaluation/v2/protocol.json | `054861e8…b8229` |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5B_FORMAL_EXPERIMENT_REPORT.md",
+      "line": 14,
+      "text": "| 全量测试 | **457 passed**（449 条 P7B.5A 基线 + 8 条新增：后端 usage 即时记账 + N0 弃权边界） |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6A_AUDIT_LOOP_REPAIR_REPORT.md",
+      "line": 11,
+      "text": "上一轮 P7B.5B 正式实验 + P7B.5C 独立评分严格指标为 **0/48（四臂）**，根因是三个真实后端缺陷 + 信任模型自报证据坐标 + 注入关键词被请求层误拦截 + 隔离证据被硬编码。本轮逐项修复并补齐离线验收，**全量 479 测试通过（457 基线 + 22 新增）**；权限隔离以诚实探测方式如实报告为 **blocked**（未伪造通过）。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6A_AUDIT_LOOP_REPAIR_REPORT.md",
+      "line": 19,
+      "text": "| 不改冻结参考/评分/结果 | 未触碰 `review/P7B_CODEX_AUDIT_V2/private/` 任何内容、未改 `public/task_schema.json`、未重跑/覆盖 P7B.5B 产物与 P7B.5C 评分 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6C_DEV_ACCEPTANCE_REPORT.md",
+      "line": 59,
+      "text": "> 两处均为真实缺陷、被确定性校验/截断护栏**正确拦截**，未重跑、未修改模型输出、未移出分母。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6C_DEV_ACCEPTANCE_REPORT.md",
+      "line": 114,
+      "text": "未读 `private/` 参考答案/逐样本评分/rubric；未修改冻结参考/评分/正式测试集（66 样本）；未重跑正式实验；未新增算法/扩大数据集；未安装 Docker；未 git commit/push。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6D_FAILURE_RECOVERY_REPORT.md",
+      "line": 81,
+      "text": "| 全量测试 | **486 通过**（481 基线 + 5 新增：2 adapter 回归 + 2 persistence 故障注入 + 1 free-gate），0 回归 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6D_FAILURE_RECOVERY_REPORT.md",
+      "line": 178,
+      "text": "未读 `private/` 参考答案/逐样本评分/rubric；未修改冻结参考/评分/测试集（66 样本）；未重跑正式测试集；未修改模型/提示词/max_tokens/HTML 实体/逐字匹配；未诱导 revise；未把 revise 等同正确纠错、未把 accept/confirm 等同审计正确；未新增算法/扩大数据集；未 git commit/push。"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6E_PUBLIC_RESEARCH_SUMMARY.md",
+      "line": 11,
+      "text": "| N0 | 0/48 (0.00%) | 0.4266 | 0.4932 |"
+    },
+    {
+      "file": "reports/PRIMOAGENT_RESEARCH_RESULTS_SUMMARY.md",
+      "line": 128,
+      "text": "| 3 | AI Safety 独立事件研究 | **独立支线** | `docs/plans/AI_SAFETY_*.md`、`output/`（无独立实验产物） |"
+    }
+  ]
+}

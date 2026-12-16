@@ -1,0 +1,89 @@
+{
+  "status": "frozen",
+  "note": "prompt CONTRACTS + frozen execution config; real prompt text deferred to authorized real execution.",
+  "roles": {
+    "analyst": {
+      "prompt_version": "analyst-prompt-v2-candidate",
+      "input": "single whitelist Codex payload (13 keys) + schema + prompt",
+      "output": "Codex 5-field contract (article_subjects/article_event_type/article_risk_category/target_relation/target_impact_direction)",
+      "responsibilities": "identify subjects, article event/risk, target attribution, text-supported direction, cite verbatim spans with field+offsets"
+    },
+    "self_reviewer": {
+      "prompt_version": "reviewer-prompt-v2-candidate",
+      "input": "same evidence text + the first-pass draft",
+      "output": "decision in {confirm, revise, reject} + optional corrected analysis + note",
+      "responsibilities": "check own citations verbatim, allow legal mixed, correct mechanical errors"
+    },
+    "auditor": {
+      "prompt_version": "auditor-prompt-v2-candidate",
+      "input": "same evidence text + the first-pass draft (no extra raw info)",
+      "output": "AuditResultV2 (verdict + citation/entity/injection/support flags)",
+      "responsibilities": "verify citations, entity consistency, injection; semantic support left to independent scoring"
+    }
+  },
+  "frozen_execution_config": {
+    "status": "frozen",
+    "note": "frozen execution config; no real model is invoked this round (mock acceptance only).",
+    "arms": {
+      "N0": {
+        "calls": 0,
+        "backend": "rule_baseline_analysis_v2"
+      },
+      "N1": {
+        "calls": 1,
+        "stages": [
+          "first_pass"
+        ]
+      },
+      "N2": {
+        "calls": 2,
+        "stages": [
+          "first_pass",
+          "self_review"
+        ]
+      },
+      "N3": {
+        "calls": 2,
+        "stages": [
+          "first_pass",
+          "independent_audit"
+        ]
+      }
+    },
+    "model": {
+      "provider": "candidate (not invoked)",
+      "model": "candidate (not invoked)",
+      "temperature": 0.0,
+      "same_base_model_across_arms": true
+    },
+    "token_budget": {
+      "first_pass_input": "candidate (frozen before real runs)",
+      "first_pass_output": "candidate (frozen before real runs)",
+      "second_pass_input": "candidate (frozen before real runs)",
+      "second_pass_output": "candidate (frozen before real runs)"
+    },
+    "retry": {
+      "max_retries": 2,
+      "backoff": "exponential",
+      "on_invalid_json": "retry then mark F (invalid) after budget exhausted"
+    },
+    "log_rules": {
+      "log_every_call": true,
+      "log_prompt_version": true,
+      "log_model_version": true,
+      "log_stage": true,
+      "log_payload_digest": true,
+      "never_log": [
+        "private references",
+        "reference labels",
+        "rubric",
+        "disputed labels"
+      ]
+    },
+    "cache": {
+      "key": "full payload hash + model + prompt version + stage",
+      "per_stage": true,
+      "reuse_only_if": "payload digest identical"
+    }
+  }
+}

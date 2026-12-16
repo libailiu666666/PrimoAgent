@@ -1,0 +1,32 @@
+{
+  "experiment": "expert_signals_gate3b1",
+  "generated_at": "2026-09-24T12:31:30.031090+00:00",
+  "config_path": "configs\\experiments\\gate2_baseline.yaml",
+  "store": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\output\\experts\\expert_signals.parquet",
+  "append_summary": {
+    "appended": 225900,
+    "skipped": 0,
+    "conflicts": 0
+  },
+  "total_records": 225900,
+  "columns": [
+    "expert_id",
+    "symbol",
+    "date",
+    "feature_as_of",
+    "signal_generated_at",
+    "signal",
+    "raw_score",
+    "raw_confidence",
+    "available",
+    "evidence_ids",
+    "regime_at_signal",
+    "regime_threshold_version",
+    "signal_version"
+  ],
+  "signal_versions": [
+    "fundamental_roa_sign_v1",
+    "news_nlp_trend_direction_v1",
+    "technical_sma20_50_v1"
+  ]
+}

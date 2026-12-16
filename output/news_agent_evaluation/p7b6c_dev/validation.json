@@ -1,0 +1,278 @@
+{
+  "built_at": "2026-12-12T15:14:48.338710+00:00",
+  "note": "contract-level validation = CallRecord.status ('ok' means JSON parsed + contract/enum/evidence-coordinate checks passed). Verbatim-vs-source semantic validation is deferred to independent evaluator.",
+  "rows": [
+    {
+      "record_id": "v2-dfef14147309f718",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: [\"article_subjects: evidence evidence text not a verbatim substring of 'summary': 'JP Morgan  analyst Andrea Teixeira   mai'\", \"article_event_type: evidence evidence text not a verbatim substring of 'summary': 'JP Morgan  analyst Andrea Teixeira   mai'\", \"article_risk_category: evidence evidence text not a verbatim substring of 'summary': 'JP Morgan  analyst Andrea Teixeira   mai'\", \"target_relation: evidence evidence text not a verbatim substring of 'summary': 'JP Morgan  analyst Andrea Teixeira   mai'\", \"target_impact_direction: evidence evidence text not a verbatim substring of 'summary': 'JP Morgan  analyst Andrea Teixeira   mai'\"]"
+    },
+    {
+      "record_id": "v2-0275487fab54796e",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0275487fab54796e",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "invalid_json",
+      "contract_valid": false,
+      "error": "self_review returned invalid JSON: Unterminated string starting at: line 1 column 4443 (char 4442)"
+    },
+    {
+      "record_id": "v2-0275487fab54796e",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-9d95179763b8d7d7",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-9d95179763b8d7d7",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-9d95179763b8d7d7",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b682de55624d5592",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b682de55624d5592",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b682de55624d5592",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1eff98ae19b68871",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1eff98ae19b68871",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1eff98ae19b68871",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d0346de61540dad2",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d0346de61540dad2",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d0346de61540dad2",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ec38afad65488e2b",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ec38afad65488e2b",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ec38afad65488e2b",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a6ba96956055e56d",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a6ba96956055e56d",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a6ba96956055e56d",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-fc6318cdcb030490",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-fc6318cdcb030490",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-fc6318cdcb030490",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-221f376e3f9e23cb",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-221f376e3f9e23cb",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-221f376e3f9e23cb",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1a7b186825331438",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1a7b186825331438",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1a7b186825331438",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-62a2fe5395283fca",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-62a2fe5395283fca",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-62a2fe5395283fca",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    }
+  ]
+}

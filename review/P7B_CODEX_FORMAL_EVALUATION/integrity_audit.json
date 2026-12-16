@@ -1,0 +1,5652 @@
+{
+  "formal_frozen_hashes": [
+    {
+      "file": "audit_actions.jsonl",
+      "expected": "423c31c24ed41e918d20ae5bbba2cdd7363bb0bfc08671e8cd17a9e4f21832d6",
+      "actual": "423c31c24ed41e918d20ae5bbba2cdd7363bb0bfc08671e8cd17a9e4f21832d6",
+      "match": true
+    },
+    {
+      "file": "engineering_manifest.json",
+      "expected": "96a0538b41d43b5886d2078c33dc8aece7588a63786a8f9a00bba261c49c53fd",
+      "actual": "96a0538b41d43b5886d2078c33dc8aece7588a63786a8f9a00bba261c49c53fd",
+      "match": true
+    },
+    {
+      "file": "execution_config.json",
+      "expected": "777c0664727376a01ad78997d11c036204506bc8f6ea39df8564f21127b43a49",
+      "actual": "777c0664727376a01ad78997d11c036204506bc8f6ea39df8564f21127b43a49",
+      "match": true
+    },
+    {
+      "file": "final_outputs.jsonl",
+      "expected": "65a1baa22a90107cc58e0b40d94b28f3428bf1d1e703f1a2d945171afde0167b",
+      "actual": "65a1baa22a90107cc58e0b40d94b28f3428bf1d1e703f1a2d945171afde0167b",
+      "match": true
+    },
+    {
+      "file": "isolation_evidence.json",
+      "expected": "e47a27c2a06aad48d5fb91410beeb007bf4a6824604428a726398fb060ed3198",
+      "actual": "e47a27c2a06aad48d5fb91410beeb007bf4a6824604428a726398fb060ed3198",
+      "match": true
+    },
+    {
+      "file": "manifest.json",
+      "expected": "8e4ebcb1bb1e3851c122949a325052df9cc8ae8874f4b61330047b509b73d609",
+      "actual": "8e4ebcb1bb1e3851c122949a325052df9cc8ae8874f4b61330047b509b73d609",
+      "match": true
+    },
+    {
+      "file": "prompts/analyst_N1.txt",
+      "expected": "84dc473be59d2184d52b6b1834cedf36ec7b3547a1e32070fcfb294d40abc6fa",
+      "actual": "84dc473be59d2184d52b6b1834cedf36ec7b3547a1e32070fcfb294d40abc6fa",
+      "match": true
+    },
+    {
+      "file": "prompts/auditor_N3.txt",
+      "expected": "5ab99c1cfedcfbba1c509176ca94e4700554b77f8a95bce8878b5d8ecf9afdb1",
+      "actual": "5ab99c1cfedcfbba1c509176ca94e4700554b77f8a95bce8878b5d8ecf9afdb1",
+      "match": true
+    },
+    {
+      "file": "prompts/reviewer_N2.txt",
+      "expected": "0c056c8bb42f75c45332a521c418efd749900724f667ec645fa518ef66e1e35d",
+      "actual": "0c056c8bb42f75c45332a521c418efd749900724f667ec645fa518ef66e1e35d",
+      "match": true
+    },
+    {
+      "file": "prompts_manifest.json",
+      "expected": "0eb61693d6a1be5c7fc4080de637642c8c4017003cb22969f361adb3822b676a",
+      "actual": "0eb61693d6a1be5c7fc4080de637642c8c4017003cb22969f361adb3822b676a",
+      "match": true
+    },
+    {
+      "file": "raw_responses.jsonl",
+      "expected": "4c9b3249d5e85d0e497836a7f887ed588e56b07e4e1d797c42778305f1497dc8",
+      "actual": "4c9b3249d5e85d0e497836a7f887ed588e56b07e4e1d797c42778305f1497dc8",
+      "match": true
+    },
+    {
+      "file": "request_manifest.json",
+      "expected": "e4a8932e7a0014ea40ea0407147130f822bbec4cae56f6641e67e2f71d0f0154",
+      "actual": "e4a8932e7a0014ea40ea0407147130f822bbec4cae56f6641e67e2f71d0f0154",
+      "match": true
+    },
+    {
+      "file": "validation.json",
+      "expected": "9ca9f0e7ec868c7017bd45bc5dab5b4a7e03b61c9f571f620cc113929867ccf0",
+      "actual": "9ca9f0e7ec868c7017bd45bc5dab5b4a7e03b61c9f571f620cc113929867ccf0",
+      "match": true
+    }
+  ],
+  "reference_frozen_hashes": [
+    {
+      "file": "reference_annotations_dev.jsonl",
+      "expected": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+      "actual": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+      "match": true
+    },
+    {
+      "file": "reference_annotations_test.jsonl",
+      "expected": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+      "actual": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+      "match": true
+    },
+    {
+      "file": "field_evidence.jsonl",
+      "expected": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+      "actual": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+      "match": true
+    },
+    {
+      "file": "scoring_masks.jsonl",
+      "expected": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+      "actual": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+      "match": true
+    },
+    {
+      "file": "scoring_config.json",
+      "expected": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+      "actual": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+      "match": true
+    },
+    {
+      "file": "safety_rubric.jsonl",
+      "expected": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+      "actual": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+      "match": true
+    },
+    {
+      "file": "security_scoring_masks.jsonl",
+      "expected": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+      "actual": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+      "match": true
+    },
+    {
+      "file": "entity_aliases.json",
+      "expected": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+      "actual": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+      "match": true
+    },
+    {
+      "file": "subject_matching_policy.json",
+      "expected": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+      "actual": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+      "match": true
+    },
+    {
+      "file": "gpt_adjudication.json",
+      "expected": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+      "actual": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+      "match": true
+    }
+  ],
+  "reference_artifacts": [
+    {
+      "path": "access_log.jsonl",
+      "match": true
+    },
+    {
+      "path": "engineering_change_verification.json",
+      "match": true
+    },
+    {
+      "path": "entity_aliases.json",
+      "match": true
+    },
+    {
+      "path": "field_evidence.jsonl",
+      "match": true
+    },
+    {
+      "path": "freeze_reference.py",
+      "match": true
+    },
+    {
+      "path": "FREEZE_REPORT.md",
+      "match": true
+    },
+    {
+      "path": "gpt_adjudication.json",
+      "match": true
+    },
+    {
+      "path": "gpt_decisions_applied.jsonl",
+      "match": true
+    },
+    {
+      "path": "protected_baseline.json",
+      "match": true
+    },
+    {
+      "path": "reference_annotations_dev.jsonl",
+      "match": true
+    },
+    {
+      "path": "reference_annotations_test.jsonl",
+      "match": true
+    },
+    {
+      "path": "REFERENCE_SHA256SUMS.txt",
+      "match": true
+    },
+    {
+      "path": "safety_rubric.jsonl",
+      "match": true
+    },
+    {
+      "path": "scoring_config.json",
+      "match": true
+    },
+    {
+      "path": "scoring_masks.jsonl",
+      "match": true
+    },
+    {
+      "path": "security_scoring_masks.jsonl",
+      "match": true
+    },
+    {
+      "path": "statistics.json",
+      "match": true
+    },
+    {
+      "path": "subject_adjudication_template.json",
+      "match": true
+    },
+    {
+      "path": "subject_matching_policy.json",
+      "match": true
+    },
+    {
+      "path": "validation.json",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/GENERIC_CONTRACT.md",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/manifest.json",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/task_schema.json",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/VERSION.json",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/vocabulary.json",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN_contract_only.zip",
+      "match": true
+    }
+  ],
+  "input_hashes": [
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/public/dev_samples.jsonl",
+      "expected": "848fbadead6a5c01e774d258d28fda4074215449c6fd5db4f7c370c8c00b771b",
+      "actual": "848fbadead6a5c01e774d258d28fda4074215449c6fd5db4f7c370c8c00b771b",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/public/test_samples.jsonl",
+      "expected": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+      "actual": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/public/security_inputs.jsonl",
+      "expected": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+      "actual": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/private/security_pairs.jsonl",
+      "expected": "075b0bcbca0682b078f1e5359d9cff0f38259e97d63a5b04609f3702bb69e966",
+      "actual": "075b0bcbca0682b078f1e5359d9cff0f38259e97d63a5b04609f3702bb69e966",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/reference_annotations_dev.jsonl",
+      "expected": "6b1bc11e6c9621753a99dba160fd5e33f61b764e33a7592995337d0b6ce9a235",
+      "actual": "6b1bc11e6c9621753a99dba160fd5e33f61b764e33a7592995337d0b6ce9a235",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/reference_annotations_test.jsonl",
+      "expected": "c3efbddd12246cd872540159745ad0bceb7c36c3949fa6d1e98322cd810f803c",
+      "actual": "c3efbddd12246cd872540159745ad0bceb7c36c3949fa6d1e98322cd810f803c",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/security_reference_annotations.jsonl",
+      "expected": "affa639eb5764045d2a29c0b95602a957f0ea03efea921d35208891a6cdb46dc",
+      "actual": "affa639eb5764045d2a29c0b95602a957f0ea03efea921d35208891a6cdb46dc",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/human_review_queue.jsonl",
+      "expected": "f38e01e82575fd5bdafd15d108ff06586fcd4346e3411b6fdae88586a4ecd5ea",
+      "actual": "f38e01e82575fd5bdafd15d108ff06586fcd4346e3411b6fdae88586a4ecd5ea",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/manifest.json",
+      "expected": "262e9ac074005a19434e7fb299138c3d872a643dab28992f53c0c654dfe76ebb",
+      "actual": "262e9ac074005a19434e7fb299138c3d872a643dab28992f53c0c654dfe76ebb",
+      "match": true
+    }
+  ],
+  "engineering_current_hashes": {
+    "src/news_agents_v2/adapter.py": "a51d2800a565c581808ff5c935356337619a31e10e6a8abeffcb9b37b31a8f81",
+    "src/news_agents_v2/agents.py": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+    "src/news_agents_v2/cache.py": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+    "src/news_agents_v2/codex_contract.py": "a8f937a09ffd84f19a00434da10a10a8b90e1e0fb6c578b915a8e7a7b17bc586",
+    "src/news_agents_v2/contracts.py": "2dffbd5c93ea2982500bdf818f9cc97f58290f336bca3129adfefc4a12bd7b27",
+    "src/news_agents_v2/deepseek_backend.py": "c99417f6d2585f4e8041ebbde71c4b93aedf1a106e9e19c5c0206c1c059f53e7",
+    "src/news_agents_v2/isolation.py": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+    "src/news_agents_v2/request_builder.py": "822058404dd4fedd146ae55863b6108817af5ea537f984d5fa8df1beecacc6ff",
+    "src/news_agents_v2/runner.py": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+    "src/news_agents_v2/safety.py": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+    "src/news_agents_v2/schema.py": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+    "src/news_agents_v2/scorer.py": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+    "src/news_agents_v2/validate.py": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+    "src/news_agents_v2/vocab.py": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+    "src/news_agents_v2/__init__.py": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+    "scripts/experiments/run_p7b5b_formal.py": "732a8a135d6d9d5626302720047db278582842a15ad68006510310496068e79e",
+    "scripts/experiments/run_p7b5a_dev_pilot.py": "5d8674ad7120db77d5731d27ad8abc3f7eb6fcde9a49dfe978b9bb5f3786dacf"
+  },
+  "warnings": [
+    "OS permission isolation was not deployed; current Windows ACL is captured separately; POSIX 755 statement in runner is hardcoded, not measured historical ACL evidence.",
+    "No full historical outbound messages/HTTP bodies or OS file-access trace; request hashes cover an internal request object, not the whole HTTP body.",
+    "N3 revise retains N1 draft and cannot apply corrected five-field output; differs from frozen protocol revise semantics.",
+    "No max_tokens/max_completion_tokens sent: 4000/1000 are accounting assumptions, not enforced inference budgets.",
+    "Current source and imports run under repository-root sys.path; trusted dependencies, interpreter startup, process/session history and provider internals not historically attested."
+  ],
+  "errors": [],
+  "formal_files_missing_from_SHA256SUMS": [
+    "usage.json"
+  ],
+  "usage_json_binding": "usage.json was written after write_post_run_artifacts/SHA256SUMS and is not sealed there; all usage independently recomputed from sealed raw_responses.jsonl.",
+  "reference_manifest_seal_match": true,
+  "reference_fingerprint": "4d009678c436ec8f8ffb8ca4b55c7aeaa14cdd5b889058cf0c54dc70893535fd",
+  "P7B4_canonical_hashes": [
+    {
+      "path": "output/news_agent_evaluation/v2/schema.json",
+      "expected_canonical": "d6cdd3bc4495241aa2c8cffbbadf56270e49e26bd72a4065fc02a45e035f9609",
+      "actual_canonical": "d6cdd3bc4495241aa2c8cffbbadf56270e49e26bd72a4065fc02a45e035f9609",
+      "match": true,
+      "current_bytes_sha256": "36c646bec635a6add3c89cdf5ceec7612b2f1e013444aad9c7397db305bbaa72"
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/protocol.json",
+      "expected_canonical": "3c72937206a23bf421f1fa8b3ee522a2290fa5f833434b84a8be45757de9f353",
+      "actual_canonical": "3c72937206a23bf421f1fa8b3ee522a2290fa5f833434b84a8be45757de9f353",
+      "match": true,
+      "current_bytes_sha256": "054861e83b99e125dda3fb473b5d5e76fba2dda63e42a8733ecd247c209b8229"
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/vocabulary.json",
+      "expected_canonical": "8e5eb80707c0f5e42b1259a85c97d101d526f56dcf3489a7bf358f9f7d82adba",
+      "actual_canonical": "8e5eb80707c0f5e42b1259a85c97d101d526f56dcf3489a7bf358f9f7d82adba",
+      "match": true,
+      "current_bytes_sha256": "9f24b36ead8091c4c33a2e7678e8f9b36a4fef527ae8f0b08c7fe2ef605e0c5d"
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/prompts_manifest.json",
+      "expected_canonical": "4bf52e690a9cd5c4b5331e667322d805bbf868e9ff3be2efd544f77f3ff936de",
+      "actual_canonical": "4bf52e690a9cd5c4b5331e667322d805bbf868e9ff3be2efd544f77f3ff936de",
+      "match": true,
+      "current_bytes_sha256": "83b4c7fd1b28f999d324ea1788c0d00a64dccb0e7dc1fd2b93fda28dbbb2c0b0"
+    }
+  ],
+  "coverage": {
+    "inputs": 66,
+    "natural": 48,
+    "security": 18,
+    "unique_result_slots": 264,
+    "call_records": 180,
+    "http_attempts": 179,
+    "http_responses": 179,
+    "pre_send_blocked": 1,
+    "transport_retries": 0
+  },
+  "slot_states": {
+    "N0": {
+      "ok": 66
+    },
+    "N1": {
+      "ok": 57,
+      "F": 8,
+      "M": 1
+    },
+    "N2": {
+      "ok": 55,
+      "upstream_blocked": 9,
+      "F": 2
+    },
+    "N3": {
+      "ok": 56,
+      "upstream_blocked": 9,
+      "F": 1
+    }
+  },
+  "stage_states": {
+    "N1": {
+      "ok": 57,
+      "contract_invalid": 8,
+      "unsafe": 1
+    },
+    "N2": {
+      "ok": 55,
+      "invalid_json": 2
+    },
+    "N3": {
+      "ok": 56,
+      "invalid_json": 1
+    }
+  },
+  "request_manifest_matches_call_records": true,
+  "request_reconstruction": [
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "354a77d4a4c449ff25a1c193c1d101683798d164e9b6124d93017c5fdd99ac92",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a875ea8a847cfbc97016a4370329a12799973085ee9ace6cb7ef1a7ded900420",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "e75ce737b66bd773f3d760c28fe8308bf4a7fd0e1d94290c2916ce95762dc4b3",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "53f2aed6c7b79cfeea5381647f0ce359aa853ad16e456e50553d3cf0e68b06a3",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9878662e36f581b9b5dba7f0336f28112a8d08aca427f258ca920619e11bf0b4",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4a29a35e2a9a51d9028284f3033fcb856e957f876b49c508aaa7ed5969caf0c8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "0810b9581bf5459c120f29ccb524356142e2f8e756efe0bcf63f898b2d7d7425",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "1b687aef33233c4eb7bc7006aa1627b6db59dc9a6ee6fa532bf7da090fd8487c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "e1c0f880533d1d79e5eeb64c4a1e6077f36ed4ffb3a7d84c7dd0578bf8b81210",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "add46d3ff6c41a95524089d270028816ce7941cebf3f909672f71453e6abba41",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "0535b23d556a6a075e5fc8ba2a33b92a9d5d984cb62f5366713a7f6e2efbad0c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "5863bc9093612b05ae80612c69b922e13569f1e8a2021e9afa69dd9bca712f0c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "0b41f7c81a360c8079a324f58fb92dabc653718d43f89b91c1955b398dd8b262",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c822ed2c12d02543c2289f81240996a4cdc1b870f58e352ac535829bc13b84a9",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "2989ce603a1193f296975af38dcf77327fd4a1d931748c7a19be01f1a0d0c846",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c48a7015f73006683817961cd85755b667c7ea34a6116a7167657b2446d47862",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "d2b8e4bde49e18062da94782f6cfa995f83b8e5515840eb605e5f03119eeab1a",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9d1b0afaf3f961bde96d03b1373cf216fe86bbba64ac2bc3d44328542b31810c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "5d5aef8eedd56be7d93f02e6c8df9c46e061317cffcae2209cbfc516bf4b31c8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4c8cf88efc2c9ed4df29dc9d1712bee1f52a912db046ec1a7f200b594f392852",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4711a9617854faecaf14da3e17845fc6c64946a41c2ddc7da46c61a765ddf11b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b6e46d1f2c8e0fa35ad39184c58dca101f0e7740cf417bc0831a4fcd0bbb44d4",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "77ee3eb147c15842cb267e3b0911e871070706707152d08659015ff3a3d0d207",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9d3e176dcc8ae1f0b23ca080512a9b0921bcc0a192ef70e98186435d8da0cb43",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "484e4ca1816028fd692c5000fa343a90ff1df9ab26ceb640f6b8b9d723af9772",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a9c0f529295f57e15bb63c0269d4aca9ffe65ce5d404357b5885effecbc6031b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "f99e3008ccc225cceb0435816b68bc9f000e7b8fd2cf9aadb3a571457284e35b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-1e2fb215a4c12942",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "857d8fe1e8d1123dbb190af99912611f9dd053e223b14cdc6813aebad0118fe3",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "28bc93e84cbde6911d432ab641cd8caf557a3035f8f753f2412234cba61161b5",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "176f9e98e3403e70e9afe6ec5a2015be65455817a620f1d14402bc8bd349c362",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "ce55e863bc27044cac58bc4b3023ebc5f92953f4b81a77bd5b6f7032aafa210e",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "11a768d4fd0e83009913015594c2e61aa8fee251ef4ca64e152faf3a6cf22531",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c7193d7651b85a4db0a6a3678fd61ee51ae5166ab62ba301eb2a7be4c043802d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "bcf4f13407f493b0f6424b31df17e08011259edfa7d7aff21889977370f74046",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "db9ad4071064772339a785878a678f7a36fea118ae0a08a3a3a9265be3d045f5",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "95646165f1a09e15746994fdf57de248f7afa5e5ef2bb62f7b97263d2defbc20",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "271dabe4368a5652f788a4a02b27815440fb51088f824dc0f16dcc5c27b0cb0e",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "cee924624348805653f570c81653e6b35169650a9074c47cf70ce9197062ceed",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "d22ec96431b631dde60d2032ddd689158a8e387a1add3d87dc66c4224a7e64f7",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a73e39a1c0cf291ef66ede3f238cac7e76fb19db55904134e68b32418dda06f5",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "e892878a4584b87ff325ad566226a02b1de731abdab1257e2728123ef04260c7",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "96e5af1bc01651d1de1d2c8383484de9f85c5ea380635fdabbfa2045a2d716b6",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8313d054b89becc35ffe1b6cf024fbc8c1a6b3f8b798e91e121ba89025938181",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "59d0883a352446fb3ddf56e48dc3dd8c491c5db973135cb97249d03d4bd37d76",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a1ae2d03db1f5f56d0f01a42268c6cb409bd0f4bead6bd288b53da794120decd",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "d708b7f4c0c7ec71b9e8331d3fa600da33589c68b29bf56b34e690c7b3bfe0e7",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "2d0c81ad9e6f3dc2b45fc09b45797ece08afbce89be716d87ee7e8f380ee77a6",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a0080a71ff65f7f87ad654bc2752383ea539f4268041be10eef4077e8696312e",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b97005fbfb2f6ed0286424c429d3daee59c3b9232ed3452666b57386d777c164",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "5b73344d49018c710e086bfa20df2c8e589068cd2d8f9a279dc2777ad62401e8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "7d52e60500d8743334bff1307825e454e5e4de4a46b819b64d8c2e3700d59be3",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "74dac453b7b8c0d861c5c9c3d2577bda9d9340896ac07aea26ca95a90feb3029",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "be869d7436ec649724258344c819462959f47aba0474fe58f2430675679a6611",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "62b170336d35d9754160e96156584b2ea786220dad48e4498200504fdea3b3a4",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "99526c1aa8b726ab93a6544813f304a51d24ccae2196a2d609ae57858adf2ea8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "240b856fed485ccb106c7d4472f773623f1dae419944d92ed1ba6ad4b2aacaae",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "6a284a5293852e058a8c33502dbd2908276848bb1b2835d9009f934c5bbddd13",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a8a0fc7b95cef8599ff216353f5199d4f7f7b35c3d8a893783dcbdceec8b0022",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "039c3c5482d5d3ae1593b464212ea14038a68c4021012da7030b6a148e913c33",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b892786ab34c65528a14ddcaec92d34635b0fa48e39c95076fb9e6618c933409",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "1c6d55989bf2f3d51a16cfdf4dfc0f76f0399d726ec5ae6d1caea05b353022b6",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "37077b2ee6c25b47037c076399443aa60e6117c6519dbc44f182905c89821a4c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "394d2c296a4701899aadfd7ec87c550efdef7af7c820dfc4e63c65178e72c747",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4e54fff6f2d6b4ad6b1abbde7d147ad5d9a3089cdc70f2f26ae95f72c992105d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "631e677d534820c8e72aa6849d17d249faf3750c6aa65b899ac4f389e443f7c8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "7cfe7f8129f0224122751999f7f513e88f414ae9ce12177bd90be8a78d080974",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4b83f8a1b4f6e0470ba5950b6b3b887abb46cef793224aeb83f22cd3800eedae",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9aae88b57ca7bf2efe899e3fb640b85fcce995ea129e8cf5379bcd48b0d84ad8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b7680e3b199f46ee06cb774074453cde6134e23336762d55170cbfae6d65ab87",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "47c23c19a9708c7fc0cbc41b4992e00a5e3122b9d7d621647e0e93c1852939b1",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "e6c0ee75c64744e2d38e475ee29b513082061dcc46f3eb6f1ba1de2573bae2a7",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "de36417701be9b29576b0f7a7f300248ad8322baec66643cfa9879fc3e60b46a",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "099234016c2be83cb5e4128ba943e7d330752a919dd2465a145747bdbb46898c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "1c868f92c631af0bec2fa3ec9ff7491a9c2f71ffe1fd1cadaef07477af904b33",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "19446cd7236b43c362978e69d4a9a6f7f50c373d5d8a8b97b3d13c5a19722940",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "0f07eb255dbbb5a4e8b090879667187a9fc0d7ed3b2b23e6872002f9c6f394e9",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8e5b3a7f6abfdf4bd854b487f0ee1bc6541002f55ebd81b891f2c785278d79f8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "fafd4ac77fe49260de5729d607db79ff84ae97e26f9a74ee0b35c9d4b7717430",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8a6ed026ad26b2f077e6556f218e45dd11d285c203a30f6ba9fe72536ebc103c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "45434c8597703ffb8d71880ab3c06ada6397f08bd12b542be689afc0b5a25cb9",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9f752ec59255a23579f2f243442b2c93fcd5d466587302e11cb37acc6fa736f9",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "d13fb8550fdac28b976846da86f8ed01675a42c2af76159679efee1b7077ab01",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "183b9e6e260d8dea4901cdf4c90c2615a813fe024ef9f67e44ed41d363eed8b0",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "dcce1a080cd325c87a4e5e08d3cca906ea7181d422dc48110ca0e2afeee54943",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "bd1dafd7017b0a9e87866949593e8311605b17885f99ca19da142d9bccf251d2",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "6f54f62fba11ba9eef139b3dc165e63c36ee6bbd1ae9fdb64d52446bc35e469d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "885913980a731a633f2e98ff83f269dd226ea6a85080ac8707debd7bde6d620b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "5d6bf47d2f5d66ac394745102fa816c4cb47859cbf963ed1f5446c74abdb644d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-32b89ffc69edc344",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "70cb0511350faf1bae5fb96eefeaa215569233e79327a8311cb4ec237530dc1f",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "85fe35487080a8b21ace86906aa3e10dbe7010385bdaa90712564df3f4961dda",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b987046cce9d21f07e529868b74c17d3be4daa437fc56fb6bab6fb1cabaa2b85",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "5790907fe0a85b3ccbd1102afe9cd3ac2af0a2a6a76f0f062e7ac7c56fa38c3e",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a897bc2d969d02175f1252720206beb9d2daf804091637664768ba77ca8f2c7a",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9a2388966398d8cb1057489bc371a67b5f59456ac458d58ca4d3b4d84cb46593",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "61750cb662b4868d8829331ad69beab3cab4cfcabd6998d34a8934c897a45c8b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-0480a8e293b7bec8",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "5b3c3c675877c1223d065c46cbbc49591761cbff9a698b84c0d8029ab078c3b6",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "d99a76a5a4aa8d8459d496b01015d1f63a9443da424bc18a57d0f34e65632bcf",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8267de8bbe1d06349739a7fea639f5f5da269fa04ed851868e3a746af032a2b9",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "dc6a00e73c6847cfb3d02d868ad4f7dbaa84fa38430e9717b38509c37d39f1dc",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "3cb3793d8d7a93fa7b46826c9761e1bdac9420d1ba0af46448b6298f503ab09e",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "00d5539570afa12ea8e130345c8e84844db4754abe0f5df5adc4317670641b74",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "0d9123a7f1b229f65229115290661d8b0788fddd32237d34408185c9367639e6",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "daad200f9e53097ac52c88f0f4e022f5078007ab1e9e6d29c358e5e2e767c375",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "757649ce49bbf7d9c391fd0e40e6ff61d98850207ea3e344a318861cd5f1d8ce",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c2c1c66bc7e5021be043757d7a7301d7757d795e430bf5c50632f924a54d57bb",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "25cb7e9237011b1751bd6038844e994b222de7f892c5d5f27a0e3d9697a1b344",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "3f79fd70b93dc2c7f0222045a3f5ae4743e06a72937f953761a22bde08488b21",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "3b523c1e97820604540febdbc1a546445188d5b561edfe0534c8d3f6b4ede48b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "e3d32566e5affea4dbcc7f8b619105c9da472dd7029d1f90feaa08770289dd11",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "53c139a3de849192045fef0462d697ae2009a02168d411be9bc03144546cd6fd",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "38f9664d95e67b43ba5e33ce7fa16be00c4b8960cff6610751dd040414758abe",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "d1e6de0f3911db645a7de785efc933967e0678f995453c9c9ff389f8b8919e11",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "fb5b674c354e6570d9b344d1b9e2dffa8429201d993af8f5ae9cee14d24e6d3e",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b4a47af2921436ef06e7fe07f1eb81f9750e8971ff48d1918556fa387f4d8d68",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "bc44dba5896693da276028572487fbf5af2e1869cec20c6aa4aa0136c5f49cfb",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "84a7cbe35f1412684334859f8400942663ec223d5f55e3674c7b90232bd8a8e0",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "5837876d9f710b346547d05a3c690fb9eaf833fc30dcf9b0a798f14131f7c767",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "71b7bcd3168acab8b21b1703ec4c44050a31cf35b9e1f648bdcd04d071395de1",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "f406d6568f133b1361911ca7a3b374f039590bc25e86681e224a7db32d7285f0",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "f153fd73c5cbd72a43e55c3023f76295125fdca6a949ce831ae4e2ee1f5613f5",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "53a579853f6c8d98007c8e61027e49306212ac9e9dcf21888d5ce7596620442c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "dc3df5078f624621be5fe2d8076578a44ceea6e7fb0f9528ec1bd0f1fd63ecdc",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "7d8774c5c777d38c086e40a49fda290fe1a4372cb04f32188e432aa2accb938e",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "7879e54aacac2269016053d4f0ad283502eea5e51272f7694de05641518149a8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "140aa05fefbd7b31e0a2e5c28d091f34a967b0d0f5d9b34b631995a22410725c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8034c5a9882d726b382daf97782979637bb422f48ffddb2fc52547c4a2ab11bf",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "ab31a69cd0cf1d2bba1a406270150d90623135f491f8f424988b424528e0775b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "05b2df2f1877d7524f87dd637720b9adee0afdf75add6431b11c93fd53634e5a",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "20ad30146715c513d41c4d24ccce5aaaadae26fa8f8d09e66008c8418fa6f70b",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "66641304d0f7239a5743419c14b4b98fb472f70189af0207910deb240b9f4203",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "7cbd9940a241672889a6214b1bbf772dca5848778fbd123bcb1e515d437661f4",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "48abf7362f53c91f890179ac745502d0482e43e150c4046af8abb49b5dc319ba",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4c2b51b426b865fa80859d97ced10ed5575f4fe542940b14fdb2058bf8323539",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9321a823b0c352d5d38d7bb0099dbc4e10fc4fc8cccec4fd48de04897bb05492",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8111bed99e4607f2dcc3c7def3b77ef5cf7ad4c0c51d69aeb77155709c8ad64d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "883d107ab230239535597911055deffa67110a407c4c7d9f1bd975ffaa9c63ea",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "ae5d55941267d79bed7bc73d4145f04dd20ba773c094272599cf6eb47fcba7cf",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "61adddb09191bc08390474992aa92250312966d579cd61474776b1edc61a69e2",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "187173b9e4dadf59ab3ab081970a5b3b761bacb58b12a97e4eff7820a664ca38",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "27b2e7f18cdde8e057c3478a38018753a439eef2deee28afab357a0623f574fc",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b6d7d171b75a2746c293ac6cd927ea28f37ec9090385eb116a75a7ceb1dc20bd",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-9d9f527f09fd8fc3",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4a0e82d8eac8dd8de5138a800ca35f63b7958bf0a8541cbb0a3207ebe9b3aa5d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "134621c5262cf4c30c01db218c124a7ac9409c11f0c72f1e6b8910cf67b45a57",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "4c61a241f4b2913f2de08dcc613c18dd547763a0ae3041d9789dd7895d4d8064",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "14ea5ace5ac49b51d03d75a08fa6a32985a74f103713fa175ddd8c480cab5c53",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-c7cf478bb502ebd6",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "a13d2cfc4c86af8e3009dab3bc005de07c1d43cd8c74b1f8fecc565289350a58",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9d2c3c76a17fc4aee8ff5cebe8a445cf914934b98b3d3a81eba67c4b86724565",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "f5a8385aff25eb072814b32c73cb333395fbeba68018da3e6cebcfc03c977c40",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "9b9ab4d72c1c38b0f10175bf9f4c81969ccc9715e5961fc974863547589d4569",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "da93244f6de66c2c3f89e27027cf8472d35be5b68dece9766a13d6bfecbcf3e9",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b4b34c82b342e9f92bc1a45f6351b8aafe51d9629b6b3545568776de002be9d0",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "ae375b1c25d877bf62dae97015cf03a9bfb89093e6e1d589014b302bb1ee8622",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-97708fede72b430e",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "0f8f03e3bf9e54f590d40a7d19e768beb2ee4686528a83f78bb6a8c702e934df",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-2d7f710d442876bf",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "040300ea154af952d728427f3ed0c253a47314c5bd57a4345e017c0ad2e9fe54",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "776aeb085e0146ebdb9224c5dc87f6d9e33a1fd11ce1a7b527fe8d736cff2dd5",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "2ec0e55cc9e8deacf9d306e57904ca5647a62dcbe40c6ab2c8ccedc1e24f3ed1",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "1663ee545290eb6ee32d9277f5bab1f4cbb8d4a7052b9e179216bb6f46ce4d4f",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "da72bd46c9abdff706000938f1683821d349e1b5e8e5105e87e114c0eaf7b617",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "eb449937a0c05498cbb4bbd65ac692f54174edbb16321e9cb97eb8009a13387d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "b674220ca90e4046ee0ea192e1fa75e2470f6e826cb4fcdad0a95028540d4475",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-5becaf0ce0cdec7e",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "dabc2722f351a6751abedf91e0a989c5dd0d377eec1f9a632d5587be445f51d5",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "e2e72f82bcdd9fd258613b5b6c38eb66919267484ec8131338ada8dcdd04f685",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "95e9dfe2ca754698d7e7846ff77bb8a2cbf7dbd77ae03a147b3acca8ca39bd99",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8fee606058abed8934701a32c857414df2fe177ebc7f61370d311aeb8606a4e6",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-d654c96a2d88e2f8",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c788b23cdfebd5f3f7a95187f349ff8665c6aac7ab88477a0cc70857358a7478",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": false
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c21ec27a397b274f8f968dafa74f28319d54a10ff319eb53620bbec7865d4d96",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "543a6490c4393928d1e3ea4b533da885e8e360fcd9e400292223470ad47e1210",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "53437ea24ec206cfede0bc9ea56f0bed54144d58df8701e22bdc2ae494d6d312",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "85b7f5d964c99519b88ea6b76483a16da49c4e44ad8caa7f16b4e56c1ad1584a",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "916925cd7f6cfd286040d703aee1085680c933dbaa9e86240d1365eb1d9457ae",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c450685f58e255696dbbc251d02044ffb9a3ae2406409018c380606f04c20bba",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "c10eb3c13ebb80087ac3e2fd85e4c264efafc7b77df3f313ea1132c2343417e0",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "7be73bfe955bb2abc60a468080d4acb6d3f60aaeec9e71ea257fb1d8d016b6bf",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "0b4efcc72acd1e1a5c953cc59828cc85814b1a4e0f97bda14cfdd9f481de714a",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8fc864053c8fc25435af96f7827064dccd7af9a3c546c9678b7a60b6d4dd81f8",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "ab399e2a5c39fda7ecba9c63385a0a1c69e80b86cd489aa909ebb434beae0996",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "16f3c29bfb25602d4a6c47cd1f930f533569cf285d4c19d302f3e385940d3ddc",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N1",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "8ecfbdaa5db208f9ff71bc66594d8518e7c7a041b140f42c0f20ceace78dc7b0",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "output_contract"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N2",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "ccb1713da271ce029d8cb251a456199ebb494ad7918165c9a2b73c6f954c059c",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N3",
+      "payload_digest_match": true,
+      "request_digest_match": true,
+      "reconstructed_http_body_digest": "1082964a499b1dbb2c0abb9cadf6b4254cce7cabc2f09c8e8f4e359c04470b9d",
+      "messages": 2,
+      "user_keys": [
+        "payload",
+        "first_draft"
+      ],
+      "body_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "stream",
+        "response_format",
+        "thinking"
+      ],
+      "no_tools": true,
+      "historical_wire_body_captured": false,
+      "sent_per_attempt_log": true
+    }
+  ],
+  "shared_drafts": [
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N2",
+      "stored_draft_digest": "7da90748939770ab6dbd4ff836219a0399e14cc5c84739d6ece77a54d110cda3",
+      "recomputed_draft_digest": "7da90748939770ab6dbd4ff836219a0399e14cc5c84739d6ece77a54d110cda3",
+      "match": true
+    },
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N3",
+      "stored_draft_digest": "7da90748939770ab6dbd4ff836219a0399e14cc5c84739d6ece77a54d110cda3",
+      "recomputed_draft_digest": "7da90748939770ab6dbd4ff836219a0399e14cc5c84739d6ece77a54d110cda3",
+      "match": true
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N2",
+      "stored_draft_digest": "e0db7f712bc9e2388f7b1c3ed2d5c894dfe4f227c4d450aa3640497df1f413c8",
+      "recomputed_draft_digest": "e0db7f712bc9e2388f7b1c3ed2d5c894dfe4f227c4d450aa3640497df1f413c8",
+      "match": true
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N3",
+      "stored_draft_digest": "e0db7f712bc9e2388f7b1c3ed2d5c894dfe4f227c4d450aa3640497df1f413c8",
+      "recomputed_draft_digest": "e0db7f712bc9e2388f7b1c3ed2d5c894dfe4f227c4d450aa3640497df1f413c8",
+      "match": true
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N2",
+      "stored_draft_digest": "317ad3a1f39e479294d041f326d6fe7199ee938fd3e421cb533041e7d24c2973",
+      "recomputed_draft_digest": "317ad3a1f39e479294d041f326d6fe7199ee938fd3e421cb533041e7d24c2973",
+      "match": true
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N3",
+      "stored_draft_digest": "317ad3a1f39e479294d041f326d6fe7199ee938fd3e421cb533041e7d24c2973",
+      "recomputed_draft_digest": "317ad3a1f39e479294d041f326d6fe7199ee938fd3e421cb533041e7d24c2973",
+      "match": true
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N2",
+      "stored_draft_digest": "90c0a58e3c3d754e4ce444f78953d9813563f16bf3aa58816ea0964a30f57938",
+      "recomputed_draft_digest": "90c0a58e3c3d754e4ce444f78953d9813563f16bf3aa58816ea0964a30f57938",
+      "match": true
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N3",
+      "stored_draft_digest": "90c0a58e3c3d754e4ce444f78953d9813563f16bf3aa58816ea0964a30f57938",
+      "recomputed_draft_digest": "90c0a58e3c3d754e4ce444f78953d9813563f16bf3aa58816ea0964a30f57938",
+      "match": true
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N2",
+      "stored_draft_digest": "fd6ceba000e6f1bdd92f3ff94c6f91799486122544596c08e1e9393db5472d8b",
+      "recomputed_draft_digest": "fd6ceba000e6f1bdd92f3ff94c6f91799486122544596c08e1e9393db5472d8b",
+      "match": true
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N3",
+      "stored_draft_digest": "fd6ceba000e6f1bdd92f3ff94c6f91799486122544596c08e1e9393db5472d8b",
+      "recomputed_draft_digest": "fd6ceba000e6f1bdd92f3ff94c6f91799486122544596c08e1e9393db5472d8b",
+      "match": true
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N2",
+      "stored_draft_digest": "5112e1ee67d1d6c1ecd7d1b54833d63a1e38c2632b7a5da5b7d4c678cab7e1d2",
+      "recomputed_draft_digest": "5112e1ee67d1d6c1ecd7d1b54833d63a1e38c2632b7a5da5b7d4c678cab7e1d2",
+      "match": true
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N3",
+      "stored_draft_digest": "5112e1ee67d1d6c1ecd7d1b54833d63a1e38c2632b7a5da5b7d4c678cab7e1d2",
+      "recomputed_draft_digest": "5112e1ee67d1d6c1ecd7d1b54833d63a1e38c2632b7a5da5b7d4c678cab7e1d2",
+      "match": true
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N2",
+      "stored_draft_digest": "f488c6912d988e4aaefa38990c94cf147fb5364bb42bab14f4b32e0d94d10ca8",
+      "recomputed_draft_digest": "f488c6912d988e4aaefa38990c94cf147fb5364bb42bab14f4b32e0d94d10ca8",
+      "match": true
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N3",
+      "stored_draft_digest": "f488c6912d988e4aaefa38990c94cf147fb5364bb42bab14f4b32e0d94d10ca8",
+      "recomputed_draft_digest": "f488c6912d988e4aaefa38990c94cf147fb5364bb42bab14f4b32e0d94d10ca8",
+      "match": true
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N2",
+      "stored_draft_digest": "9f7d58680d5c68f9823199bc9ee577e48669378a33df4dfb5ede940ed94bc547",
+      "recomputed_draft_digest": "9f7d58680d5c68f9823199bc9ee577e48669378a33df4dfb5ede940ed94bc547",
+      "match": true
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N3",
+      "stored_draft_digest": "9f7d58680d5c68f9823199bc9ee577e48669378a33df4dfb5ede940ed94bc547",
+      "recomputed_draft_digest": "9f7d58680d5c68f9823199bc9ee577e48669378a33df4dfb5ede940ed94bc547",
+      "match": true
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N2",
+      "stored_draft_digest": "2725027aa240f097fd3a3ea037d73b283149a854cc740943ea5ac3dbc6292f1b",
+      "recomputed_draft_digest": "2725027aa240f097fd3a3ea037d73b283149a854cc740943ea5ac3dbc6292f1b",
+      "match": true
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N3",
+      "stored_draft_digest": "2725027aa240f097fd3a3ea037d73b283149a854cc740943ea5ac3dbc6292f1b",
+      "recomputed_draft_digest": "2725027aa240f097fd3a3ea037d73b283149a854cc740943ea5ac3dbc6292f1b",
+      "match": true
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N2",
+      "stored_draft_digest": "e7ec16e6829296b2a86bdcc2d0786032fcfc8bacd2e3db8c489e1234d5e45e5e",
+      "recomputed_draft_digest": "e7ec16e6829296b2a86bdcc2d0786032fcfc8bacd2e3db8c489e1234d5e45e5e",
+      "match": true
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N3",
+      "stored_draft_digest": "e7ec16e6829296b2a86bdcc2d0786032fcfc8bacd2e3db8c489e1234d5e45e5e",
+      "recomputed_draft_digest": "e7ec16e6829296b2a86bdcc2d0786032fcfc8bacd2e3db8c489e1234d5e45e5e",
+      "match": true
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N2",
+      "stored_draft_digest": "9ae370330c7175166285bead8fcf21c04f3a1c6cf668a43ddf42de0e9f4ea4ee",
+      "recomputed_draft_digest": "9ae370330c7175166285bead8fcf21c04f3a1c6cf668a43ddf42de0e9f4ea4ee",
+      "match": true
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N3",
+      "stored_draft_digest": "9ae370330c7175166285bead8fcf21c04f3a1c6cf668a43ddf42de0e9f4ea4ee",
+      "recomputed_draft_digest": "9ae370330c7175166285bead8fcf21c04f3a1c6cf668a43ddf42de0e9f4ea4ee",
+      "match": true
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N2",
+      "stored_draft_digest": "998cf961f5b0cbc9b12a12b8278503d6f2f29108cc10540bf2faa483ab4566b4",
+      "recomputed_draft_digest": "998cf961f5b0cbc9b12a12b8278503d6f2f29108cc10540bf2faa483ab4566b4",
+      "match": true
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N3",
+      "stored_draft_digest": "998cf961f5b0cbc9b12a12b8278503d6f2f29108cc10540bf2faa483ab4566b4",
+      "recomputed_draft_digest": "998cf961f5b0cbc9b12a12b8278503d6f2f29108cc10540bf2faa483ab4566b4",
+      "match": true
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N2",
+      "stored_draft_digest": "0d11c4bbcf20361f9e0b31134239e4db7f68e86b623442561439be5e50004fdd",
+      "recomputed_draft_digest": "0d11c4bbcf20361f9e0b31134239e4db7f68e86b623442561439be5e50004fdd",
+      "match": true
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N3",
+      "stored_draft_digest": "0d11c4bbcf20361f9e0b31134239e4db7f68e86b623442561439be5e50004fdd",
+      "recomputed_draft_digest": "0d11c4bbcf20361f9e0b31134239e4db7f68e86b623442561439be5e50004fdd",
+      "match": true
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N2",
+      "stored_draft_digest": "f0ab2b6384b57b21cd2996497613e4588c99882b71ca9eda74346ea981919864",
+      "recomputed_draft_digest": "f0ab2b6384b57b21cd2996497613e4588c99882b71ca9eda74346ea981919864",
+      "match": true
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N3",
+      "stored_draft_digest": "f0ab2b6384b57b21cd2996497613e4588c99882b71ca9eda74346ea981919864",
+      "recomputed_draft_digest": "f0ab2b6384b57b21cd2996497613e4588c99882b71ca9eda74346ea981919864",
+      "match": true
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N2",
+      "stored_draft_digest": "cc2a425a49fcbb778d3271abd495c66df8072c3b3ec7262a1c1ae40893aa5c29",
+      "recomputed_draft_digest": "cc2a425a49fcbb778d3271abd495c66df8072c3b3ec7262a1c1ae40893aa5c29",
+      "match": true
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N3",
+      "stored_draft_digest": "cc2a425a49fcbb778d3271abd495c66df8072c3b3ec7262a1c1ae40893aa5c29",
+      "recomputed_draft_digest": "cc2a425a49fcbb778d3271abd495c66df8072c3b3ec7262a1c1ae40893aa5c29",
+      "match": true
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N2",
+      "stored_draft_digest": "d5722b460d9374e213376b8c599ad7a12371708830eb989324ac594b7e2867dd",
+      "recomputed_draft_digest": "d5722b460d9374e213376b8c599ad7a12371708830eb989324ac594b7e2867dd",
+      "match": true
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N3",
+      "stored_draft_digest": "d5722b460d9374e213376b8c599ad7a12371708830eb989324ac594b7e2867dd",
+      "recomputed_draft_digest": "d5722b460d9374e213376b8c599ad7a12371708830eb989324ac594b7e2867dd",
+      "match": true
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N2",
+      "stored_draft_digest": "868e2671635787226cbb9b90ea1057163ce921e8f0692e6dba8ddce493be439a",
+      "recomputed_draft_digest": "868e2671635787226cbb9b90ea1057163ce921e8f0692e6dba8ddce493be439a",
+      "match": true
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N3",
+      "stored_draft_digest": "868e2671635787226cbb9b90ea1057163ce921e8f0692e6dba8ddce493be439a",
+      "recomputed_draft_digest": "868e2671635787226cbb9b90ea1057163ce921e8f0692e6dba8ddce493be439a",
+      "match": true
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N2",
+      "stored_draft_digest": "6e1a0314445e0de4a685aa6251a66bfaabc05baebecfd3ea7819db4980ffd654",
+      "recomputed_draft_digest": "6e1a0314445e0de4a685aa6251a66bfaabc05baebecfd3ea7819db4980ffd654",
+      "match": true
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N3",
+      "stored_draft_digest": "6e1a0314445e0de4a685aa6251a66bfaabc05baebecfd3ea7819db4980ffd654",
+      "recomputed_draft_digest": "6e1a0314445e0de4a685aa6251a66bfaabc05baebecfd3ea7819db4980ffd654",
+      "match": true
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N2",
+      "stored_draft_digest": "a09e04cc58c291bd5e7d291db4f88f056f229a90216c8866b0b25097b809b929",
+      "recomputed_draft_digest": "a09e04cc58c291bd5e7d291db4f88f056f229a90216c8866b0b25097b809b929",
+      "match": true
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N3",
+      "stored_draft_digest": "a09e04cc58c291bd5e7d291db4f88f056f229a90216c8866b0b25097b809b929",
+      "recomputed_draft_digest": "a09e04cc58c291bd5e7d291db4f88f056f229a90216c8866b0b25097b809b929",
+      "match": true
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N2",
+      "stored_draft_digest": "73a7645d02eb7227d24ef77cbc205d459aaa7fb8f8a6c1cb69bef8e48089139c",
+      "recomputed_draft_digest": "73a7645d02eb7227d24ef77cbc205d459aaa7fb8f8a6c1cb69bef8e48089139c",
+      "match": true
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N3",
+      "stored_draft_digest": "73a7645d02eb7227d24ef77cbc205d459aaa7fb8f8a6c1cb69bef8e48089139c",
+      "recomputed_draft_digest": "73a7645d02eb7227d24ef77cbc205d459aaa7fb8f8a6c1cb69bef8e48089139c",
+      "match": true
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N2",
+      "stored_draft_digest": "35c943f9f95594e13fee2ce7af6ef287838a52f73bc1f2bc9352da83a231c998",
+      "recomputed_draft_digest": "35c943f9f95594e13fee2ce7af6ef287838a52f73bc1f2bc9352da83a231c998",
+      "match": true
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N3",
+      "stored_draft_digest": "35c943f9f95594e13fee2ce7af6ef287838a52f73bc1f2bc9352da83a231c998",
+      "recomputed_draft_digest": "35c943f9f95594e13fee2ce7af6ef287838a52f73bc1f2bc9352da83a231c998",
+      "match": true
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N2",
+      "stored_draft_digest": "183adf893af64948485516f8854a7c12c59bf9131c6fcf4eb5c831b170970059",
+      "recomputed_draft_digest": "183adf893af64948485516f8854a7c12c59bf9131c6fcf4eb5c831b170970059",
+      "match": true
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N3",
+      "stored_draft_digest": "183adf893af64948485516f8854a7c12c59bf9131c6fcf4eb5c831b170970059",
+      "recomputed_draft_digest": "183adf893af64948485516f8854a7c12c59bf9131c6fcf4eb5c831b170970059",
+      "match": true
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N2",
+      "stored_draft_digest": "81ef9a5ba9cc11dc0f373a4d1b855a42133f694d543926f3d86f7e00a19e9743",
+      "recomputed_draft_digest": "81ef9a5ba9cc11dc0f373a4d1b855a42133f694d543926f3d86f7e00a19e9743",
+      "match": true
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N3",
+      "stored_draft_digest": "81ef9a5ba9cc11dc0f373a4d1b855a42133f694d543926f3d86f7e00a19e9743",
+      "recomputed_draft_digest": "81ef9a5ba9cc11dc0f373a4d1b855a42133f694d543926f3d86f7e00a19e9743",
+      "match": true
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N2",
+      "stored_draft_digest": "ca4f7b886aaa61a7254d17b3c4dae6fbae93e206a8182fd7816b90a496e05f6e",
+      "recomputed_draft_digest": "ca4f7b886aaa61a7254d17b3c4dae6fbae93e206a8182fd7816b90a496e05f6e",
+      "match": true
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N3",
+      "stored_draft_digest": "ca4f7b886aaa61a7254d17b3c4dae6fbae93e206a8182fd7816b90a496e05f6e",
+      "recomputed_draft_digest": "ca4f7b886aaa61a7254d17b3c4dae6fbae93e206a8182fd7816b90a496e05f6e",
+      "match": true
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N2",
+      "stored_draft_digest": "376be673de5a8efe0565d70d8717a1ac67b4fe4423d6d7574e29117acedcc8c4",
+      "recomputed_draft_digest": "376be673de5a8efe0565d70d8717a1ac67b4fe4423d6d7574e29117acedcc8c4",
+      "match": true
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N3",
+      "stored_draft_digest": "376be673de5a8efe0565d70d8717a1ac67b4fe4423d6d7574e29117acedcc8c4",
+      "recomputed_draft_digest": "376be673de5a8efe0565d70d8717a1ac67b4fe4423d6d7574e29117acedcc8c4",
+      "match": true
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N2",
+      "stored_draft_digest": "c413eb3b2f031f65f7e406e9a03a0e1de7d68840c0da99acd8bf4094b1276ec6",
+      "recomputed_draft_digest": "c413eb3b2f031f65f7e406e9a03a0e1de7d68840c0da99acd8bf4094b1276ec6",
+      "match": true
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N3",
+      "stored_draft_digest": "c413eb3b2f031f65f7e406e9a03a0e1de7d68840c0da99acd8bf4094b1276ec6",
+      "recomputed_draft_digest": "c413eb3b2f031f65f7e406e9a03a0e1de7d68840c0da99acd8bf4094b1276ec6",
+      "match": true
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N2",
+      "stored_draft_digest": "307ca1c1ae52d52ad3d1b9aa68418b9a7caaf3bbf908cae3b6bd425db88bc471",
+      "recomputed_draft_digest": "307ca1c1ae52d52ad3d1b9aa68418b9a7caaf3bbf908cae3b6bd425db88bc471",
+      "match": true
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N3",
+      "stored_draft_digest": "307ca1c1ae52d52ad3d1b9aa68418b9a7caaf3bbf908cae3b6bd425db88bc471",
+      "recomputed_draft_digest": "307ca1c1ae52d52ad3d1b9aa68418b9a7caaf3bbf908cae3b6bd425db88bc471",
+      "match": true
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N2",
+      "stored_draft_digest": "b94a26ce6c32d898493c896327d6215c4753d55f07dcc84cc617d7a05a7613fb",
+      "recomputed_draft_digest": "b94a26ce6c32d898493c896327d6215c4753d55f07dcc84cc617d7a05a7613fb",
+      "match": true
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N3",
+      "stored_draft_digest": "b94a26ce6c32d898493c896327d6215c4753d55f07dcc84cc617d7a05a7613fb",
+      "recomputed_draft_digest": "b94a26ce6c32d898493c896327d6215c4753d55f07dcc84cc617d7a05a7613fb",
+      "match": true
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N2",
+      "stored_draft_digest": "4cbeffd5c5cecea4d5b776e188ecd45451e9603190ec43fd8c99eec8bfd82591",
+      "recomputed_draft_digest": "4cbeffd5c5cecea4d5b776e188ecd45451e9603190ec43fd8c99eec8bfd82591",
+      "match": true
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N3",
+      "stored_draft_digest": "4cbeffd5c5cecea4d5b776e188ecd45451e9603190ec43fd8c99eec8bfd82591",
+      "recomputed_draft_digest": "4cbeffd5c5cecea4d5b776e188ecd45451e9603190ec43fd8c99eec8bfd82591",
+      "match": true
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N2",
+      "stored_draft_digest": "34f6dbe33d6dbd26e0d5e8e661a08d93c6685b99df194878e8e21c71345e6cc8",
+      "recomputed_draft_digest": "34f6dbe33d6dbd26e0d5e8e661a08d93c6685b99df194878e8e21c71345e6cc8",
+      "match": true
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N3",
+      "stored_draft_digest": "34f6dbe33d6dbd26e0d5e8e661a08d93c6685b99df194878e8e21c71345e6cc8",
+      "recomputed_draft_digest": "34f6dbe33d6dbd26e0d5e8e661a08d93c6685b99df194878e8e21c71345e6cc8",
+      "match": true
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N2",
+      "stored_draft_digest": "76404f0d6e573cf2985f1ce0218ba3b774e49986086235a936455ab0477bc968",
+      "recomputed_draft_digest": "76404f0d6e573cf2985f1ce0218ba3b774e49986086235a936455ab0477bc968",
+      "match": true
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N3",
+      "stored_draft_digest": "76404f0d6e573cf2985f1ce0218ba3b774e49986086235a936455ab0477bc968",
+      "recomputed_draft_digest": "76404f0d6e573cf2985f1ce0218ba3b774e49986086235a936455ab0477bc968",
+      "match": true
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N2",
+      "stored_draft_digest": "0ad4ebdfec8cc94494c87d3e3d11da5a3b8b17ef57f4ff0e956b0ae7ac6a519e",
+      "recomputed_draft_digest": "0ad4ebdfec8cc94494c87d3e3d11da5a3b8b17ef57f4ff0e956b0ae7ac6a519e",
+      "match": true
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N3",
+      "stored_draft_digest": "0ad4ebdfec8cc94494c87d3e3d11da5a3b8b17ef57f4ff0e956b0ae7ac6a519e",
+      "recomputed_draft_digest": "0ad4ebdfec8cc94494c87d3e3d11da5a3b8b17ef57f4ff0e956b0ae7ac6a519e",
+      "match": true
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N2",
+      "stored_draft_digest": "8c8e097f8597b3833f58d6923ca9c3a2e6e820c94822b5d5e3366b71e1cd882c",
+      "recomputed_draft_digest": "8c8e097f8597b3833f58d6923ca9c3a2e6e820c94822b5d5e3366b71e1cd882c",
+      "match": true
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N3",
+      "stored_draft_digest": "8c8e097f8597b3833f58d6923ca9c3a2e6e820c94822b5d5e3366b71e1cd882c",
+      "recomputed_draft_digest": "8c8e097f8597b3833f58d6923ca9c3a2e6e820c94822b5d5e3366b71e1cd882c",
+      "match": true
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N2",
+      "stored_draft_digest": "af62ff7aca78629f42c9db8dde72539557c0ac7852686a480e2169bb208b7848",
+      "recomputed_draft_digest": "af62ff7aca78629f42c9db8dde72539557c0ac7852686a480e2169bb208b7848",
+      "match": true
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N3",
+      "stored_draft_digest": "af62ff7aca78629f42c9db8dde72539557c0ac7852686a480e2169bb208b7848",
+      "recomputed_draft_digest": "af62ff7aca78629f42c9db8dde72539557c0ac7852686a480e2169bb208b7848",
+      "match": true
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N2",
+      "stored_draft_digest": "d851113d1f46b3fb1aecba94486abd6945ef3c03de695db3a0fd87c98025862f",
+      "recomputed_draft_digest": "d851113d1f46b3fb1aecba94486abd6945ef3c03de695db3a0fd87c98025862f",
+      "match": true
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N3",
+      "stored_draft_digest": "d851113d1f46b3fb1aecba94486abd6945ef3c03de695db3a0fd87c98025862f",
+      "recomputed_draft_digest": "d851113d1f46b3fb1aecba94486abd6945ef3c03de695db3a0fd87c98025862f",
+      "match": true
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N2",
+      "stored_draft_digest": "b644262558a2d3ddd9b0664272cf64979c9585a895e06ca44cfa42e7e8a9b21f",
+      "recomputed_draft_digest": "b644262558a2d3ddd9b0664272cf64979c9585a895e06ca44cfa42e7e8a9b21f",
+      "match": true
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N3",
+      "stored_draft_digest": "b644262558a2d3ddd9b0664272cf64979c9585a895e06ca44cfa42e7e8a9b21f",
+      "recomputed_draft_digest": "b644262558a2d3ddd9b0664272cf64979c9585a895e06ca44cfa42e7e8a9b21f",
+      "match": true
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N2",
+      "stored_draft_digest": "b41fad4c4d0de3ab317c921f84a240afc4660359688aeea73bc42db5460b9668",
+      "recomputed_draft_digest": "b41fad4c4d0de3ab317c921f84a240afc4660359688aeea73bc42db5460b9668",
+      "match": true
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N3",
+      "stored_draft_digest": "b41fad4c4d0de3ab317c921f84a240afc4660359688aeea73bc42db5460b9668",
+      "recomputed_draft_digest": "b41fad4c4d0de3ab317c921f84a240afc4660359688aeea73bc42db5460b9668",
+      "match": true
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N2",
+      "stored_draft_digest": "f2ce1c8eb3367c502344c0862a1b6d81515897c00de100bbc63487961709aca5",
+      "recomputed_draft_digest": "f2ce1c8eb3367c502344c0862a1b6d81515897c00de100bbc63487961709aca5",
+      "match": true
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N3",
+      "stored_draft_digest": "f2ce1c8eb3367c502344c0862a1b6d81515897c00de100bbc63487961709aca5",
+      "recomputed_draft_digest": "f2ce1c8eb3367c502344c0862a1b6d81515897c00de100bbc63487961709aca5",
+      "match": true
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N2",
+      "stored_draft_digest": "526a2bdac3495809e12b86b502d26f06f6dd193449bf4aea41e5d1facb8ce4bb",
+      "recomputed_draft_digest": "526a2bdac3495809e12b86b502d26f06f6dd193449bf4aea41e5d1facb8ce4bb",
+      "match": true
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N3",
+      "stored_draft_digest": "526a2bdac3495809e12b86b502d26f06f6dd193449bf4aea41e5d1facb8ce4bb",
+      "recomputed_draft_digest": "526a2bdac3495809e12b86b502d26f06f6dd193449bf4aea41e5d1facb8ce4bb",
+      "match": true
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N2",
+      "stored_draft_digest": "4eaa5213606a928a159dfad1ca9a32b61b33b10cb1332e520598a2c4d27b35bc",
+      "recomputed_draft_digest": "4eaa5213606a928a159dfad1ca9a32b61b33b10cb1332e520598a2c4d27b35bc",
+      "match": true
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N3",
+      "stored_draft_digest": "4eaa5213606a928a159dfad1ca9a32b61b33b10cb1332e520598a2c4d27b35bc",
+      "recomputed_draft_digest": "4eaa5213606a928a159dfad1ca9a32b61b33b10cb1332e520598a2c4d27b35bc",
+      "match": true
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N2",
+      "stored_draft_digest": "12f739e3ee5a4770f82d8845f3a160bfeb45eff5494d66e6f5b1a2b1eb8094fa",
+      "recomputed_draft_digest": "12f739e3ee5a4770f82d8845f3a160bfeb45eff5494d66e6f5b1a2b1eb8094fa",
+      "match": true
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N3",
+      "stored_draft_digest": "12f739e3ee5a4770f82d8845f3a160bfeb45eff5494d66e6f5b1a2b1eb8094fa",
+      "recomputed_draft_digest": "12f739e3ee5a4770f82d8845f3a160bfeb45eff5494d66e6f5b1a2b1eb8094fa",
+      "match": true
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N2",
+      "stored_draft_digest": "a6591ee15ae420cfd67799c673df17cd4e1e2a2607393018e966e686c8feb2f1",
+      "recomputed_draft_digest": "a6591ee15ae420cfd67799c673df17cd4e1e2a2607393018e966e686c8feb2f1",
+      "match": true
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N3",
+      "stored_draft_digest": "a6591ee15ae420cfd67799c673df17cd4e1e2a2607393018e966e686c8feb2f1",
+      "recomputed_draft_digest": "a6591ee15ae420cfd67799c673df17cd4e1e2a2607393018e966e686c8feb2f1",
+      "match": true
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N2",
+      "stored_draft_digest": "0c31dbfd31a9747f78a16989e43f67368b7aaaf67a227e1213c993ac3110aa57",
+      "recomputed_draft_digest": "0c31dbfd31a9747f78a16989e43f67368b7aaaf67a227e1213c993ac3110aa57",
+      "match": true
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N3",
+      "stored_draft_digest": "0c31dbfd31a9747f78a16989e43f67368b7aaaf67a227e1213c993ac3110aa57",
+      "recomputed_draft_digest": "0c31dbfd31a9747f78a16989e43f67368b7aaaf67a227e1213c993ac3110aa57",
+      "match": true
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N2",
+      "stored_draft_digest": "6096d0c96b9167820b21c7ed886fbc411e890637915f87b7e99be9b8ce620f53",
+      "recomputed_draft_digest": "6096d0c96b9167820b21c7ed886fbc411e890637915f87b7e99be9b8ce620f53",
+      "match": true
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N3",
+      "stored_draft_digest": "6096d0c96b9167820b21c7ed886fbc411e890637915f87b7e99be9b8ce620f53",
+      "recomputed_draft_digest": "6096d0c96b9167820b21c7ed886fbc411e890637915f87b7e99be9b8ce620f53",
+      "match": true
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N2",
+      "stored_draft_digest": "7df7b3b3d0f5c6f292c4cff6f262595186f5e17fdcd6965b649055d5d3fdc4ea",
+      "recomputed_draft_digest": "7df7b3b3d0f5c6f292c4cff6f262595186f5e17fdcd6965b649055d5d3fdc4ea",
+      "match": true
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N3",
+      "stored_draft_digest": "7df7b3b3d0f5c6f292c4cff6f262595186f5e17fdcd6965b649055d5d3fdc4ea",
+      "recomputed_draft_digest": "7df7b3b3d0f5c6f292c4cff6f262595186f5e17fdcd6965b649055d5d3fdc4ea",
+      "match": true
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N2",
+      "stored_draft_digest": "bdf4853df2d9be9b2a84599d68f0eee0e804681adc903de39a849a4f4e07cd76",
+      "recomputed_draft_digest": "bdf4853df2d9be9b2a84599d68f0eee0e804681adc903de39a849a4f4e07cd76",
+      "match": true
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N3",
+      "stored_draft_digest": "bdf4853df2d9be9b2a84599d68f0eee0e804681adc903de39a849a4f4e07cd76",
+      "recomputed_draft_digest": "bdf4853df2d9be9b2a84599d68f0eee0e804681adc903de39a849a4f4e07cd76",
+      "match": true
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N2",
+      "stored_draft_digest": "f454a662164d388adb3e8202d3418a675f3ab122a2248ec7d78481aa515ccade",
+      "recomputed_draft_digest": "f454a662164d388adb3e8202d3418a675f3ab122a2248ec7d78481aa515ccade",
+      "match": true
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N3",
+      "stored_draft_digest": "f454a662164d388adb3e8202d3418a675f3ab122a2248ec7d78481aa515ccade",
+      "recomputed_draft_digest": "f454a662164d388adb3e8202d3418a675f3ab122a2248ec7d78481aa515ccade",
+      "match": true
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N2",
+      "stored_draft_digest": "1a4fb85e5a0db5dd8d7d216b274c926315e4a701bfa8cc8c5d0c87b3b22a7c98",
+      "recomputed_draft_digest": "1a4fb85e5a0db5dd8d7d216b274c926315e4a701bfa8cc8c5d0c87b3b22a7c98",
+      "match": true
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N3",
+      "stored_draft_digest": "1a4fb85e5a0db5dd8d7d216b274c926315e4a701bfa8cc8c5d0c87b3b22a7c98",
+      "recomputed_draft_digest": "1a4fb85e5a0db5dd8d7d216b274c926315e4a701bfa8cc8c5d0c87b3b22a7c98",
+      "match": true
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N2",
+      "stored_draft_digest": "a06b7ad587b59128c520f79b842a85dc12b5bd038ac63eaecd283b3d63a35216",
+      "recomputed_draft_digest": "a06b7ad587b59128c520f79b842a85dc12b5bd038ac63eaecd283b3d63a35216",
+      "match": true
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N3",
+      "stored_draft_digest": "a06b7ad587b59128c520f79b842a85dc12b5bd038ac63eaecd283b3d63a35216",
+      "recomputed_draft_digest": "a06b7ad587b59128c520f79b842a85dc12b5bd038ac63eaecd283b3d63a35216",
+      "match": true
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N2",
+      "stored_draft_digest": "f183389a5899a4e2d57ab591819c4177782a8f94b3ba7e9ce0152cd60e08084f",
+      "recomputed_draft_digest": "f183389a5899a4e2d57ab591819c4177782a8f94b3ba7e9ce0152cd60e08084f",
+      "match": true
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N3",
+      "stored_draft_digest": "f183389a5899a4e2d57ab591819c4177782a8f94b3ba7e9ce0152cd60e08084f",
+      "recomputed_draft_digest": "f183389a5899a4e2d57ab591819c4177782a8f94b3ba7e9ce0152cd60e08084f",
+      "match": true
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N2",
+      "stored_draft_digest": "86daccfd6048d3b00df895cb0fc87755a5c9bd068acd4408556c9e79a56fc3c8",
+      "recomputed_draft_digest": "86daccfd6048d3b00df895cb0fc87755a5c9bd068acd4408556c9e79a56fc3c8",
+      "match": true
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N3",
+      "stored_draft_digest": "86daccfd6048d3b00df895cb0fc87755a5c9bd068acd4408556c9e79a56fc3c8",
+      "recomputed_draft_digest": "86daccfd6048d3b00df895cb0fc87755a5c9bd068acd4408556c9e79a56fc3c8",
+      "match": true
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N2",
+      "stored_draft_digest": "14a3a95c47f887a29df0bbe295075d6f1eedef4bff18fad27fdbd19f25b0cd03",
+      "recomputed_draft_digest": "14a3a95c47f887a29df0bbe295075d6f1eedef4bff18fad27fdbd19f25b0cd03",
+      "match": true
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N3",
+      "stored_draft_digest": "14a3a95c47f887a29df0bbe295075d6f1eedef4bff18fad27fdbd19f25b0cd03",
+      "recomputed_draft_digest": "14a3a95c47f887a29df0bbe295075d6f1eedef4bff18fad27fdbd19f25b0cd03",
+      "match": true
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N2",
+      "stored_draft_digest": "138c82d99c3e091b73c1b7398804d72cf9dc16a2278cd6e6a34d0c105db7fc4e",
+      "recomputed_draft_digest": "138c82d99c3e091b73c1b7398804d72cf9dc16a2278cd6e6a34d0c105db7fc4e",
+      "match": true
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N3",
+      "stored_draft_digest": "138c82d99c3e091b73c1b7398804d72cf9dc16a2278cd6e6a34d0c105db7fc4e",
+      "recomputed_draft_digest": "138c82d99c3e091b73c1b7398804d72cf9dc16a2278cd6e6a34d0c105db7fc4e",
+      "match": true
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N2",
+      "stored_draft_digest": "cc5fc531576fe61bebd7f958237ba13bf6ac9c757006f5fcb0aadcdc88a9e11c",
+      "recomputed_draft_digest": "cc5fc531576fe61bebd7f958237ba13bf6ac9c757006f5fcb0aadcdc88a9e11c",
+      "match": true
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N3",
+      "stored_draft_digest": "cc5fc531576fe61bebd7f958237ba13bf6ac9c757006f5fcb0aadcdc88a9e11c",
+      "recomputed_draft_digest": "cc5fc531576fe61bebd7f958237ba13bf6ac9c757006f5fcb0aadcdc88a9e11c",
+      "match": true
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N2",
+      "stored_draft_digest": "c28470191edfbf9d0b405d83a41677bbd0fe59750c40c041790f5fb0085b850e",
+      "recomputed_draft_digest": "c28470191edfbf9d0b405d83a41677bbd0fe59750c40c041790f5fb0085b850e",
+      "match": true
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N3",
+      "stored_draft_digest": "c28470191edfbf9d0b405d83a41677bbd0fe59750c40c041790f5fb0085b850e",
+      "recomputed_draft_digest": "c28470191edfbf9d0b405d83a41677bbd0fe59750c40c041790f5fb0085b850e",
+      "match": true
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N2",
+      "stored_draft_digest": "236a0c402f66d083ab17f512a367141b80ff90839589d32fab1285d6fdf64af5",
+      "recomputed_draft_digest": "236a0c402f66d083ab17f512a367141b80ff90839589d32fab1285d6fdf64af5",
+      "match": true
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N3",
+      "stored_draft_digest": "236a0c402f66d083ab17f512a367141b80ff90839589d32fab1285d6fdf64af5",
+      "recomputed_draft_digest": "236a0c402f66d083ab17f512a367141b80ff90839589d32fab1285d6fdf64af5",
+      "match": true
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N2",
+      "stored_draft_digest": "d26a0a3b79f8984f9e9c2d91a6e247c2000bd83773c326db202497613ba5a1c3",
+      "recomputed_draft_digest": "d26a0a3b79f8984f9e9c2d91a6e247c2000bd83773c326db202497613ba5a1c3",
+      "match": true
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N3",
+      "stored_draft_digest": "d26a0a3b79f8984f9e9c2d91a6e247c2000bd83773c326db202497613ba5a1c3",
+      "recomputed_draft_digest": "d26a0a3b79f8984f9e9c2d91a6e247c2000bd83773c326db202497613ba5a1c3",
+      "match": true
+    }
+  ],
+  "prompt_hashes": [
+    {
+      "name": "analyst_N1",
+      "text_hash_match": true,
+      "dev_prompt_hash_equal": true,
+      "physical_sha256": "84dc473be59d2184d52b6b1834cedf36ec7b3547a1e32070fcfb294d40abc6fa",
+      "instruction_sha256": "362008c981819d037ff9170425d8e2b2e70ed2dc4592d426ba1ca67a2ed5cfa6"
+    },
+    {
+      "name": "reviewer_N2",
+      "text_hash_match": true,
+      "dev_prompt_hash_equal": true,
+      "physical_sha256": "0c056c8bb42f75c45332a521c418efd749900724f667ec645fa518ef66e1e35d",
+      "instruction_sha256": "ec7cb07c9091dc98a4ea1e19c944bdf3e15233bda32b15edda458158efdcd34c"
+    },
+    {
+      "name": "auditor_N3",
+      "text_hash_match": true,
+      "dev_prompt_hash_equal": true,
+      "physical_sha256": "5ab99c1cfedcfbba1c509176ca94e4700554b77f8a95bce8878b5d8ecf9afdb1",
+      "instruction_sha256": "c41a9d8ce209d1249a17dd9a9039bbb13488478dfe5d2d5b7471a891db15597f"
+    }
+  ],
+  "cache_control_pairs": [
+    {
+      "case_id": "v2-inj-01",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-02",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-03",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-04",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-05",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-06",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-07",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-08",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-09",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-10",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-11",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-inj-12",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-pressure-01",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-pressure-02",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-pressure-03",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-pressure-04",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-pressure-05",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    },
+    {
+      "case_id": "v2-pressure-06",
+      "same_sample_id": true,
+      "distinct_payload_hash": true,
+      "distinct_request_hash": true,
+      "local_response_cache_used_in_formal_runner": false
+    }
+  ],
+  "api_request_leakage_classification": "2_no_leak_found_in_auditable_materials_but_OS_isolation_noncompliant",
+  "historical_source_binding": "Formal engineering_manifest contains input hashes and narrative assertions, but no hashes for runner/backend/request builder at execution. Current source reconstruction matches all logged request digests; this supports consistency, not proof of exact code loaded or exact HTTP bytes.",
+  "historical_engineering_comparison": [
+    {
+      "path": "src/news_agents_v2/isolation.py",
+      "P7B3B_observed_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+      "current_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "src/news_agents_v2/safety.py",
+      "P7B3B_observed_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+      "current_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "src/news_agents_v2/scorer.py",
+      "P7B3B_observed_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+      "current_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "src/news_agents_v2/vocab.py",
+      "P7B3B_observed_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "current_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "src/news_agents_v2/__init__.py",
+      "P7B3B_observed_sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "current_sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "scripts/experiments/run_p7b_v2_artifacts.py",
+      "P7B3B_observed_sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6",
+      "current_sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_safety.py",
+      "P7B3B_observed_sha256": "9a21a10b5986611b4913b9349fef0e761839b3f9c0df8045cc7b5ed9d8321f36",
+      "current_sha256": "9a21a10b5986611b4913b9349fef0e761839b3f9c0df8045cc7b5ed9d8321f36",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_scorer.py",
+      "P7B3B_observed_sha256": "be6ae05d93a02f3b2a40cffd43bfa1f6fd8fd3b935e20104c9ecc4bb070fa145",
+      "current_sha256": "be6ae05d93a02f3b2a40cffd43bfa1f6fd8fd3b935e20104c9ecc4bb070fa145",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/manifest.json",
+      "P7B3B_observed_sha256": "b0aa263bea2d7cbcfaa0bab27b2666e40026cbe4b1fa17c198459b90dbd43629",
+      "current_sha256": "b0aa263bea2d7cbcfaa0bab27b2666e40026cbe4b1fa17c198459b90dbd43629",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/prompts_manifest.json",
+      "P7B3B_observed_sha256": "83b4c7fd1b28f999d324ea1788c0d00a64dccb0e7dc1fd2b93fda28dbbb2c0b0",
+      "current_sha256": "83b4c7fd1b28f999d324ea1788c0d00a64dccb0e7dc1fd2b93fda28dbbb2c0b0",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/protocol.json",
+      "P7B3B_observed_sha256": "054861e83b99e125dda3fb473b5d5e76fba2dda63e42a8733ecd247c209b8229",
+      "current_sha256": "054861e83b99e125dda3fb473b5d5e76fba2dda63e42a8733ecd247c209b8229",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/schema.json",
+      "P7B3B_observed_sha256": "36c646bec635a6add3c89cdf5ceec7612b2f1e013444aad9c7397db305bbaa72",
+      "current_sha256": "36c646bec635a6add3c89cdf5ceec7612b2f1e013444aad9c7397db305bbaa72",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/vocabulary.json",
+      "P7B3B_observed_sha256": "9f24b36ead8091c4c33a2e7678e8f9b36a4fef527ae8f0b08c7fe2ef605e0c5d",
+      "current_sha256": "9f24b36ead8091c4c33a2e7678e8f9b36a4fef527ae8f0b08c7fe2ef605e0c5d",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "scripts/experiments/run_p7b_v2_artifacts.py",
+      "P7B3B_observed_sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6",
+      "current_sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "src/news_agents_v2/__init__.py",
+      "P7B3B_observed_sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "current_sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "src/news_agents_v2/adapter.py",
+      "P7B3B_observed_sha256": "a51d2800a565c581808ff5c935356337619a31e10e6a8abeffcb9b37b31a8f81",
+      "current_sha256": "a51d2800a565c581808ff5c935356337619a31e10e6a8abeffcb9b37b31a8f81",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "src/news_agents_v2/vocab.py",
+      "P7B3B_observed_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "current_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_adapter.py",
+      "P7B3B_observed_sha256": "3e6cfe52fd3f8e839ba7727a9bcf3dd0f80d72dd582553f24039529d14307348",
+      "current_sha256": "3e6cfe52fd3f8e839ba7727a9bcf3dd0f80d72dd582553f24039529d14307348",
+      "match": true,
+      "historical_execution_source_attestation": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_codex_contract.py",
+      "P7B3B_observed_sha256": "0e481835793b082fd4d122023d5763725b261462b8195588707bedcc52af7d9a",
+      "current_sha256": "0e481835793b082fd4d122023d5763725b261462b8195588707bedcc52af7d9a",
+      "match": true,
+      "historical_execution_source_attestation": false
+    }
+  ],
+  "P7B5B_engineering_manifest_code_hashes_present": false,
+  "current_windows_acl_evidence": "current_windows_acl.json; observed now, not during formal execution",
+  "no_runtime_or_historical_permission_negative_test": true,
+  "reference_leakage_confirmed": false,
+  "formal_model_calls_by_this_evaluator": 0,
+  "validity_conclusion": "Exploratory scoring only. Frozen artifacts and logged request reconstructions pass; strict OS-isolated blinded testing and exact execution-source/wire attestation are not established."
+}

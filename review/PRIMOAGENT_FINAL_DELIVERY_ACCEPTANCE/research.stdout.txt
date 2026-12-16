@@ -1,0 +1,4 @@
+[错误] 无法加载确定性研究入口：No module named 'numpy'
+该命令需完整冻结输入（Tiingo 缓存 / aligned_evaluation / dynamic_weights /
+expert_states / regime_history / P3·P5B decision_logs），默认交付包仅含小文件，
+请改用 `python primoagent.py demo` 查看冻结结果，或在完整仓库内重现。

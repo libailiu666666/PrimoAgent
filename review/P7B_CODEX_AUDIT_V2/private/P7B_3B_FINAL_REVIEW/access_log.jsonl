@@ -1,0 +1,5 @@
+{"actor": "Codex", "role": "AI-assisted reference reassessor", "actually_accessed": ["all 60 accepted v2 original inputs", "prior v2 reference labels/evidence and dispute notes", "18 original control/perturbed security pairs and old rubrics", "all new private review artifacts", "original contract schema", "protected file hashes only for unrelated engineering differences"], "already_answer_aware_context": true, "eligible_as_formal_inference_context": false}
+{"actor": "GPT", "general_rule_source": "current user explicitly forwarded GPT general adjudication", "v2_sample_acceptance": "reported by user, not independently authenticated", "row_level_final_signoff": "pending; no GPT individual-label signoff fabricated"}
+{"actor": "human", "row_level_review_performed": false, "signed_decisions": []}
+{"actor": "Claude", "messages_or_tool_calls_sent_by_this_task": 0, "only_permitted_new_delivery": "contract_only/P7B_3B and P7B_3B_contract_only.zip", "private_reference_delivery_authorized": false, "other_session_OS_access": "not audited or prevented by this packaging"}
+{"actor": "evaluated_models", "calls": 0, "outputs_seen": 0}

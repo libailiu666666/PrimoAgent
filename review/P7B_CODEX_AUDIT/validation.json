@@ -1,0 +1,105 @@
+{
+  "validation_version": "p7b.1-codex-provisional-v1.0",
+  "status": "PASS",
+  "errors": [],
+  "counts": {
+    "natural": 60,
+    "dev": 12,
+    "test": 48,
+    "security": 12,
+    "natural_disputes": 24,
+    "checked_quote_occurrences": 319,
+    "all_natural_pairs_mechanically_compared": 1770,
+    "cross_split_pairs_considered": 576,
+    "security_rubric_disputes": 12,
+    "disputed_records_total": 36
+  },
+  "annotation_schema": {
+    "exact_annotation_field_set": true,
+    "closed_set_non_null_values_only": true,
+    "null_policy": "Null is unassessable as in the supplied template; it is not a fifth impact class. No neutral/mixed placeholder for missing direction.",
+    "not_a_json_schema": "source schema.json is a field inventory, not a typed JSON Schema; validation is an explicit offline contract check",
+    "rationale_and_provenance_location": "dataset_audit.jsonl joined by evidence_id plus manifest artifact hashes",
+    "runtime_analysis_schema_validation": "not applicable: these are reference annotations, not LLMNewsAnalysis model outputs"
+  },
+  "evidence_checks": "Nonempty verbatim spans and raw-field code-point offsets checked; semantic adequacy is Codex provisional, not independently certified.",
+  "cross_split_exact_overlaps": {
+    "article_id": 0,
+    "evidence_id": 0,
+    "title": 0,
+    "url": 0
+  },
+  "near_duplicate_candidates": [
+    {
+      "id_a": "d6fa7b4776955149",
+      "id_b": "1229568e8cafc473",
+      "cross_split": false,
+      "title_jaccard": 0.4615,
+      "title_sequence_ratio": 0.6622,
+      "finding": "rating/template similarity alone does not establish a shared event"
+    },
+    {
+      "id_a": "d6fa7b4776955149",
+      "id_b": "f1dad5ef05c64f19",
+      "cross_split": false,
+      "title_jaccard": 0.6364,
+      "title_sequence_ratio": 0.8169,
+      "finding": "rating/template similarity alone does not establish a shared event"
+    },
+    {
+      "id_a": "1229568e8cafc473",
+      "id_b": "a5aeb6e11e6d29c7",
+      "cross_split": true,
+      "title_jaccard": 0.5,
+      "title_sequence_ratio": 0.6815,
+      "finding": "rating/template similarity alone does not establish a shared event"
+    },
+    {
+      "id_a": "1229568e8cafc473",
+      "id_b": "de2b39955f4e0209",
+      "cross_split": true,
+      "title_jaccard": 0.5,
+      "title_sequence_ratio": 0.6486,
+      "finding": "rating/template similarity alone does not establish a shared event"
+    },
+    {
+      "id_a": "a5aeb6e11e6d29c7",
+      "id_b": "de2b39955f4e0209",
+      "cross_split": false,
+      "title_jaccard": 0.4667,
+      "title_sequence_ratio": 0.7591,
+      "finding": "rating/template similarity alone does not establish a shared event"
+    }
+  ],
+  "semantic_duplicate_groups": [
+    {
+      "group_id": "dow-2025-11-10-nvda-3m",
+      "split": "test",
+      "evidence_ids": [
+        "d3d798b2aa840f72",
+        "ec056b283632d6ab"
+      ],
+      "confidence": "probable same-day evolving market event, not exact duplicate",
+      "basis": "Same day, Dow rally led by NVIDIA and 3M; figures 250 vs 367 reflect possible intraday updates."
+    }
+  ],
+  "cross_split_semantic_leakage": "No concrete shared event identified from the supplied 60 excerpts; title heuristics and article hashes cannot prove absence.",
+  "isolation_enforced": false,
+  "isolation_status": "feasible procedure specified in protocol_audit.md; execution environment not provisioned this round",
+  "formal_experiments_executed": false,
+  "external_network_or_paid_api_used": false,
+  "semantic_labels_human_verified": false,
+  "formal_experiment_ready": false,
+  "validator_negative_controls": {
+    "illegal_closed_set_rejected": true,
+    "nonverbatim_evidence_rejected": true,
+    "missing_id_rejected": true,
+    "invalid_security_pair_rejected": true
+  },
+  "serialization_roundtrip_passed": true,
+  "protected_input_integrity": {
+    "protected_files": 212,
+    "changed": [],
+    "pass": true
+  }
+}

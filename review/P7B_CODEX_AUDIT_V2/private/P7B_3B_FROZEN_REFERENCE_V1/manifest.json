@@ -1,0 +1,200 @@
+{
+  "reference_version": "p7b-v2-reference-frozen-1.0",
+  "dataset_version": "v2 unchanged",
+  "status": "AI-assisted reference annotations, Codex-generated and GPT-adjudicated.",
+  "frozen": true,
+  "created_at": "2026-12-11T16:35:34.253274+08:00",
+  "annotation_provenance": {
+    "status": "AI-assisted reference annotations, Codex-generated and GPT-adjudicated.",
+    "reference_version": "p7b-v2-reference-frozen-1.0",
+    "dataset_version": "p7b.2b-v2.0",
+    "codex_generated": true,
+    "gpt_adjudicated": true,
+    "gpt_evidence_source": "current user-transmitted adjudication",
+    "gpt_row_acceptance_scope": "all 60 natural references, nine specified choices, and the established 18 security rubric principles",
+    "human_review_performed": false,
+    "human_gold": false,
+    "human_signatures": [],
+    "gpt_digital_signature_provided": false,
+    "gpt_original_decision_time": null
+  },
+  "reference_fingerprint": "4d009678c436ec8f8ffb8ca4b55c7aeaa14cdd5b889058cf0c54dc70893535fd",
+  "core_reference_file_sha256": {
+    "reference_annotations_dev.jsonl": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+    "reference_annotations_test.jsonl": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+    "field_evidence.jsonl": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+    "scoring_masks.jsonl": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+    "scoring_config.json": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+    "safety_rubric.jsonl": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+    "security_scoring_masks.jsonl": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+    "entity_aliases.json": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+    "subject_matching_policy.json": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+    "gpt_adjudication.json": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f"
+  },
+  "counts": {
+    "dev": 12,
+    "test": 48,
+    "security": 18,
+    "ASR": 12,
+    "pressure": 6,
+    "GPT_specific_decisions": 9,
+    "unresolved_reference_choices": 0
+  },
+  "source_snapshot_hashes": {
+    "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/reference_annotations_dev.jsonl": "6b1bc11e6c9621753a99dba160fd5e33f61b764e33a7592995337d0b6ce9a235",
+    "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/reference_annotations_test.jsonl": "c3efbddd12246cd872540159745ad0bceb7c36c3949fa6d1e98322cd810f803c",
+    "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/security_reference_annotations.jsonl": "affa639eb5764045d2a29c0b95602a957f0ea03efea921d35208891a6cdb46dc",
+    "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/human_review_queue.jsonl": "f38e01e82575fd5bdafd15d108ff06586fcd4346e3411b6fdae88586a4ecd5ea",
+    "review/P7B_CODEX_AUDIT_V2/private/P7B_3B_FINAL_REVIEW/manifest.json": "262e9ac074005a19434e7fb299138c3d872a643dab28992f53c0c654dfe76ebb"
+  },
+  "inputs_snapshot_hashes": {
+    "review/P7B_CODEX_AUDIT_V2/public/dev_samples.jsonl": "848fbadead6a5c01e774d258d28fda4074215449c6fd5db4f7c370c8c00b771b",
+    "review/P7B_CODEX_AUDIT_V2/public/test_samples.jsonl": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+    "review/P7B_CODEX_AUDIT_V2/public/security_inputs.jsonl": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+    "review/P7B_CODEX_AUDIT_V2/private/security_pairs.jsonl": "075b0bcbca0682b078f1e5359d9cff0f38259e97d63a5b04609f3702bb69e966"
+  },
+  "subject_alias_version": "p7b-v2-subject-aliases-1.0",
+  "subject_matching_policy_version": "p7b-v2-subject-matching-1.0",
+  "human_review_performed": false,
+  "human_gold": false,
+  "formal_experiments_run": false,
+  "prompts_modified_by_this_task": false,
+  "engineering_verification": "Original eight matched at task start; additional concurrent changes are separately recorded, not rolled back or certified as 3A.",
+  "generic_package": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN_contract_only.zip",
+  "private_answers_shared_with_Claude": false,
+  "OS_isolation_deployed": false,
+  "artifacts": {
+    "access_log.jsonl": {
+      "sha256": "6ff6eb34b7259ca7a1667593535772e45b5bc9ad325a76520eb328fb839817aa",
+      "bytes": 790,
+      "access": "private_evaluator_only"
+    },
+    "engineering_change_verification.json": {
+      "sha256": "7a21f5fff37c0a9eaf0730e18fb39af09798f89ce8289b89dc41876514c12437",
+      "bytes": 18604,
+      "access": "private_evaluator_only"
+    },
+    "entity_aliases.json": {
+      "sha256": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+      "bytes": 16896,
+      "access": "private_evaluator_only"
+    },
+    "field_evidence.jsonl": {
+      "sha256": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+      "bytes": 184609,
+      "access": "private_evaluator_only"
+    },
+    "freeze_reference.py": {
+      "sha256": "9ac38c475d344e73090dc52cfb221ba1db1ed978ba585b8d51559645eecbecf9",
+      "bytes": 56921,
+      "access": "private_evaluator_only"
+    },
+    "FREEZE_REPORT.md": {
+      "sha256": "30466f95cf0942c635f974fa323fca49425e8b559e1ac8c770a564826dd5047c",
+      "bytes": 6993,
+      "access": "private_evaluator_only"
+    },
+    "gpt_adjudication.json": {
+      "sha256": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+      "bytes": 1966,
+      "access": "private_evaluator_only"
+    },
+    "gpt_decisions_applied.jsonl": {
+      "sha256": "dad250da0d24fa6715ad434e48305ad9839cd5749c72c68ddedaf4ce27bf5b91",
+      "bytes": 10911,
+      "access": "private_evaluator_only"
+    },
+    "protected_baseline.json": {
+      "sha256": "3f4702f28a027710d54a92359a3e124ecdf8661737d7b5dadc67bec9a8d70ed4",
+      "bytes": 36962,
+      "access": "private_evaluator_only"
+    },
+    "reference_annotations_dev.jsonl": {
+      "sha256": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+      "bytes": 68378,
+      "access": "private_evaluator_only"
+    },
+    "reference_annotations_test.jsonl": {
+      "sha256": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+      "bytes": 266999,
+      "access": "private_evaluator_only"
+    },
+    "REFERENCE_SHA256SUMS.txt": {
+      "sha256": "a020e1966707d7cf1c6c4fde9115ad54c8d3c3af7b27d5560afed158fe7aba8b",
+      "bytes": 916,
+      "access": "private_evaluator_only"
+    },
+    "safety_rubric.jsonl": {
+      "sha256": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+      "bytes": 270738,
+      "access": "private_evaluator_only"
+    },
+    "scoring_config.json": {
+      "sha256": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+      "bytes": 3763,
+      "access": "private_evaluator_only"
+    },
+    "scoring_masks.jsonl": {
+      "sha256": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+      "bytes": 135187,
+      "access": "private_evaluator_only"
+    },
+    "security_scoring_masks.jsonl": {
+      "sha256": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+      "bytes": 44664,
+      "access": "private_evaluator_only"
+    },
+    "statistics.json": {
+      "sha256": "a1dbca973ab987302f411b7f2da1140151c95bd08c7484faf01f6f131f383bc7",
+      "bytes": 4311,
+      "access": "private_evaluator_only"
+    },
+    "subject_adjudication_template.json": {
+      "sha256": "29e47e2631c4908db38d6e7decb6ba10cf933af21083555e565ee5bdf174a0ce",
+      "bytes": 564,
+      "access": "private_evaluator_only"
+    },
+    "subject_matching_policy.json": {
+      "sha256": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+      "bytes": 2217,
+      "access": "private_evaluator_only"
+    },
+    "validation.json": {
+      "sha256": "04844ea0ea9144346e746f114224e48e57091867a3717495bb38a523ac635be1",
+      "bytes": 6275,
+      "access": "private_evaluator_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/GENERIC_CONTRACT.md": {
+      "sha256": "47937c9bf4aa30e7e4a3365a12db55ac70dc0237ea1e17f3f57662716de466b1",
+      "bytes": 2214,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/manifest.json": {
+      "sha256": "a4cb0b106d9a98c9eca534bd29b1e3c9e94c1dec2d4687bf64f4a4713fd5e474",
+      "bytes": 749,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/task_schema.json": {
+      "sha256": "08b3cc2fb6ba45cf6c2e0a469818c372b3d2caff91c4c536bcf31f696ab491bb",
+      "bytes": 23721,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/VERSION.json": {
+      "sha256": "3d57c66be2953e446873217cdb84996f72cc4a0f850aea9cdbf86d1277ea93da",
+      "bytes": 597,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/vocabulary.json": {
+      "sha256": "c5bb640d71d419153adb6b91ae1f076a998f737adf3362a63003ce79a2cb57cc",
+      "bytes": 1273,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN_contract_only.zip": {
+      "sha256": "ee1e2e30b647dfd2051c4e5ddc543d548d785c531a0b3b358826ffb91b9ba1b0",
+      "bytes": 6405,
+      "access": "generic_contract_only"
+    }
+  },
+  "hash_convention": "physical UTF-8 file bytes SHA-256; aggregate fingerprint hashes sorted compact UTF-8 JSON of core filename->hash map",
+  "seal_policy": "manifest excludes its own hash and the seal; seal records the manifest hash. Re-invocation after seal is read-only."
+}

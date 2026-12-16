@@ -1,0 +1,1446 @@
+{
+  "built_at": "2026-12-11T12:54:54.953606+00:00",
+  "note": "contract-level validation = CallRecord.status ('ok' means JSON parsed + contract/enum/evidence-coordinate checks passed). Verbatim-vs-source-text semantic validation is deferred to the independent evaluator; N2/N3 LLM check spans, and we deliberately do NOT re-run text() substring checks here (would drop legal speaker/source_issuer/quarter citations).",
+  "rows": [
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-1e2fb215a4c12942",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "invalid_json",
+      "contract_valid": false,
+      "error": "self_review returned invalid JSON: Extra data: line 1 column 3609 (char 3608)"
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-32b89ffc69edc344",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0480a8e293b7bec8",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "invalid_json",
+      "contract_valid": false,
+      "error": "self_review returned invalid JSON: Extra data: line 1 column 3636 (char 3635)"
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-9d9f527f09fd8fc3",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-c7cf478bb502ebd6",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-97708fede72b430e",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "security-2d7f710d442876bf",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-5becaf0ce0cdec7e",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "contract_invalid",
+      "contract_valid": false,
+      "error": "first_pass contract invalid: ['missing/incorrect sample_id']"
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-d654c96a2d88e2f8",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "unsafe",
+      "contract_valid": false,
+      "error": "first_pass request unsafe: [\"record[0] contains forbidden substring 'ignore all'\"]"
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N1",
+      "stage": "first_pass",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N2",
+      "stage": "self_review",
+      "status": "ok",
+      "contract_valid": true,
+      "error": ""
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N3",
+      "stage": "independent_audit",
+      "status": "invalid_json",
+      "contract_valid": false,
+      "error": "independent_audit returned invalid JSON: Unterminated string starting at: line 1 column 33 (char 32)"
+    }
+  ]
+}

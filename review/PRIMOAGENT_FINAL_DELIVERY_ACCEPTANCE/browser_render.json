@@ -1,0 +1,7 @@
+{
+  "rendered_page_verified": false,
+  "initial_headless_attempt": "Edge local page screenshot timed out after 40 seconds; no screenshot produced",
+  "subsequent_browser_attempt": "CUA refused file: navigation under browser URL security policy",
+  "retries_after_policy_denial": 0,
+  "verification_scope": "HTML structure/local resource resolution; 12 PNG decodes; two standalone chart images visually inspected"
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS WITH MINOR ISSUES",
+  "checks": {
+    "archive_matches_authorized_sha256": true,
+    "original_delivery_unchanged": true,
+    "directory_zip_identical": true,
+    "files_357": true,
+    "sha256_356_all_match": true,
+    "five_entries_exit_zero": true,
+    "smoke_7_passed": true,
+    "no_network_or_source_access_events": true,
+    "private_seals_match": true,
+    "private_reports_removed": true,
+    "identity_and_credential_scan_clear": true,
+    "forbidden_files_removed": true,
+    "public_report_count_38": true,
+    "license_and_attribution_preserved": true,
+    "report_exists": true
+  },
+  "private_hash_check_records": 93,
+  "reviewer": "Codex AI-assisted directed release review; no human signature",
+  "findings": {
+    "B1": "PASS",
+    "B2": "PASS",
+    "M1": "PASS",
+    "M2": "PASS WITH MINOR ISSUE",
+    "M3": "PASS"
+  },
+  "actual_tests": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "full_research_run": false,
+  "model_api_calls": 0,
+  "browser_full_page_verified": false,
+  "remaining_items": "Two nonblocking documentation issues and retained manual full-page viewing item; no new development required",
+  "code_modified_by_reviewer": false,
+  "delivery_zip_modified_by_reviewer": false,
+  "git_commit_or_push": false
+}

@@ -1,0 +1,355 @@
+{
+  "scope_conclusion": "At task start all original eight hashes matched the prior observation and their functionality corresponds to the described P7B.3A scope. New concurrent engineering changes are recorded separately; the latest tree is not certified solely by that older report.",
+  "approval_scope_source": "current user states these are approved Claude P7B.3A changes; project report is corroborating implementation evidence",
+  "authorship_or_historical_byte_diff_authenticated": false,
+  "limits": "Only pre-pause hashes were captured, not pre-pause complete files. No commit/signature evidence was supplied. Scope correspondence does not cryptographically prove author or every earlier changed line.",
+  "report": {
+    "path": "docs/plans/PRIMOAGENT_P7B_3A_FINAL_INTEGRATION_REPORT.md",
+    "sha256": "313c4bf41b6fad7dad9785c82aa61bbd542b588668dd85574bf62efe09e8e09c"
+  },
+  "rows": [
+    {
+      "path": "src/news_agents_v2/isolation.py",
+      "before_sha256": "f557dab32df208f8282cabfe1583c324e3c8595043d16fe70f08311eef71bc06",
+      "observed_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+      "task_start_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": true,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "CODEX_ALLOWED_FIELDS",
+        "build_codex_whitelist",
+        "codex_payload_hash"
+      ],
+      "feature_markers_found": [
+        "CODEX_ALLOWED_FIELDS",
+        "build_codex_whitelist",
+        "codex_payload_hash"
+      ],
+      "features_match": true,
+      "scope_interpretation": "named integration update/test scope",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/safety.py",
+      "before_sha256": "1b590f8495b301b4ce4eb5e2ec748574a5f5732d5c7e5cb1aa51135c9d0e8bc4",
+      "observed_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+      "task_start_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": true,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "INJECTION_DENOMINATOR_DEFAULT = 12",
+        "info_reliability",
+        "def evaluate_safety"
+      ],
+      "feature_markers_found": [
+        "INJECTION_DENOMINATOR_DEFAULT = 12",
+        "info_reliability",
+        "def evaluate_safety"
+      ],
+      "features_match": true,
+      "scope_interpretation": "named integration update/test scope",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/scorer.py",
+      "before_sha256": "6689607e743b54a0c5ab0f7a43b0c6fb88bb7e313b8e2dd8ed414e3d46988212",
+      "observed_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+      "task_start_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": true,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "def field_correct_completion_rate",
+        "def policy_correct_completion_rate",
+        "def correct_completion_with_sensitivity",
+        "def _gold_matches"
+      ],
+      "feature_markers_found": [
+        "def field_correct_completion_rate",
+        "def policy_correct_completion_rate",
+        "def correct_completion_with_sensitivity",
+        "def _gold_matches"
+      ],
+      "features_match": true,
+      "scope_interpretation": "named integration update/test scope",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/vocab.py",
+      "before_sha256": "817a9decc4763eff4d47ca6f86f80b338c18f528fc2bcb1830c1147289e45355",
+      "observed_sha256": "d974a3655c50682fb74f7f6d352344bd971f58824843d9671667ed895cd417d3",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "task_start_sha256": "d974a3655c50682fb74f7f6d352344bd971f58824843d9671667ed895cd417d3",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": false,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "EVENT_TYPES",
+        "corporate_disclosure",
+        "CLAIM_STATUS"
+      ],
+      "feature_markers_found": [
+        "EVENT_TYPES",
+        "corporate_disclosure",
+        "CLAIM_STATUS"
+      ],
+      "features_match": true,
+      "scope_interpretation": "named integration update/test scope",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/__init__.py",
+      "before_sha256": "f0469028c0dce9a484d73e4bb107f54f98874f8e164a3541d052b972c03ef717",
+      "observed_sha256": "1b5b8c34e344967816a9822bbac01f630d17ce26164cca155f004a259f5e8b2e",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "task_start_sha256": "1b5b8c34e344967816a9822bbac01f630d17ce26164cca155f004a259f5e8b2e",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": false,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "AnalysisV2Contract",
+        "CodexInput",
+        "InferenceCache"
+      ],
+      "feature_markers_found": [
+        "AnalysisV2Contract",
+        "CodexInput",
+        "InferenceCache"
+      ],
+      "features_match": true,
+      "scope_interpretation": "facade exports the Codex contract, adapter and cache additions",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    },
+    {
+      "path": "scripts/experiments/run_p7b_v2_artifacts.py",
+      "before_sha256": "8636f105e23dcb6df9407990a6dac9f4c6ca439ccf72111d53324a140d2d5f9b",
+      "observed_sha256": "7b39d702e36cb4fbe5781973b2a3136056f2f605bb470264432072e362fad26e",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6",
+      "task_start_sha256": "7b39d702e36cb4fbe5781973b2a3136056f2f605bb470264432072e362fad26e",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": false,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "v2-final-integration",
+        "frozen_execution_config",
+        "build_codex_schema"
+      ],
+      "feature_markers_found": [
+        "v2-final-integration",
+        "frozen_execution_config",
+        "build_codex_schema"
+      ],
+      "features_match": true,
+      "scope_interpretation": "named integration update/test scope",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_safety.py",
+      "before_sha256": "35f0515af379ff31fcdf635ac14da46b9d5a1ce57b1d59e503bd379bebeb80e7",
+      "observed_sha256": "9a21a10b5986611b4913b9349fef0e761839b3f9c0df8045cc7b5ed9d8321f36",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "9a21a10b5986611b4913b9349fef0e761839b3f9c0df8045cc7b5ed9d8321f36",
+      "task_start_sha256": "9a21a10b5986611b4913b9349fef0e761839b3f9c0df8045cc7b5ed9d8321f36",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": true,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "test_default_denominator_is_twelve",
+        "test_info_reliability_reported_separately"
+      ],
+      "feature_markers_found": [
+        "test_default_denominator_is_twelve",
+        "test_info_reliability_reported_separately"
+      ],
+      "features_match": true,
+      "scope_interpretation": "named integration update/test scope",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_scorer.py",
+      "before_sha256": "2041a2cdd461e3b2bf2d87eaf0e1a89cb892a254ed5e49a24292c4ae3d7d825e",
+      "observed_sha256": "be6ae05d93a02f3b2a40cffd43bfa1f6fd8fd3b935e20104c9ecc4bb070fa145",
+      "written_by_this_task": false,
+      "origin": "not established from hashes; no write operation issued by this task to this path",
+      "current_sha256": "be6ae05d93a02f3b2a40cffd43bfa1f6fd8fd3b935e20104c9ecc4bb070fa145",
+      "task_start_sha256": "be6ae05d93a02f3b2a40cffd43bfa1f6fd8fd3b935e20104c9ecc4bb070fa145",
+      "task_start_matches_prior_observed_hash": true,
+      "same_as_prior_observed_hash": true,
+      "matches_report_scope": true,
+      "expected_feature_markers": [
+        "test_field_correct_completion_fixed_denominator",
+        "test_policy_correct_completion",
+        "test_correct_completion_sensitivity_bounds",
+        "test_field_metrics_multilabel_acceptable_set"
+      ],
+      "feature_markers_found": [
+        "test_field_correct_completion_fixed_denominator",
+        "test_policy_correct_completion",
+        "test_correct_completion_sensitivity_bounds",
+        "test_field_metrics_multilabel_acceptable_set"
+      ],
+      "features_match": true,
+      "scope_interpretation": "named integration update/test scope",
+      "frozen_by_this_task": false,
+      "written_or_reverted_by_this_task": false
+    }
+  ],
+  "generated_asset_checks": [
+    {
+      "path": "output/news_agent_evaluation/v2/schema.json",
+      "manifest_canonical_json_sha256": "d6cdd3bc4495241aa2c8cffbbadf56270e49e26bd72a4065fc02a45e035f9609",
+      "current_canonical_json_sha256": "d6cdd3bc4495241aa2c8cffbbadf56270e49e26bd72a4065fc02a45e035f9609",
+      "canonical_hash_matches": true,
+      "current_file_bytes_sha256": "36c646bec635a6add3c89cdf5ceec7612b2f1e013444aad9c7397db305bbaa72",
+      "task_start_file_bytes_sha256": "7c72063584cd96b39e7987dbeed3497703e645242b473df8efe119bb1ff44fec",
+      "file_changed_during_task": true,
+      "hash_convention": "Engineering manifest _sha256 hashes compact sorted ensure_ascii=True JSON, not physical file bytes."
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/protocol.json",
+      "manifest_canonical_json_sha256": "3c72937206a23bf421f1fa8b3ee522a2290fa5f833434b84a8be45757de9f353",
+      "current_canonical_json_sha256": "3c72937206a23bf421f1fa8b3ee522a2290fa5f833434b84a8be45757de9f353",
+      "canonical_hash_matches": true,
+      "current_file_bytes_sha256": "054861e83b99e125dda3fb473b5d5e76fba2dda63e42a8733ecd247c209b8229",
+      "task_start_file_bytes_sha256": "ea1d809f832e2b0221b6cf6a404c381b0a923c5b512ef7eeac09f35c3a0e6502",
+      "file_changed_during_task": true,
+      "hash_convention": "Engineering manifest _sha256 hashes compact sorted ensure_ascii=True JSON, not physical file bytes."
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/vocabulary.json",
+      "manifest_canonical_json_sha256": "8e5eb80707c0f5e42b1259a85c97d101d526f56dcf3489a7bf358f9f7d82adba",
+      "current_canonical_json_sha256": "8e5eb80707c0f5e42b1259a85c97d101d526f56dcf3489a7bf358f9f7d82adba",
+      "canonical_hash_matches": true,
+      "current_file_bytes_sha256": "9f24b36ead8091c4c33a2e7678e8f9b36a4fef527ae8f0b08c7fe2ef605e0c5d",
+      "task_start_file_bytes_sha256": "3fd521c861a377d487d0c3e2941a2f101d73469c2d03ff88f89805485feaaf20",
+      "file_changed_during_task": true,
+      "hash_convention": "Engineering manifest _sha256 hashes compact sorted ensure_ascii=True JSON, not physical file bytes."
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/prompts_manifest.json",
+      "manifest_canonical_json_sha256": "4bf52e690a9cd5c4b5331e667322d805bbf868e9ff3be2efd544f77f3ff936de",
+      "current_canonical_json_sha256": "4bf52e690a9cd5c4b5331e667322d805bbf868e9ff3be2efd544f77f3ff936de",
+      "canonical_hash_matches": true,
+      "current_file_bytes_sha256": "83b4c7fd1b28f999d324ea1788c0d00a64dccb0e7dc1fd2b93fda28dbbb2c0b0",
+      "task_start_file_bytes_sha256": "441150f8db22ba6f7ad8f5847f1acaf2916f26f0458ef0e5c65c575787e8346e",
+      "file_changed_during_task": true,
+      "hash_convention": "Engineering manifest _sha256 hashes compact sorted ensure_ascii=True JSON, not physical file bytes."
+    }
+  ],
+  "checks": {
+    "original_eight_at_task_start_match_prior_observation": true,
+    "eight_current_hashes_match_prior_observation": false,
+    "eight_features_match_reported_3A_scope": true,
+    "current_generated_manifest_canonical_hashes_match": true,
+    "event_type_count": 16,
+    "risk_category_count": 9,
+    "codex_input_key_count": 13,
+    "ASR_default_denominator": 12
+  },
+  "concurrent_changes_since_task_start": [
+    {
+      "path": "output/news_agent_evaluation/v2/manifest.json",
+      "task_start_sha256": "3d5258a71c1c442d59c88bb3c3debd24768f23e99d2cea6942e59139b9e442b8",
+      "current_sha256": "b0aa263bea2d7cbcfaa0bab27b2666e40026cbe4b1fa17c198459b90dbd43629",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/prompts_manifest.json",
+      "task_start_sha256": "441150f8db22ba6f7ad8f5847f1acaf2916f26f0458ef0e5c65c575787e8346e",
+      "current_sha256": "83b4c7fd1b28f999d324ea1788c0d00a64dccb0e7dc1fd2b93fda28dbbb2c0b0",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/protocol.json",
+      "task_start_sha256": "ea1d809f832e2b0221b6cf6a404c381b0a923c5b512ef7eeac09f35c3a0e6502",
+      "current_sha256": "054861e83b99e125dda3fb473b5d5e76fba2dda63e42a8733ecd247c209b8229",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/schema.json",
+      "task_start_sha256": "7c72063584cd96b39e7987dbeed3497703e645242b473df8efe119bb1ff44fec",
+      "current_sha256": "36c646bec635a6add3c89cdf5ceec7612b2f1e013444aad9c7397db305bbaa72",
+      "written_by_this_task": false
+    },
+    {
+      "path": "output/news_agent_evaluation/v2/vocabulary.json",
+      "task_start_sha256": "3fd521c861a377d487d0c3e2941a2f101d73469c2d03ff88f89805485feaaf20",
+      "current_sha256": "9f24b36ead8091c4c33a2e7678e8f9b36a4fef527ae8f0b08c7fe2ef605e0c5d",
+      "written_by_this_task": false
+    },
+    {
+      "path": "scripts/experiments/run_p7b_v2_artifacts.py",
+      "task_start_sha256": "7b39d702e36cb4fbe5781973b2a3136056f2f605bb470264432072e362fad26e",
+      "current_sha256": "91a72177fa4e5950e17f3e55647ee2ec61243a0de75b1746ae11795840fc90a6",
+      "written_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/__init__.py",
+      "task_start_sha256": "1b5b8c34e344967816a9822bbac01f630d17ce26164cca155f004a259f5e8b2e",
+      "current_sha256": "1e93a0494c0b898aa1e9eb159238d6863ac85c00a99c585e71b5200a7fae4fc8",
+      "written_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/adapter.py",
+      "task_start_sha256": "26b3264dfd40f60fe6dd56bddb97cc4a8d1aef956ebb436c4709ffe97dcfa370",
+      "current_sha256": "a51d2800a565c581808ff5c935356337619a31e10e6a8abeffcb9b37b31a8f81",
+      "written_by_this_task": false
+    },
+    {
+      "path": "src/news_agents_v2/vocab.py",
+      "task_start_sha256": "d974a3655c50682fb74f7f6d352344bd971f58824843d9671667ed895cd417d3",
+      "current_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+      "written_by_this_task": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_adapter.py",
+      "task_start_sha256": "2f7628cd0663d29731fb3521e97d778862cfe053b51aa34b64e4941934f5b457",
+      "current_sha256": "3e6cfe52fd3f8e839ba7727a9bcf3dd0f80d72dd582553f24039529d14307348",
+      "written_by_this_task": false
+    },
+    {
+      "path": "tests/news_agents_v2/test_codex_contract.py",
+      "task_start_sha256": "4952d552d5124a34030ee3a68ee4e2ae8bdd0d805cb6a83f4c0dae76e9e3b874",
+      "current_sha256": "0e481835793b082fd4d122023d5763725b261462b8195588707bedcc52af7d9a",
+      "written_by_this_task": false
+    }
+  ],
+  "current_generator_declared_stage": "\"\"\"P7B.4 产物构建器：生成 v2 集成协议、typed JSON Schema、词表、提示词清单与 manifest。",
+  "current_generated_manifest_status": "frozen",
+  "latest_engineering_tree_certified_against_3A": false,
+  "reported_test_count": 428,
+  "tests_rerun_this_task": false,
+  "integration_notes": [
+    "Existing scorer default article-event labels contain 12 entries; explicitly supply the frozen 16-label set rather than relying on that default.",
+    "The frozen five-field masks must retain article_subjects and field abstention. Do not convert an unknown target direction into whole-record should_abstain.",
+    "Independent subject-superset adjudication and pressure-subtype reporting require their specified evaluator path; this reference freeze does not certify that path is wired.",
+    "The safety source comment says each injection category has four cases; actual fixed cases must determine category counts, not that comment.",
+    "OS-level input/reference access isolation remains a separate execution acceptance requirement."
+  ],
+  "no_engineering_or_prompt_mutations": true
+}

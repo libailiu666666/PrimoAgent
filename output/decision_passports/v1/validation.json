@@ -1,0 +1,162 @@
+{
+  "n_passports": 3510,
+  "validation_problems": [],
+  "combos": [
+    [
+      "b1",
+      "r0"
+    ],
+    [
+      "b1",
+      "r1"
+    ],
+    [
+      "b1",
+      "r2"
+    ],
+    [
+      "b1",
+      "r3"
+    ],
+    [
+      "b1",
+      "fixed_exposure"
+    ],
+    [
+      "b2",
+      "r0"
+    ],
+    [
+      "b3",
+      "r0"
+    ],
+    [
+      "w0",
+      "r0"
+    ],
+    [
+      "w0",
+      "r1"
+    ],
+    [
+      "w0",
+      "r2"
+    ],
+    [
+      "w0",
+      "r3"
+    ],
+    [
+      "w0",
+      "fixed_exposure"
+    ],
+    [
+      "w1",
+      "r0"
+    ],
+    [
+      "w2",
+      "r0"
+    ],
+    [
+      "w3",
+      "r0"
+    ]
+  ],
+  "n_results": 75,
+  "data_version": "cc5b4901438f47f67a8f3356884c29fa2883ddc3b69aff8e96686bb15df6552a",
+  "config_hash": "ca3bad52aa2a2d88c84f370f3b9c570158865f71253ca6c13417d9cdb1f8fb4a",
+  "replay_cases": [
+    {
+      "label": "牛市(Bull)",
+      "base": "w3",
+      "mode": "r0",
+      "fold": 0,
+      "anchor_date": "2022-01-05",
+      "reproducible": true,
+      "frozen_log_source": "p3",
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true,
+      "n_mismatches": 0
+    },
+    {
+      "label": "震荡(Neutral)",
+      "base": "w3",
+      "mode": "r0",
+      "fold": 0,
+      "anchor_date": "2022-01-20",
+      "reproducible": true,
+      "frozen_log_source": "p3",
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true,
+      "n_mismatches": 0
+    },
+    {
+      "label": "熊市(Bear)",
+      "base": "w3",
+      "mode": "r0",
+      "fold": 0,
+      "anchor_date": "2022-04-18",
+      "reproducible": true,
+      "frozen_log_source": "p3",
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true,
+      "n_mismatches": 0
+    },
+    {
+      "label": "W3 样本不足回退",
+      "base": "w3",
+      "mode": "r0",
+      "fold": 3,
+      "anchor_date": "2025-04-22",
+      "reproducible": true,
+      "frozen_log_source": "p3",
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true,
+      "n_mismatches": 0
+    },
+    {
+      "label": "R1 波动率降杠杆",
+      "base": "b1",
+      "mode": "r1",
+      "fold": 0,
+      "anchor_date": "2022-01-20",
+      "reproducible": true,
+      "frozen_log_source": "p5b",
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true,
+      "n_mismatches": 0
+    },
+    {
+      "label": "R2 换手控制",
+      "base": "w0",
+      "mode": "r2",
+      "fold": 0,
+      "anchor_date": "2022-02-03",
+      "reproducible": true,
+      "frozen_log_source": "p5b",
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true,
+      "n_mismatches": 0
+    },
+    {
+      "label": "R3 风险目标未达",
+      "base": "w0",
+      "mode": "r3",
+      "fold": 0,
+      "anchor_date": "2022-02-03",
+      "reproducible": true,
+      "frozen_log_source": "p5b",
+      "pit_ok": true,
+      "constraints_ok": true,
+      "passport_valid": true,
+      "n_mismatches": 0
+    }
+  ]
+}

@@ -35,7 +35,7 @@ CSV 输出 + 回测引擎
 
 ### 关键特性
 
-- **Tiingo 磁盘缓存**：OHLCV 历史数据以 Parquet 格式缓存至 `output/cache/tiingo/`，首次拉取 5 年全量，后续当天回测零 API 调用
+- **Tiingo 磁盘缓存**：OHLCV 历史数据以 Parquet 格式缓存至 `output/cache/tiingo/`，首次拉取 10 年全量，后续当天回测零 API 调用
 - **并行分析**：技术分析和新闻情报通过 `asyncio.gather` 并发执行
 - **条件路由**：Agent 出错时自动跳过后续节点，避免无效 LLM 调用
 - **风险预算**：4 道风控（VaR 仓位上限、最大回撤熔断、单仓集中度、现金储备）
@@ -46,6 +46,8 @@ CSV 输出 + 回测引擎
 ## 项目结构
 
 ```
+main.py                         # 多智能体分析入口
+backtest.py                     # 回测入口
 src/
   agents/
     data_collection_agent.py     # Agent 1：数据采集
@@ -63,6 +65,8 @@ src/
     config.json                  # 交易参数、模型配置、风控阈值
     config.py                    # 配置读取 + 属性访问
     model_factory.py             # LLM 工厂（OpenAI/Anthropic）
+    paths.py                     # 项目统一路径
+  news/                          # 新闻标准化、去重与 PIT 校验
   prompts/                       # LLM Prompt 模板
   tools/
     tiingo_tool.py               # Tiingo API + Parquet 磁盘缓存
@@ -73,11 +77,40 @@ src/
   workflows/
     state.py                     # AgentState TypedDict 定义
     workflow.py                  # LangGraph 图定义 + 执行
-
+scripts/
+  data/                          # 数据抓取、缓存预热、事件库构建
+  quality/                       # 数据盘点与质量验证
+  diagnostics/                   # 外部数据源诊断
+docs/
+  data/                          # 数据清单
+  plans/                         # 下一阶段执行计划
+  reports/                       # 大创报告
 output/
+  data/                          # Yahoo / Finnhub / SEC / 统一新闻事件库
   cache/tiingo/                  # OHLCV Parquet 缓存
   csv/                           # 每日分析结果
   backtests/                     # 回测图表 + 报告
+```
+
+完整目录约定见 [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md)，当前执行计划见 [`docs/plans/NEXT_STEPS.md`](docs/plans/NEXT_STEPS.md)。
+
+### 数据维护与检查
+
+```bash
+# 质量检查（只读本地数据）
+python scripts/quality/verify_data.py
+python scripts/quality/data_report.py
+python scripts/quality/verify_alpha_vantage.py
+
+# 重建统一新闻事件库
+python scripts/data/build_news_dataset.py
+
+# 数据抓取任务
+python scripts/data/fetch_data.py
+python scripts/data/fetch_finnhub.py
+python scripts/data/fetch_alpha_vantage.py --help
+python scripts/data/fetch_fred.py --help
+python scripts/data/prewarm_tiingo.py
 ```
 
 ## 快速开始
@@ -96,7 +129,7 @@ pip install pyarrow         # Parquet 缓存支持
 
 ### API Key 配置
 
-在项目根目录创建 `.env` 文件（已加入 `.gitignore`）：
+复制 `.env.example` 为 `.env`（`.env` 已加入 `.gitignore`），再填写所需密钥：
 
 ```bash
 OPENAI_API_KEY=    # DeepSeek 或 OpenAI API Key
@@ -104,6 +137,7 @@ OPENAI_BASE_URL=   # API Base URL（如 https://api.deepseek.com/v1）
 TIINGO_API_KEY=    # Tiingo（免费版 50次/小时）
 FINNHUB_API_KEY=   # Finnhub（新闻 + 财报）
 ALPHA_VANTAGE_API_KEY=  # Alpha Vantage（备用数据源 + SPY 基准）
+FRED_API_KEY=           # FRED/ALFRED 宏观序列与修订元数据
 ```
 
 ### 两步工作流

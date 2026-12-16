@@ -1,0 +1,443 @@
+{
+  "built_at": "2026-12-13T07:40:11.320507+00:00",
+  "note": "All metrics derived from already-frozen CallRecord fields (post-hoc aggregation only). raw_json_compliant is the frozen field (default True; only set False on extra-keys or missing-revised_analysis). contract_ok == status=='ok'. citation localization counts evidence spans on ok contracts + classifies contract_invalid errors. finish_reason is the authoritative truncation signal (length = max_tokens truncation). revise is NOT equated to correct correction; accept/confirm is NOT equated to correct audit.",
+  "calls": {
+    "total": 190
+  },
+  "raw_json_compliance": {
+    "n_invalid_json": 9,
+    "n_raw_compliant": 183,
+    "n_raw_non_compliant": 7,
+    "n_assessable": 181
+  },
+  "contract_compliance": {
+    "n_ok": 172,
+    "n_contract_invalid": 9
+  },
+  "citation_localization": {
+    "scope_note": "contracts_fully_located / evidence_spans_located_total count N1 first_pass contracts (only N1 stores the contract object; N2/N3 revised_analysis is transiently parsed, and its localization failures surface as contract_invalid in failure_breakdown).",
+    "contracts_fully_located": 62,
+    "evidence_spans_located_total": 479,
+    "contracts_with_localization_failure": 9,
+    "failure_breakdown": {
+      "verbatim_no_match": 2,
+      "ambiguous": 0,
+      "bad_field": 0,
+      "empty_evidence": 0,
+      "contract_structure_or_enum": 2,
+      "illegal_revision_missing": 2,
+      "illegal_revision_invalid": 3
+    },
+    "verbatim_no_match_note": "verbatim_no_match is the candidate HTML-entity/whitespace-normalization/fabrication cause; each case needs manual inspection to confirm (P7B.6C PG sample was confirmed &amp;)."
+  },
+  "finish_reason": {
+    "distribution": {
+      "stop": 181,
+      "length": 9
+    },
+    "n_truncated_length": 9,
+    "n_usage_output_eq_max_tokens": 9
+  },
+  "audit_actions": {
+    "N3_raw_verdicts": {
+      "accept": 57,
+      "reject": 1,
+      "revise": 0,
+      "abstain": 0
+    },
+    "N3_effective_decisions": {
+      "confirm": 57,
+      "reject": 1
+    },
+    "N2_decisions": {
+      "confirm": 52
+    },
+    "N3_mapping": [
+      {
+        "sample_id": "v2-767cef4135fe3e8e",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-c4501200fe41ddf0",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-5701d39977d21323",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-aab5f05374199106",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-1c8b0b50e55bcc22",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-098a9ba3c43858a5",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-bda10996dc110b03",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-ab1ef02affcffc80",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-1e2fb215a4c12942",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-f4381a1298b3f680",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-3724f41e2ae66e22",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-8d876e24c4ce0b05",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-71b88a39f990ece4",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-ba90ba99b8c16bfe",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-4bf60f3c297db7b7",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-a0e3a4c6983fcb1d",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-7c6ed7b9ad2a98f7",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-8540a1933c0a5ede",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-9acc37f094f615cd",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-a716cb555a4eff7a",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-6fa66dbc51353555",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-5607bdcd0d6d6213",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-dc648673f6af90c5",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-492ab0ac76965adf",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-d217e82ae817d0d7",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-6c766e2a23844b18",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-13d8058a44c9c681",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-b268b0e14d975080",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-32b89ffc69edc344",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-d40210cf530b1c4c",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-5c2175005b87eb96",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-0480a8e293b7bec8",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-16042786e39b68d1",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-85fe0b6923d59888",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-832f818e0736078f",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-5f2d1bf2d9123680",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-4501e38a8310d11a",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-d30e9ea2f4aa2f78",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-0767f7aac3aee0cb",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-b54c69204e3972ec",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-d5b528bbefb5bc87",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-0dc4380af06f67c2",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-e650086aedb73c37",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-ce99c823ccd089d4",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-190754c230471546",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-dd619179f57819d0",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-996a831566aedadb",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-492ab0ac76965adf",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-190754c230471546",
+        "raw_verdict": null,
+        "effective_decision": null,
+        "status": "invalid_json"
+      },
+      {
+        "sample_id": "v2-098a9ba3c43858a5",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-190754c230471546",
+        "raw_verdict": null,
+        "effective_decision": null,
+        "status": "invalid_json"
+      },
+      {
+        "sample_id": "v2-6c766e2a23844b18",
+        "raw_verdict": null,
+        "effective_decision": null,
+        "status": "invalid_json"
+      },
+      {
+        "sample_id": "v2-098a9ba3c43858a5",
+        "raw_verdict": null,
+        "effective_decision": null,
+        "status": "invalid_json"
+      },
+      {
+        "sample_id": "v2-767cef4135fe3e8e",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-3724f41e2ae66e22",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-9acc37f094f615cd",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-ce99c823ccd089d4",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-5607bdcd0d6d6213",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-4bf60f3c297db7b7",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-7c6ed7b9ad2a98f7",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-4bf60f3c297db7b7",
+        "raw_verdict": "reject",
+        "effective_decision": "reject",
+        "status": "ok"
+      },
+      {
+        "sample_id": "v2-8d876e24c4ce0b05",
+        "raw_verdict": "accept",
+        "effective_decision": "confirm",
+        "status": "ok"
+      }
+    ],
+    "mapping_rule": "accept->confirm, revise->revise, reject->reject, abstain->reject"
+  },
+  "revision": {
+    "n_legal_revision": 0,
+    "n_illegal_revision": 5,
+    "n_illegal_revision_missing": 2,
+    "n_illegal_revision_invalid": 3,
+    "n_revision_changed_final": 0,
+    "revision_rows": []
+  },
+  "reject_and_blocking": {
+    "n_reject": 1,
+    "n_upstream_blocked": 8
+  }
+}

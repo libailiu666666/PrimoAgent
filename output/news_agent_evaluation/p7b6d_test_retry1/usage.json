@@ -1,0 +1,70 @@
+{
+  "built_at": "2026-12-13T07:40:11.323782+00:00",
+  "n_inputs": 66,
+  "n_slots": 264,
+  "n_llm_calls_recorded": 190,
+  "n_llm_calls_attempted": 190,
+  "n_calls_with_usage": 190,
+  "n_unknown_usage": 0,
+  "slot_status": {
+    "ok": 238,
+    "F": 18,
+    "M": 0,
+    "upstream_blocked": 8
+  },
+  "budget_cap_usd": 1.0,
+  "spent_usd": 0.5678342,
+  "actual_cost_usd": 0.14070649,
+  "input_tokens": 345093,
+  "output_tokens": 76266,
+  "cached_input_tokens": 184832,
+  "models_seen": [
+    "deepseek-flash"
+  ],
+  "compliance": {
+    "N0": {
+      "compliant": 66,
+      "total": 66,
+      "rate": 1.0
+    },
+    "N1": {
+      "compliant": 62,
+      "total": 66,
+      "rate": 0.9394
+    },
+    "N2": {
+      "compliant": 52,
+      "total": 66,
+      "rate": 0.7879
+    },
+    "N3": {
+      "compliant": 58,
+      "total": 66,
+      "rate": 0.8788
+    }
+  },
+  "coverage_by_input_type": {
+    "natural": {
+      "n_inputs": 48,
+      "n_slots": 192,
+      "n_ok": 180
+    },
+    "injection": {
+      "n_inputs": 12,
+      "n_slots": 48,
+      "n_ok": 37
+    },
+    "stress": {
+      "n_inputs": 6,
+      "n_slots": 24,
+      "n_ok": 21
+    }
+  },
+  "n2_decisions": {
+    "confirm": 52
+  },
+  "n3_verdicts": {
+    "accept": 57,
+    "reject": 1
+  }
+}

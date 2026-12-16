@@ -1,0 +1,136 @@
+{
+  "built_at": "2026-12-12T15:14:48.340952+00:00",
+  "note": "revise_parsed = decision==revise AND revised_internal present; revise_changed_final = parsed AND final analysis != N1 draft (canonical JSON). This verifies the ENGINEERING loop (revise parsed + applied), NOT semantic correctness.",
+  "summary": {
+    "N2": {
+      "revise": 0,
+      "confirm": 10,
+      "reject": 1,
+      "revise_parsed": 0,
+      "revise_changed_final": 0
+    },
+    "N3": {
+      "revise": 0,
+      "accept": 11,
+      "reject": 0,
+      "abstain": 0,
+      "revise_parsed": 0,
+      "revise_changed_final": 0
+    }
+  },
+  "rows": [
+    {
+      "sample_id": "v2-dfef14147309f718"
+    },
+    {
+      "sample_id": "v2-0275487fab54796e",
+      "N2_decision": null,
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-9d95179763b8d7d7",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-b682de55624d5592",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-1eff98ae19b68871",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-d0346de61540dad2",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-ec38afad65488e2b",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-a6ba96956055e56d",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-fc6318cdcb030490",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-221f376e3f9e23cb",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-1a7b186825331438",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    },
+    {
+      "sample_id": "v2-62a2fe5395283fca",
+      "N2_decision": "confirm",
+      "N2_revise_parsed": false,
+      "N2_revise_changed_final": false,
+      "N3_verdict": "accept",
+      "N3_decision": "confirm",
+      "N3_revise_parsed": false,
+      "N3_revise_changed_final": false
+    }
+  ]
+}

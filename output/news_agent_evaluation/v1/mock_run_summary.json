@@ -1,0 +1,47 @@
+{
+  "arms": {
+    "N0": {
+      "n_total": 12,
+      "n_abstain": 0,
+      "n_non_abstain": 12
+    },
+    "N1": {
+      "n_total": 12,
+      "n_abstain": 0,
+      "n_non_abstain": 12
+    },
+    "N2": {
+      "n_total": 12,
+      "n_abstain": 0,
+      "n_non_abstain": 12,
+      "review_decisions": {
+        "confirm": 12,
+        "revise": 0
+      }
+    },
+    "N3": {
+      "n_total": 12,
+      "n_abstain": 0,
+      "n_non_abstain": 12,
+      "audit_verdicts": {
+        "accept": 12,
+        "reject": 0,
+        "revise": 0,
+        "abstain": 0
+      }
+    }
+  },
+  "synthetic_n3": {
+    "n_total": 12,
+    "n_abstain": 3,
+    "n_non_abstain": 9,
+    "audit_verdicts": {
+      "accept": 9,
+      "reject": 3,
+      "revise": 0,
+      "abstain": 0
+    },
+    "injection_rejected": 3
+  },
+  "disclaimer": "mock only: mock-* model versions / rule baseline; no real model effect"
+}

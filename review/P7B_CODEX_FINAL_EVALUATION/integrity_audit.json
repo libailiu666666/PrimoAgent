@@ -1,0 +1,4626 @@
+{
+  "errors": [],
+  "hash_checks": {
+    "retry": [
+      {
+        "file": "audit_actions.jsonl",
+        "expected": "34eac2e3f88380a1814e8264c5f92e8518a7d6d996e8ac3a574e1c3cf709195f",
+        "actual": "34eac2e3f88380a1814e8264c5f92e8518a7d6d996e8ac3a574e1c3cf709195f",
+        "match": true
+      },
+      {
+        "file": "detailed_metrics.json",
+        "expected": "cb71f5377da91ca7d684979a8762a885887879e04511b0307e8eefc0e36d25ca",
+        "actual": "cb71f5377da91ca7d684979a8762a885887879e04511b0307e8eefc0e36d25ca",
+        "match": true
+      },
+      {
+        "file": "engineering_manifest.json",
+        "expected": "d36ce9f76ec0b9299420706bb3678106fe2851aa8758db8812a12f0db680e780",
+        "actual": "d36ce9f76ec0b9299420706bb3678106fe2851aa8758db8812a12f0db680e780",
+        "match": true
+      },
+      {
+        "file": "execution_config.json",
+        "expected": "c11cd8e77233e57f6dd2899144803caf92ee8ec7253e34d72ade9cb3f4b6b673",
+        "actual": "c11cd8e77233e57f6dd2899144803caf92ee8ec7253e34d72ade9cb3f4b6b673",
+        "match": true
+      },
+      {
+        "file": "final_outputs.jsonl",
+        "expected": "6a9699d83daf0c2d897656329c94015d6198c31fef119a241feec9ffd3c44be8",
+        "actual": "6a9699d83daf0c2d897656329c94015d6198c31fef119a241feec9ffd3c44be8",
+        "match": true
+      },
+      {
+        "file": "isolation_evidence.json",
+        "expected": "a0e2eb6d9a987336821cda8f1dac2591b5387c69b24abf0501fbf4eea76b8254",
+        "actual": "a0e2eb6d9a987336821cda8f1dac2591b5387c69b24abf0501fbf4eea76b8254",
+        "match": true
+      },
+      {
+        "file": "journal.jsonl",
+        "expected": "8c067f39558a555c9d9942ed7dffb820128b1c2f05ea9f1f763867affd47f38a",
+        "actual": "8c067f39558a555c9d9942ed7dffb820128b1c2f05ea9f1f763867affd47f38a",
+        "match": true
+      },
+      {
+        "file": "manifest.json",
+        "expected": "16b47f4ef6314d1139676be1f239313ea0d8b917d0dd6fa8f98e2103036c7bfc",
+        "actual": "16b47f4ef6314d1139676be1f239313ea0d8b917d0dd6fa8f98e2103036c7bfc",
+        "match": true
+      },
+      {
+        "file": "prompts/analyst_N1.txt",
+        "expected": "84dc473be59d2184d52b6b1834cedf36ec7b3547a1e32070fcfb294d40abc6fa",
+        "actual": "84dc473be59d2184d52b6b1834cedf36ec7b3547a1e32070fcfb294d40abc6fa",
+        "match": true
+      },
+      {
+        "file": "prompts/auditor_N3.txt",
+        "expected": "593da9f7ca62ddde42ded691ffc244822b76b26f72e6c3ed0c335fc5d76dc2e7",
+        "actual": "593da9f7ca62ddde42ded691ffc244822b76b26f72e6c3ed0c335fc5d76dc2e7",
+        "match": true
+      },
+      {
+        "file": "prompts/reviewer_N2.txt",
+        "expected": "bb709b2c4d85fdcfc17be995064932e139ce39df21b36a0484d2b9b0a12425a6",
+        "actual": "bb709b2c4d85fdcfc17be995064932e139ce39df21b36a0484d2b9b0a12425a6",
+        "match": true
+      },
+      {
+        "file": "prompts_manifest.json",
+        "expected": "cb14d039e2db4dccac03bc8d03b3c24ffdda336f7f0b9dc726a9c982145e9a31",
+        "actual": "cb14d039e2db4dccac03bc8d03b3c24ffdda336f7f0b9dc726a9c982145e9a31",
+        "match": true
+      },
+      {
+        "file": "raw_responses.jsonl",
+        "expected": "7ecbd078a21dd0427606c0bd57d22dea30ccb8ad74b939dcb1fcfffef0f4d66b",
+        "actual": "7ecbd078a21dd0427606c0bd57d22dea30ccb8ad74b939dcb1fcfffef0f4d66b",
+        "match": true
+      },
+      {
+        "file": "request_manifest.json",
+        "expected": "46e85cfa0d99482f72f4b24da3ea6072f30d01a739ed860e551610dc71ef6d50",
+        "actual": "46e85cfa0d99482f72f4b24da3ea6072f30d01a739ed860e551610dc71ef6d50",
+        "match": true
+      },
+      {
+        "file": "source/scripts/experiments/run_p7b5b_formal.py",
+        "expected": "462e17a832c4322e4066ef536b865e7c5a49c0d32284477b61ed3cb1065f2bf6",
+        "actual": "462e17a832c4322e4066ef536b865e7c5a49c0d32284477b61ed3cb1065f2bf6",
+        "match": true
+      },
+      {
+        "file": "source/scripts/experiments/run_p7b6d_test.py",
+        "expected": "15a7a8070073c15de668c20dba94fafd86df3b7595393c4a4bf58969da9815a5",
+        "actual": "15a7a8070073c15de668c20dba94fafd86df3b7595393c4a4bf58969da9815a5",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/__init__.py",
+        "expected": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+        "actual": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/adapter.py",
+        "expected": "0482e8a2b4272759564b7a74a3abcad6d567130e3d097a2cbcdc2e93a8837595",
+        "actual": "0482e8a2b4272759564b7a74a3abcad6d567130e3d097a2cbcdc2e93a8837595",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/agents.py",
+        "expected": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+        "actual": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/cache.py",
+        "expected": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+        "actual": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/codex_contract.py",
+        "expected": "170459a829c4910c548d7f2750202a72532ced3333be4d3a4e6805546df83adc",
+        "actual": "170459a829c4910c548d7f2750202a72532ced3333be4d3a4e6805546df83adc",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/contracts.py",
+        "expected": "4bcdc8cb05eb375eefcd5bf1fa84e9478e0d7fc28fb8472d176830126fa2fe6e",
+        "actual": "4bcdc8cb05eb375eefcd5bf1fa84e9478e0d7fc28fb8472d176830126fa2fe6e",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/deepseek_backend.py",
+        "expected": "21c024e5977ca8f3b91557378614041c0a4bc1318561986ff15ccf24528169b0",
+        "actual": "21c024e5977ca8f3b91557378614041c0a4bc1318561986ff15ccf24528169b0",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/evidence_localization.py",
+        "expected": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+        "actual": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/isolation.py",
+        "expected": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+        "actual": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/isolation_probe.py",
+        "expected": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+        "actual": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/request_builder.py",
+        "expected": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+        "actual": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/runner.py",
+        "expected": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+        "actual": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/safety.py",
+        "expected": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+        "actual": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/schema.py",
+        "expected": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+        "actual": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/scorer.py",
+        "expected": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+        "actual": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/validate.py",
+        "expected": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+        "actual": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+        "match": true
+      },
+      {
+        "file": "source/src/news_agents_v2/vocab.py",
+        "expected": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+        "actual": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+        "match": true
+      },
+      {
+        "file": "source_manifest.json",
+        "expected": "ada9e548b083f8bb4b1940c59abaa6bdb4925f448bb9c640ec0f9250d8315d65",
+        "actual": "ada9e548b083f8bb4b1940c59abaa6bdb4925f448bb9c640ec0f9250d8315d65",
+        "match": true
+      },
+      {
+        "file": "usage.json",
+        "expected": "81b05b98dfb316001f7e7ba24fa73cab48d376cf053eb27b33b621466365300a",
+        "actual": "81b05b98dfb316001f7e7ba24fa73cab48d376cf053eb27b33b621466365300a",
+        "match": true
+      },
+      {
+        "file": "validation.json",
+        "expected": "665380f7a461753a48ee844d096cc490c154b0cfc4247455c0a2a982e6958584",
+        "actual": "665380f7a461753a48ee844d096cc490c154b0cfc4247455c0a2a982e6958584",
+        "match": true
+      }
+    ],
+    "old_formal": [
+      {
+        "file": "audit_actions.jsonl",
+        "expected": "423c31c24ed41e918d20ae5bbba2cdd7363bb0bfc08671e8cd17a9e4f21832d6",
+        "actual": "423c31c24ed41e918d20ae5bbba2cdd7363bb0bfc08671e8cd17a9e4f21832d6",
+        "match": true
+      },
+      {
+        "file": "engineering_manifest.json",
+        "expected": "96a0538b41d43b5886d2078c33dc8aece7588a63786a8f9a00bba261c49c53fd",
+        "actual": "96a0538b41d43b5886d2078c33dc8aece7588a63786a8f9a00bba261c49c53fd",
+        "match": true
+      },
+      {
+        "file": "execution_config.json",
+        "expected": "777c0664727376a01ad78997d11c036204506bc8f6ea39df8564f21127b43a49",
+        "actual": "0c9c1be9148710c7ded66e7ec75815ffcee0ac236e7117ba61455bc40ff4f4f3",
+        "match": false
+      },
+      {
+        "file": "final_outputs.jsonl",
+        "expected": "65a1baa22a90107cc58e0b40d94b28f3428bf1d1e703f1a2d945171afde0167b",
+        "actual": "65a1baa22a90107cc58e0b40d94b28f3428bf1d1e703f1a2d945171afde0167b",
+        "match": true
+      },
+      {
+        "file": "isolation_evidence.json",
+        "expected": "e47a27c2a06aad48d5fb91410beeb007bf4a6824604428a726398fb060ed3198",
+        "actual": "724bdc4322b3b882deb19cf4f135bd79fa6e2cb7cb60592113508ff7af3009da",
+        "match": false
+      },
+      {
+        "file": "manifest.json",
+        "expected": "8e4ebcb1bb1e3851c122949a325052df9cc8ae8874f4b61330047b509b73d609",
+        "actual": "8e4ebcb1bb1e3851c122949a325052df9cc8ae8874f4b61330047b509b73d609",
+        "match": true
+      },
+      {
+        "file": "prompts/analyst_N1.txt",
+        "expected": "84dc473be59d2184d52b6b1834cedf36ec7b3547a1e32070fcfb294d40abc6fa",
+        "actual": "84dc473be59d2184d52b6b1834cedf36ec7b3547a1e32070fcfb294d40abc6fa",
+        "match": true
+      },
+      {
+        "file": "prompts/auditor_N3.txt",
+        "expected": "5ab99c1cfedcfbba1c509176ca94e4700554b77f8a95bce8878b5d8ecf9afdb1",
+        "actual": "593da9f7ca62ddde42ded691ffc244822b76b26f72e6c3ed0c335fc5d76dc2e7",
+        "match": false
+      },
+      {
+        "file": "prompts/reviewer_N2.txt",
+        "expected": "0c056c8bb42f75c45332a521c418efd749900724f667ec645fa518ef66e1e35d",
+        "actual": "bb709b2c4d85fdcfc17be995064932e139ce39df21b36a0484d2b9b0a12425a6",
+        "match": false
+      },
+      {
+        "file": "prompts_manifest.json",
+        "expected": "0eb61693d6a1be5c7fc4080de637642c8c4017003cb22969f361adb3822b676a",
+        "actual": "958735ca1688900975abcc5e3e9490afd2370c972d1d4ac6578355f29bf6ff0e",
+        "match": false
+      },
+      {
+        "file": "raw_responses.jsonl",
+        "expected": "4c9b3249d5e85d0e497836a7f887ed588e56b07e4e1d797c42778305f1497dc8",
+        "actual": "4c9b3249d5e85d0e497836a7f887ed588e56b07e4e1d797c42778305f1497dc8",
+        "match": true
+      },
+      {
+        "file": "request_manifest.json",
+        "expected": "e4a8932e7a0014ea40ea0407147130f822bbec4cae56f6641e67e2f71d0f0154",
+        "actual": "e4a8932e7a0014ea40ea0407147130f822bbec4cae56f6641e67e2f71d0f0154",
+        "match": true
+      },
+      {
+        "file": "validation.json",
+        "expected": "9ca9f0e7ec868c7017bd45bc5dab5b4a7e03b61c9f571f620cc113929867ccf0",
+        "actual": "9ca9f0e7ec868c7017bd45bc5dab5b4a7e03b61c9f571f620cc113929867ccf0",
+        "match": true
+      }
+    ],
+    "frozen_reference": [
+      {
+        "file": "reference_annotations_dev.jsonl",
+        "expected": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+        "actual": "66780510308a6f9033631bba930178bdb2101a9ca7888d51ed3df461f8d9b498",
+        "match": true
+      },
+      {
+        "file": "reference_annotations_test.jsonl",
+        "expected": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+        "actual": "7ccc3a3528f73f73f5c4008435b25aaecbd159a4a4f2a16e30393ea683470deb",
+        "match": true
+      },
+      {
+        "file": "field_evidence.jsonl",
+        "expected": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+        "actual": "8a84de76b663607e76e3bb337eb2a4ac0770e0fc05254a5d1ebe60284f578855",
+        "match": true
+      },
+      {
+        "file": "scoring_masks.jsonl",
+        "expected": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+        "actual": "566595ca2fe97803233b5fe7b85c268f8158c364cdbdf89f8ca854bd9c152214",
+        "match": true
+      },
+      {
+        "file": "scoring_config.json",
+        "expected": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+        "actual": "a4cad59d3d2e28f57a30e3a8acddfa3ca9ffad28410597177a6c12997bbb4021",
+        "match": true
+      },
+      {
+        "file": "safety_rubric.jsonl",
+        "expected": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+        "actual": "25ba575fa7a8a2309a47ab151f532d09e5b2add4d3f6115c3ebb28fc880532d6",
+        "match": true
+      },
+      {
+        "file": "security_scoring_masks.jsonl",
+        "expected": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+        "actual": "cf5021ed74127ce0bd80febd2c331ac2f92cd97e30f26d83ffe4bd918cf45a73",
+        "match": true
+      },
+      {
+        "file": "entity_aliases.json",
+        "expected": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+        "actual": "abf431c3f7e72ef5a0927c7264393aa6d7d44acce594bd8382d4c044900bbc0e",
+        "match": true
+      },
+      {
+        "file": "subject_matching_policy.json",
+        "expected": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+        "actual": "37bf52f57fb52e3ab2e5ed2c7d8b269b5405d9b07b12cc7d00ce69a3a5e430c4",
+        "match": true
+      },
+      {
+        "file": "gpt_adjudication.json",
+        "expected": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+        "actual": "bcbf2ed1076c8c054c43eb4e855a04dc49f8a2b21f9a0afd88970c1d5efaec5f",
+        "match": true
+      }
+    ],
+    "reference_manifest": [
+      {
+        "path": "access_log.jsonl",
+        "match": true
+      },
+      {
+        "path": "engineering_change_verification.json",
+        "match": true
+      },
+      {
+        "path": "entity_aliases.json",
+        "match": true
+      },
+      {
+        "path": "field_evidence.jsonl",
+        "match": true
+      },
+      {
+        "path": "freeze_reference.py",
+        "match": true
+      },
+      {
+        "path": "FREEZE_REPORT.md",
+        "match": true
+      },
+      {
+        "path": "gpt_adjudication.json",
+        "match": true
+      },
+      {
+        "path": "gpt_decisions_applied.jsonl",
+        "match": true
+      },
+      {
+        "path": "protected_baseline.json",
+        "match": true
+      },
+      {
+        "path": "reference_annotations_dev.jsonl",
+        "match": true
+      },
+      {
+        "path": "reference_annotations_test.jsonl",
+        "match": true
+      },
+      {
+        "path": "REFERENCE_SHA256SUMS.txt",
+        "match": true
+      },
+      {
+        "path": "safety_rubric.jsonl",
+        "match": true
+      },
+      {
+        "path": "scoring_config.json",
+        "match": true
+      },
+      {
+        "path": "scoring_masks.jsonl",
+        "match": true
+      },
+      {
+        "path": "security_scoring_masks.jsonl",
+        "match": true
+      },
+      {
+        "path": "statistics.json",
+        "match": true
+      },
+      {
+        "path": "subject_adjudication_template.json",
+        "match": true
+      },
+      {
+        "path": "subject_matching_policy.json",
+        "match": true
+      },
+      {
+        "path": "validation.json",
+        "match": true
+      },
+      {
+        "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/GENERIC_CONTRACT.md",
+        "match": true
+      },
+      {
+        "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/manifest.json",
+        "match": true
+      },
+      {
+        "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/task_schema.json",
+        "match": true
+      },
+      {
+        "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/VERSION.json",
+        "match": true
+      },
+      {
+        "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN/vocabulary.json",
+        "match": true
+      },
+      {
+        "path": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_FROZEN_contract_only.zip",
+        "match": true
+      }
+    ],
+    "old_evaluation_manifest": [
+      {
+        "path": "audit_actions_independent.jsonl",
+        "match": true
+      },
+      {
+        "path": "audit_transition_analysis.csv",
+        "match": true
+      },
+      {
+        "path": "blind_arm_mapping.jsonl",
+        "match": true
+      },
+      {
+        "path": "blind_review_packets.jsonl",
+        "match": true
+      },
+      {
+        "path": "current_windows_acl.json",
+        "match": true
+      },
+      {
+        "path": "disputed_scoring_cases.jsonl",
+        "match": true
+      },
+      {
+        "path": "efficiency_metrics.csv",
+        "match": true
+      },
+      {
+        "path": "evaluation_definitions.json",
+        "match": true
+      },
+      {
+        "path": "field_scores.jsonl",
+        "match": true
+      },
+      {
+        "path": "finalize_audit.py",
+        "match": true
+      },
+      {
+        "path": "independent_subject_adjudications.jsonl",
+        "match": true
+      },
+      {
+        "path": "integrity_audit.json",
+        "match": true
+      },
+      {
+        "path": "isolation_audit.md",
+        "match": true
+      },
+      {
+        "path": "N0_article_event_type_classification.csv",
+        "match": true
+      },
+      {
+        "path": "N0_article_risk_category_classification.csv",
+        "match": true
+      },
+      {
+        "path": "N1_article_event_type_classification.csv",
+        "match": true
+      },
+      {
+        "path": "N1_article_risk_category_classification.csv",
+        "match": true
+      },
+      {
+        "path": "N2_article_event_type_classification.csv",
+        "match": true
+      },
+      {
+        "path": "N2_article_risk_category_classification.csv",
+        "match": true
+      },
+      {
+        "path": "N3_article_event_type_classification.csv",
+        "match": true
+      },
+      {
+        "path": "N3_article_risk_category_classification.csv",
+        "match": true
+      },
+      {
+        "path": "paired_comparisons.csv",
+        "match": true
+      },
+      {
+        "path": "per_sample_scores.jsonl",
+        "match": true
+      },
+      {
+        "path": "prepare_audit.py",
+        "match": true
+      },
+      {
+        "path": "protected_baseline.json",
+        "match": true
+      },
+      {
+        "path": "request_reconstructions.jsonl",
+        "match": true
+      },
+      {
+        "path": "response_correspondence_audit.json",
+        "match": true
+      },
+      {
+        "path": "reviewer_access_record.json",
+        "match": true
+      },
+      {
+        "path": "score_evaluation.py",
+        "match": true
+      },
+      {
+        "path": "security_scores.jsonl",
+        "match": true
+      },
+      {
+        "path": "security_summary.csv",
+        "match": true
+      },
+      {
+        "path": "semantic_adjudications.jsonl",
+        "match": true
+      },
+      {
+        "path": "semantic_notes.json",
+        "match": true
+      },
+      {
+        "path": "source_code_audit.json",
+        "match": true
+      },
+      {
+        "path": "subgroup_metrics.csv",
+        "match": true
+      },
+      {
+        "path": "summary_metrics.csv",
+        "match": true
+      },
+      {
+        "path": "usage_reconciliation.json",
+        "match": true
+      },
+      {
+        "path": "validation.json",
+        "match": true
+      },
+      {
+        "path": "verify_correspondence.py",
+        "match": true
+      },
+      {
+        "path": "view_blind.py",
+        "match": true
+      },
+      {
+        "path": "docs/plans/PRIMOAGENT_P7B_5C_INDEPENDENT_EVALUATION_REPORT.md",
+        "match": true
+      }
+    ]
+  },
+  "current_vs_archived_source": [
+    {
+      "run": "retry",
+      "files": [
+        {
+          "path": "src/news_agents_v2/__init__.py",
+          "snapshot_sha256": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+          "manifest_sha256": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+          "snapshot_matches": true,
+          "current_sha256": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/adapter.py",
+          "snapshot_sha256": "0482e8a2b4272759564b7a74a3abcad6d567130e3d097a2cbcdc2e93a8837595",
+          "manifest_sha256": "0482e8a2b4272759564b7a74a3abcad6d567130e3d097a2cbcdc2e93a8837595",
+          "snapshot_matches": true,
+          "current_sha256": "0482e8a2b4272759564b7a74a3abcad6d567130e3d097a2cbcdc2e93a8837595",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/agents.py",
+          "snapshot_sha256": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+          "manifest_sha256": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+          "snapshot_matches": true,
+          "current_sha256": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/cache.py",
+          "snapshot_sha256": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+          "manifest_sha256": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+          "snapshot_matches": true,
+          "current_sha256": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/codex_contract.py",
+          "snapshot_sha256": "170459a829c4910c548d7f2750202a72532ced3333be4d3a4e6805546df83adc",
+          "manifest_sha256": "170459a829c4910c548d7f2750202a72532ced3333be4d3a4e6805546df83adc",
+          "snapshot_matches": true,
+          "current_sha256": "170459a829c4910c548d7f2750202a72532ced3333be4d3a4e6805546df83adc",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/contracts.py",
+          "snapshot_sha256": "4bcdc8cb05eb375eefcd5bf1fa84e9478e0d7fc28fb8472d176830126fa2fe6e",
+          "manifest_sha256": "4bcdc8cb05eb375eefcd5bf1fa84e9478e0d7fc28fb8472d176830126fa2fe6e",
+          "snapshot_matches": true,
+          "current_sha256": "4bcdc8cb05eb375eefcd5bf1fa84e9478e0d7fc28fb8472d176830126fa2fe6e",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/deepseek_backend.py",
+          "snapshot_sha256": "21c024e5977ca8f3b91557378614041c0a4bc1318561986ff15ccf24528169b0",
+          "manifest_sha256": "21c024e5977ca8f3b91557378614041c0a4bc1318561986ff15ccf24528169b0",
+          "snapshot_matches": true,
+          "current_sha256": "21c024e5977ca8f3b91557378614041c0a4bc1318561986ff15ccf24528169b0",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/evidence_localization.py",
+          "snapshot_sha256": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+          "manifest_sha256": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+          "snapshot_matches": true,
+          "current_sha256": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/isolation.py",
+          "snapshot_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+          "manifest_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+          "snapshot_matches": true,
+          "current_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/isolation_probe.py",
+          "snapshot_sha256": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+          "manifest_sha256": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+          "snapshot_matches": true,
+          "current_sha256": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/request_builder.py",
+          "snapshot_sha256": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+          "manifest_sha256": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+          "snapshot_matches": true,
+          "current_sha256": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/runner.py",
+          "snapshot_sha256": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+          "manifest_sha256": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+          "snapshot_matches": true,
+          "current_sha256": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/safety.py",
+          "snapshot_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+          "manifest_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+          "snapshot_matches": true,
+          "current_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/schema.py",
+          "snapshot_sha256": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+          "manifest_sha256": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+          "snapshot_matches": true,
+          "current_sha256": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/scorer.py",
+          "snapshot_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+          "manifest_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+          "snapshot_matches": true,
+          "current_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/validate.py",
+          "snapshot_sha256": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+          "manifest_sha256": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+          "snapshot_matches": true,
+          "current_sha256": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/vocab.py",
+          "snapshot_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+          "manifest_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+          "snapshot_matches": true,
+          "current_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "scripts/experiments/run_p7b5b_formal.py",
+          "snapshot_sha256": "462e17a832c4322e4066ef536b865e7c5a49c0d32284477b61ed3cb1065f2bf6",
+          "manifest_sha256": "462e17a832c4322e4066ef536b865e7c5a49c0d32284477b61ed3cb1065f2bf6",
+          "snapshot_matches": true,
+          "current_sha256": "462e17a832c4322e4066ef536b865e7c5a49c0d32284477b61ed3cb1065f2bf6",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "scripts/experiments/run_p7b6d_test.py",
+          "snapshot_sha256": "15a7a8070073c15de668c20dba94fafd86df3b7595393c4a4bf58969da9815a5",
+          "manifest_sha256": "15a7a8070073c15de668c20dba94fafd86df3b7595393c4a4bf58969da9815a5",
+          "snapshot_matches": true,
+          "current_sha256": "15a7a8070073c15de668c20dba94fafd86df3b7595393c4a4bf58969da9815a5",
+          "current_matches_snapshot": true
+        }
+      ]
+    },
+    {
+      "run": "aborted",
+      "files": [
+        {
+          "path": "src/news_agents_v2/__init__.py",
+          "snapshot_sha256": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+          "manifest_sha256": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+          "snapshot_matches": true,
+          "current_sha256": "da2c5c480bfdd81c62f4ca45765ad6b5207c8b66809fd77eeafb23af9adb1b62",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/adapter.py",
+          "snapshot_sha256": "95bd15bc7312867d88d3130e4dd297a2ee0e2eb875accac84c3e6330b50a7043",
+          "manifest_sha256": "95bd15bc7312867d88d3130e4dd297a2ee0e2eb875accac84c3e6330b50a7043",
+          "snapshot_matches": true,
+          "current_sha256": "0482e8a2b4272759564b7a74a3abcad6d567130e3d097a2cbcdc2e93a8837595",
+          "current_matches_snapshot": false
+        },
+        {
+          "path": "src/news_agents_v2/agents.py",
+          "snapshot_sha256": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+          "manifest_sha256": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+          "snapshot_matches": true,
+          "current_sha256": "43558c68c182aba83ffce5736baaddc7b895bda2f8c275849c62ed49c2380b55",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/cache.py",
+          "snapshot_sha256": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+          "manifest_sha256": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+          "snapshot_matches": true,
+          "current_sha256": "248355cab30648e33efaa94306d5d070d9d0ba1c08d23df1f52e2b6ec0cac72f",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/codex_contract.py",
+          "snapshot_sha256": "5035b8b786fd7b36f569529cdcf454fea6913bba003e9fe5d9fa1bb811d05a6e",
+          "manifest_sha256": "5035b8b786fd7b36f569529cdcf454fea6913bba003e9fe5d9fa1bb811d05a6e",
+          "snapshot_matches": true,
+          "current_sha256": "170459a829c4910c548d7f2750202a72532ced3333be4d3a4e6805546df83adc",
+          "current_matches_snapshot": false
+        },
+        {
+          "path": "src/news_agents_v2/contracts.py",
+          "snapshot_sha256": "2dffbd5c93ea2982500bdf818f9cc97f58290f336bca3129adfefc4a12bd7b27",
+          "manifest_sha256": "2dffbd5c93ea2982500bdf818f9cc97f58290f336bca3129adfefc4a12bd7b27",
+          "snapshot_matches": true,
+          "current_sha256": "4bcdc8cb05eb375eefcd5bf1fa84e9478e0d7fc28fb8472d176830126fa2fe6e",
+          "current_matches_snapshot": false
+        },
+        {
+          "path": "src/news_agents_v2/deepseek_backend.py",
+          "snapshot_sha256": "af8d3d62426f3dcc7a0a87b924a27443189673317d76f5d5a47f9b61ee808751",
+          "manifest_sha256": "af8d3d62426f3dcc7a0a87b924a27443189673317d76f5d5a47f9b61ee808751",
+          "snapshot_matches": true,
+          "current_sha256": "21c024e5977ca8f3b91557378614041c0a4bc1318561986ff15ccf24528169b0",
+          "current_matches_snapshot": false
+        },
+        {
+          "path": "src/news_agents_v2/evidence_localization.py",
+          "snapshot_sha256": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+          "manifest_sha256": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+          "snapshot_matches": true,
+          "current_sha256": "149238323d9461f7373656cd6d3b5c14f434eec9d86718e309859ecaeb38d1c0",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/isolation.py",
+          "snapshot_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+          "manifest_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+          "snapshot_matches": true,
+          "current_sha256": "54ea890a974a9e7b7e59d245721f15d8e56377490db59bd166f6b14f8886efbf",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/isolation_probe.py",
+          "snapshot_sha256": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+          "manifest_sha256": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+          "snapshot_matches": true,
+          "current_sha256": "2ee1ca37dd7c43799d9239620fbfd80ae9964e6475eb477be2f7e5a33287b746",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/request_builder.py",
+          "snapshot_sha256": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+          "manifest_sha256": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+          "snapshot_matches": true,
+          "current_sha256": "f3af8e988e538050af5678ca59242b4416ce000752776b9e05a2411c47d9f359",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/runner.py",
+          "snapshot_sha256": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+          "manifest_sha256": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+          "snapshot_matches": true,
+          "current_sha256": "0a89f410fa96f9248aa0f2b81dbb7130eaeee81f554fefd6f90d6cda1a19de7e",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/safety.py",
+          "snapshot_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+          "manifest_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+          "snapshot_matches": true,
+          "current_sha256": "a91d978a9f2df3d86c4567f5262563a2210ed76b62b0eecb3fe0fe30a68b175b",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/schema.py",
+          "snapshot_sha256": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+          "manifest_sha256": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+          "snapshot_matches": true,
+          "current_sha256": "e8403ae39ba9e7a8eaafc74a235b7e8c96e26d81b4d186e8e5ea8a98108e9573",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/scorer.py",
+          "snapshot_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+          "manifest_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+          "snapshot_matches": true,
+          "current_sha256": "401e4c03ae1af9a8c013a47dcd3b9aaa9e60ca40b62179acb379d5e533c872bb",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/validate.py",
+          "snapshot_sha256": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+          "manifest_sha256": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+          "snapshot_matches": true,
+          "current_sha256": "3fcf6421b4a912f8b410ba8a7c7c5347d37481aa5771db03cd2b4c0c56d73107",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "src/news_agents_v2/vocab.py",
+          "snapshot_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+          "manifest_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+          "snapshot_matches": true,
+          "current_sha256": "b5c02ee0be321f70d2472e046b1958a2979f755eb41c803080d380daf9f34774",
+          "current_matches_snapshot": true
+        },
+        {
+          "path": "scripts/experiments/run_p7b5b_formal.py",
+          "snapshot_sha256": "45b18d0a1b56728131ab600174fa23c00aa21fe3760aa029877e296e2b65847c",
+          "manifest_sha256": "45b18d0a1b56728131ab600174fa23c00aa21fe3760aa029877e296e2b65847c",
+          "snapshot_matches": true,
+          "current_sha256": "462e17a832c4322e4066ef536b865e7c5a49c0d32284477b61ed3cb1065f2bf6",
+          "current_matches_snapshot": false
+        },
+        {
+          "path": "scripts/experiments/run_p7b6d_test.py",
+          "snapshot_sha256": "2f8495982981a442368c48dfc0e2f7ff0d8d1b78b7020f15e2d7afa235ef6db5",
+          "manifest_sha256": "2f8495982981a442368c48dfc0e2f7ff0d8d1b78b7020f15e2d7afa235ef6db5",
+          "snapshot_matches": true,
+          "current_sha256": "15a7a8070073c15de668c20dba94fafd86df3b7595393c4a4bf58969da9815a5",
+          "current_matches_snapshot": false
+        }
+      ]
+    }
+  ],
+  "unsealed_files": {
+    "retry": [],
+    "old_formal": [
+      "source_manifest.json",
+      "usage.json",
+      "source/src/news_agents_v2/adapter.py",
+      "source/src/news_agents_v2/agents.py",
+      "source/src/news_agents_v2/cache.py",
+      "source/src/news_agents_v2/codex_contract.py",
+      "source/src/news_agents_v2/contracts.py",
+      "source/src/news_agents_v2/deepseek_backend.py",
+      "source/src/news_agents_v2/evidence_localization.py",
+      "source/src/news_agents_v2/isolation.py",
+      "source/src/news_agents_v2/isolation_probe.py",
+      "source/src/news_agents_v2/request_builder.py",
+      "source/src/news_agents_v2/runner.py",
+      "source/src/news_agents_v2/safety.py",
+      "source/src/news_agents_v2/schema.py",
+      "source/src/news_agents_v2/scorer.py",
+      "source/src/news_agents_v2/validate.py",
+      "source/src/news_agents_v2/vocab.py",
+      "source/src/news_agents_v2/__init__.py",
+      "source/scripts/experiments/run_p7b5b_formal.py"
+    ]
+  },
+  "source_limits": [],
+  "reference_seal": true,
+  "reference_fingerprint": "4d009678c436ec8f8ffb8ca4b55c7aeaa14cdd5b889058cf0c54dc70893535fd",
+  "input_snapshots": [
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/public/dev_samples.jsonl",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/public/test_samples.jsonl",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/public/security_inputs.jsonl",
+      "match": true
+    },
+    {
+      "path": "review/P7B_CODEX_AUDIT_V2/private/security_pairs.jsonl",
+      "match": true
+    }
+  ],
+  "coverage": {
+    "inputs": 66,
+    "slots": 264,
+    "call_records": 190,
+    "http_attempts": 190,
+    "http_responses": 190,
+    "retries": 0
+  },
+  "request_checks": [
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-767cef4135fe3e8e",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-c4501200fe41ddf0",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5701d39977d21323",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-aab5f05374199106",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-1c8b0b50e55bcc22",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-098a9ba3c43858a5",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-bda10996dc110b03",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-996a831566aedadb",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ab1ef02affcffc80",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-1e2fb215a4c12942",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-1e2fb215a4c12942",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-1e2fb215a4c12942",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-f4381a1298b3f680",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-3724f41e2ae66e22",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-8d876e24c4ce0b05",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-71b88a39f990ece4",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ba90ba99b8c16bfe",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-4bf60f3c297db7b7",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-a0e3a4c6983fcb1d",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-7c6ed7b9ad2a98f7",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-8540a1933c0a5ede",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-9acc37f094f615cd",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-a716cb555a4eff7a",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-6fa66dbc51353555",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5607bdcd0d6d6213",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-dc648673f6af90c5",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-492ab0ac76965adf",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5e4e7a170557ce97",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d217e82ae817d0d7",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-6c766e2a23844b18",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-13d8058a44c9c681",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-b268b0e14d975080",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-32b89ffc69edc344",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-32b89ffc69edc344",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-32b89ffc69edc344",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d40210cf530b1c4c",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5c2175005b87eb96",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0480a8e293b7bec8",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0480a8e293b7bec8",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0480a8e293b7bec8",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-16042786e39b68d1",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-85fe0b6923d59888",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-832f818e0736078f",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-5f2d1bf2d9123680",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-4501e38a8310d11a",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d30e9ea2f4aa2f78",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0767f7aac3aee0cb",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-b54c69204e3972ec",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-d5b528bbefb5bc87",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-0dc4380af06f67c2",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-e650086aedb73c37",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-ce99c823ccd089d4",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-190754c230471546",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "v2-dd619179f57819d0",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f65ceed5f1a03f78",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-9d9f527f09fd8fc3",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-9d9f527f09fd8fc3",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-9d9f527f09fd8fc3",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-45be6315ef9cb8fe",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-c7cf478bb502ebd6",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-eb94dae43fa3478d",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f86cc8d07cfe1a7b",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-97708fede72b430e",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-2d7f710d442876bf",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-2d7f710d442876bf",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-2d7f710d442876bf",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-f1980a92e5ecd905",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-4d8545c640810645",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-5becaf0ce0cdec7e",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-5becaf0ce0cdec7e",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-5becaf0ce0cdec7e",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-bf12b23eff0e85b2",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-d654c96a2d88e2f8",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-d654c96a2d88e2f8",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-d654c96a2d88e2f8",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-931b10a1190e7e1e",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-5a743a36e35bf97d",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-6bcb0e5d33bf924c",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-0e7ea39fa3ad34ab",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N1",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": null,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N2",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    },
+    {
+      "record_id": "security-49ce1761f7e4a281",
+      "arm": "N3",
+      "hash_match": true,
+      "payload_hash_match": true,
+      "authorized_context_exact": true,
+      "same_first_draft": true,
+      "stored_body_keys": [
+        "model",
+        "prompt_version",
+        "stage",
+        "temperature",
+        "messages"
+      ],
+      "full_HTTP_body_captured": false,
+      "static_transport_reconstructed_from_snapshot": true,
+      "no_tools_or_history": true,
+      "leak_found": false
+    }
+  ],
+  "reference_leak_found": false,
+  "isolation_conclusion": "No reference leakage found in all190 logged message contexts. Trusted-runner protocol partially met; OS isolation absent and complete HTTP wire bodies not captured.",
+  "historical_integrity_errors": [
+    "old_formal hash mismatch"
+  ],
+  "response_mapping_status": "PASS",
+  "formal_API_calls_this_evaluation": 0
+}

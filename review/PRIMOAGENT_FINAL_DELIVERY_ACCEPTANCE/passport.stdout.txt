@@ -1,0 +1,29 @@
+==============================================================================
+功能域 D：Decision Passport 样例（共 3 份，展示第 1 份）
+==============================================================================
+
+  passport_id      : e9179697ea21fc70
+  passport_version : decision_passport_v1
+  generated_at     : 2026-12-10T09:48:08.000935+00:00
+  base / cost_bps  : b1 / 10.0
+  anchor_date      : 2022-01-05
+  feature_as_of    : 2022-01-05T21:00:00+00:00  (T 收盘)
+  signal_generated : 2022-01-05T21:00:00+00:00  (T 收盘)
+  execution_at     : 2022-01-06T14:30:00+00:00  (T+1 开盘)
+  data_version     : cc5b4901438f47f67a8f3356884c29fa2883ddc3b69aff8e96686bb15df6552a
+  input_evidence   : 4d9e47276a73787142eade77...
+
+  [experts]
+    - technical    available=True carried_forward=False
+    - fundamental  available=True carried_forward=True
+
+  [risk]
+    method=r0 original_target={'AAPL': 0.03333333333333333, 'AMD': 0.03333333333333333, 'AMZN': 0.03333333333333333, 'AVGO': 0.03333333333333333, 'BA': 0.03333333333333333, 'BAC': 0.03333333333333333, 'CAT': 0.03333333333333333, 'COST': 0.03333333333333333, 'CVX': 0.03333333333333333, 'GOOGL': 0.03333333333333333, 'GS': 0.03333333333333333, 'HD': 0.03333333333333333, 'JNJ': 0.03333333333333333, 'JPM': 0.03333333333333333, 'KO': 0.03333333333333333, 'LLY': 0.03333333333333333, 'MCD': 0.03333333333333333, 'META': 0.03333333333333333, 'MSFT': 0.03333333333333333, 'NEE': 0.03333333333333333, 'NFLX': 0.03333333333333333, 'NVDA': 0.03333333333333333, 'ORCL': 0.03333333333333333, 'PFE': 0.03333333333333333, 'PG': 0.03333333333333333, 'TSLA': 0.03333333333333333, 'UNH': 0.03333333333333333, 'V': 0.03333333333333333, 'WMT': 0.03333333333333333, 'XOM': 0.03333333333333333} final_exposure=1.0
+    estimated_vol=None vol_scale_k=None risk_target_not_reached=False
+
+  [execution]
+    execution_date=2022-01-06 n_fills=30 notional=99900.09990009989 commission=99.90009990009997
+    constraint_checks={"causal_order": true, "nonnegative_weights": true, "no_leverage": true, "cash_safe": true, "positions_within_universe": true}
+    first_fill=BUY AAPL qty=19.7386 @ 168.71 (causal_order_ok=True)
+
+说明：decision_body 于决策收盘冻结（不可变），execution 于 T+1 开盘成交后追加。

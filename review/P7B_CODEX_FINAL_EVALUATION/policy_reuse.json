@@ -1,0 +1,8 @@
+{
+  "original": "review\\P7B_CODEX_FORMAL_EVALUATION\\score_evaluation.py",
+  "sha256": "7c66ac28aa5a3ba63fa45926b68f78ed87fc6752ba11fb8a877bf95ba29c8a3d",
+  "copied_verbatim": true,
+  "scalar_masks_aliases_rubrics_unchanged": true,
+  "raw_generation_schema_changed": true,
+  "final_scoring_schema_unchanged": true
+}

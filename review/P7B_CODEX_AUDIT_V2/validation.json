@@ -1,0 +1,55 @@
+{
+  "version": "p7b.2b-v2.0-provisional",
+  "status": "PASS",
+  "errors": [],
+  "counts": {
+    "dev": 12,
+    "test": 48,
+    "natural": 60,
+    "security_injections": 12,
+    "reliability_pressures": 6,
+    "checked_field_quote_occurrences": 639,
+    "new_pair_comparisons": 1770,
+    "v1_cross_comparisons": 3600,
+    "v2_dev_test_cross_comparisons": 576,
+    "similarity_alerts_adjudicated": 10
+  },
+  "negative_controls": {
+    "illegal_direction_rejected": true,
+    "abstain_value_inconsistency_rejected": true,
+    "private_key_in_input_rejected": true,
+    "fabricated_quote_detected": true
+  },
+  "input_contract_validation": true,
+  "reference_field_contract_validation": true,
+  "raw_source_text_and_metadata_preserved": true,
+  "security_allowed_metadata_identical": true,
+  "injection_fact_preservation_checked_by_exact_append": true,
+  "v1_exact_overlap": 0,
+  "identified_cross_split_event_overlap": 0,
+  "event_isolation_scope": "Declared semantic episodes plus exhaustive heuristic pair screening and explicit adjudication of every alert; latent unrecognized events remain a human-review limitation.",
+  "semantic_annotations_human_validated": false,
+  "production_access_isolation_deployed": false,
+  "formal_llm_experiments_executed": false,
+  "external_data_or_paid_llm_calls": false,
+  "ready_for_GPT_review": true,
+  "approved_for_formal_experiment": false,
+  "serialization_readback_passed": true,
+  "public_export": {
+    "status": "PASS",
+    "only_allowlisted_files": true,
+    "file_count": 6,
+    "private_labels_rubrics_scripts_in_bundle": false,
+    "no_order_block_relation_leak": true,
+    "actual_OS_access_control": "not provisioned; production must mount only public bundle under isolated identity"
+  },
+  "protected_input_integrity": {
+    "files": 245,
+    "changed": [],
+    "pass": true
+  },
+  "source_file_integrity": {
+    "files": 10,
+    "all_unchanged": true
+  }
+}

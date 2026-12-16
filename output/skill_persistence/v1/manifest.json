@@ -1,0 +1,25 @@
+{
+  "experiment": "p4a_skill_persistence",
+  "version": "v1",
+  "generated_at": "2026-12-09T16:14:47.706125+00:00",
+  "inputs": {
+    "aligned_evaluation": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\output\\aligned_evaluation\\v1\\aligned_evaluation.parquet",
+    "aligned_evaluation_sha256": "f94d28b3e0e267426afe25f00e0097dccf7335859698d798bdebf5186e471377",
+    "aligned_pairs": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\output\\aligned_evaluation\\v1\\aligned_pairs.parquet",
+    "aligned_pairs_sha256": "a6e9652b7bd5778be6562c7a55a733f8b4f968e62a0c4d24bc224033453138c1",
+    "dynamic_weights": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\output\\dynamic_weights\\v1\\dynamic_weights.parquet",
+    "dynamic_weights_sha256": "3ac4cc40a30a837beb7b7c7a2fb298a52a177992f24bd97efe5eba5b76b8dcc4",
+    "regime_history": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\output\\regime_history\\v1\\regime_history.csv",
+    "regime_history_sha256": "bf245475a6465fe48f63059ce61fe9278468639dff4c0b8d6bbda7f86e4a0a58"
+  },
+  "outputs": [
+    "protocol.json",
+    "anchor_predictions.csv",
+    "summary_metrics.csv",
+    "increment_vs_S0.csv",
+    "fold_metrics.csv",
+    "coverage_statistics.csv",
+    "validation.json",
+    "manifest.json"
+  ]
+}

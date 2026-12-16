@@ -5,6 +5,7 @@ import pandas as pd
 from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Dict, Any, Optional, List
+from ..config.paths import TIINGO_CACHE_DIR
 from .utils import ToolResult
 
 TIINGO_BASE_URL = "https://api.tiingo.com"
@@ -12,8 +13,8 @@ TIINGO_DAILY_PRICES_ENDPOINT = "/tiingo/daily/{ticker}/prices"
 TIINGO_METADATA_ENDPOINT = "/tiingo/daily/{ticker}"
 
 # Disk cache for historical OHLCV data (immutable, fetched once, reused forever)
-OHLCV_CACHE_DIR = Path("./output/cache/tiingo")
-OHLCV_CACHE_FETCH_YEARS = 5  # Fetch this many years on first call to maximize cache coverage
+OHLCV_CACHE_DIR = TIINGO_CACHE_DIR
+OHLCV_CACHE_FETCH_YEARS = 10  # Fetch this many years on first call to maximize cache coverage
 
 
 def _get_ohlcv_cache_path(symbol: str) -> Path:
@@ -122,12 +123,17 @@ async def get_market_data(symbol: str, analysis_date: Optional[str] = None, peri
         # --- API fetch (only when cache misses or needs newer data) ---
         if not cache_hit:
             # Fetch wide range on first call to maximize future cache coverage
+            window_start = end_date - timedelta(days=OHLCV_CACHE_FETCH_YEARS * 365)
             if cached_df is None:
-                fetch_start = end_date - timedelta(days=OHLCV_CACHE_FETCH_YEARS * 365)
+                fetch_start = window_start
             else:
-                # Only fetch data newer than what's cached
+                # Backfill history if the cache doesn't cover the fetch-years
+                # window (e.g. the constant was raised after an earlier fetch)
+                cache_min = cached_df.index.min().date()
                 cache_max = cached_df.index.max().date()
                 fetch_start = cache_max + timedelta(days=1)
+                if cache_min > window_start:
+                    fetch_start = min(fetch_start, window_start)
                 # But also ensure we cover the desired period
                 if desired_start < fetch_start:
                     fetch_start = desired_start
@@ -154,6 +160,10 @@ async def get_market_data(symbol: str, analysis_date: Optional[str] = None, peri
             new_df = pd.DataFrame(data)
             if not new_df.empty:
                 new_df["date"] = pd.to_datetime(new_df["date"])
+                if new_df["date"].dt.tz is not None:
+                    # Tiingo returns "2026-09-11T00:00:00.000Z"; normalize to
+                    # naive dates so concat with the (naive) disk cache works
+                    new_df["date"] = new_df["date"].dt.tz_localize(None)
                 new_df.set_index("date", inplace=True)
                 new_df.sort_index(inplace=True)
 

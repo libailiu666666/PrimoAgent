@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P7B v2 inference payload (no answers)",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "target_ticker",
+    "title",
+    "summary",
+    "content",
+    "source",
+    "provider",
+    "published_at",
+    "available_at",
+    "quarter",
+    "speaker",
+    "speaker_title",
+    "source_issuer"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "pattern": "^v2-[0-9a-f]{16}$"
+    },
+    "target_ticker": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "available_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quarter": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "speaker": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "speaker_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_issuer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

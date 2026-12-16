@@ -1,0 +1,44 @@
+{
+  "built_at": "2026-12-11T10:05:55.564973+00:00",
+  "n_samples": 12,
+  "n_llm_calls": 30,
+  "n_calls_attempted": 32,
+  "n_outputs": 48,
+  "budget_cap_usd": 0.25,
+  "spent_usd": 0.0578982,
+  "actual_cost_usd": 0.02089588,
+  "input_tokens": 53849,
+  "output_tokens": 10662,
+  "cached_input_tokens": 27392,
+  "models_seen": [
+    "deepseek-flash"
+  ],
+  "calls_by_stage": {
+    "first_pass": 10,
+    "self_review": 10,
+    "independent_audit": 10
+  },
+  "compliance": {
+    "N0": {
+      "compliant": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "N1": {
+      "compliant": 10,
+      "total": 12,
+      "rate": 0.8333
+    },
+    "N2": {
+      "compliant": 10,
+      "total": 12,
+      "rate": 0.8333
+    },
+    "N3": {
+      "compliant": 10,
+      "total": 12,
+      "rate": 0.8333
+    }
+  },
+  "price_note": "spent_usd \u6309\u4fdd\u5b88\u5b88\u536b COST_PER_1M_INPUT=0.60 / OUTPUT=2.40 \u8bb0\u8d26\uff1bactual_cost_usd \u6309\u5b98\u65b9\u9ad8\u5cf0\u4ef7 INPUT_MISS=0.30 / INPUT_HIT=0.006 / OUTPUT=1.20 \u5355\u72ec\u8bb0\u5f55\u3002"
+}

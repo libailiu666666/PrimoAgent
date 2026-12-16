@@ -1,0 +1,5 @@
+{"actor": "Codex", "actual_access": "prior private references, 60 original inputs, 18 safety pairs, new frozen references and engineering report/source for requested integrity check", "already_answer_aware": true, "formal_model_calls": 0}
+{"actor": "GPT", "adjudication_source": "current user explicitly transmits completed nine choices and acceptance scope", "signature_authenticated": false, "individual_decision_records_applied": 9}
+{"actor": "human", "review_performed": false, "signatures": []}
+{"actor": "Claude", "new_delivery_permitted": "generic frozen contract/vocabulary/version package only", "private_answers_delivered_by_this_task": false, "other_session_file_access_audited": false}
+{"actor": "evaluated_models", "calls_by_this_task": 0, "outputs_seen_by_this_task": 0}

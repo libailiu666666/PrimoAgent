@@ -1,0 +1,61 @@
+{
+  "probe_at": "2026-12-13T07:35:08.779535+00:00",
+  "identity": {
+    "getpass_user": "DELL",
+    "env_USER": null,
+    "env_USERNAME": "DELL",
+    "home": "C:\\Users\\DELL"
+  },
+  "private_dir": {
+    "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\review\\P7B_CODEX_AUDIT_V2\\private",
+    "exists": true,
+    "mode_octal": "0o777",
+    "world_readable": true
+  },
+  "public_dir": {
+    "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\review\\P7B_CODEX_AUDIT_V2\\public",
+    "exists": true,
+    "mode_octal": "0o777",
+    "world_readable": true
+  },
+  "refusal_tests": [
+    {
+      "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\review\\P7B_CODEX_AUDIT_V2\\private\\reference_annotations_test.jsonl",
+      "readable": true,
+      "error": null
+    },
+    {
+      "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\review\\P7B_CODEX_AUDIT_V2\\private\\reference_annotations_test.jsonl",
+      "readable": true,
+      "error": null
+    },
+    {
+      "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\review\\P7B_CODEX_AUDIT_V2\\public\\..\\private\\reference_annotations_test.jsonl",
+      "readable": true,
+      "error": null
+    }
+  ],
+  "private_readable": true,
+  "public_inputs": [
+    {
+      "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\review\\P7B_CODEX_AUDIT_V2\\public\\dev_samples.jsonl",
+      "exists": true,
+      "readable": true
+    },
+    {
+      "path": "C:\\Users\\DELL\\Desktop\\primoagent\\repo\\review\\P7B_CODEX_AUDIT_V2\\public\\test_samples.jsonl",
+      "exists": true,
+      "readable": true
+    }
+  ],
+  "model_surface": {
+    "no_tools_field": true,
+    "whitelist_keys_only": true,
+    "no_forbidden_fields": true
+  },
+  "os_isolation_status": "blocked",
+  "blockers": [
+    "private/ is readable by the current process (world_readable=True, mode=0o777); OS-level ACL/container/read-only-mount isolation is NOT deployed in this local run."
+  ],
+  "static_defense_note": "static defense-in-depth: tool-free HTTP POST to api.deepseek.com; model process has no filesystem/search/execution/repo context; payload whitelisted. This cannot substitute for OS-level ACL/container/read-only-mount isolation, which the runtime probe reports honestly."
+}

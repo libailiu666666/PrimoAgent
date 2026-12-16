@@ -1,0 +1,17 @@
+{
+  "n_test_anchors": 234,
+  "n_test_anchors_per_fold": {
+    "0": 50,
+    "1": 50,
+    "2": 51,
+    "3": 50,
+    "4": 33
+  },
+  "maturity_ok": true,
+  "min_sample_120_respected": true,
+  "n_120_below_min": 0,
+  "n_504_below_min": 0,
+  "s4_unstable": 0,
+  "target_ties": 0,
+  "fold_mapping_ok": true
+}

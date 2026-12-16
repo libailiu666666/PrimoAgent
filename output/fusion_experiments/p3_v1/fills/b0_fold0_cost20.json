@@ -1,0 +1,16 @@
+[
+  {
+    "symbol": "SPY",
+    "trade_date": "2022-01-03",
+    "execution_date": "2022-01-04",
+    "feature_as_of": "2022-01-03T21:00:00+00:00",
+    "signal_generated_at": "2022-01-03T21:00:00+00:00",
+    "execution_at": "2022-01-04T14:30:00+00:00",
+    "direction": "BUY",
+    "qty": 221.7750967570134,
+    "fill_price": 450.9072545217483,
+    "notional": 100000.0,
+    "commission": 200.0,
+    "slippage": 0.0
+  }
+]

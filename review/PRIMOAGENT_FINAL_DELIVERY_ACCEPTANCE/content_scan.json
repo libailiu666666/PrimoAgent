@@ -1,0 +1,333 @@
+{
+  "scanned_text_or_docx_files": 350,
+  "credential_candidates": [
+    {
+      "file": ".env.example",
+      "line": 1,
+      "type": "named_credential",
+      "length": 16,
+      "sha256": "589a4ba26cae22e07b02e5398c826d9594e5c8bf36fbe037cff6d0ad970c311c"
+    },
+    {
+      "file": ".env.example",
+      "line": 3,
+      "type": "named_credential",
+      "length": 16,
+      "sha256": "64358c3ad10b8b5c6c38bbff3b55229eb55be316d72d7e8be87342cde09ca14d"
+    },
+    {
+      "file": ".env.example",
+      "line": 6,
+      "type": "named_credential",
+      "length": 18,
+      "sha256": "2fb9e67c57ce7260dee8cfa8a7b0231bbdb3421155eeae1b3a149ffb25480ebd"
+    },
+    {
+      "file": "src/agents/news_intelligence_agent.py",
+      "line": 54,
+      "type": "named_credential",
+      "length": 18,
+      "sha256": "bcb4b9fb8562b585af59d39be3751cba605bb61ca6bbb5ebdd3218606bd16eeb"
+    },
+    {
+      "file": "src/agents/news_intelligence_agent.py",
+      "line": 122,
+      "type": "named_credential",
+      "length": 18,
+      "sha256": "bcb4b9fb8562b585af59d39be3751cba605bb61ca6bbb5ebdd3218606bd16eeb"
+    },
+    {
+      "file": "src/agents/news_intelligence_agent.py",
+      "line": 258,
+      "type": "named_credential",
+      "length": 18,
+      "sha256": "bcb4b9fb8562b585af59d39be3751cba605bb61ca6bbb5ebdd3218606bd16eeb"
+    },
+    {
+      "file": "src/agents/portfolio_manager_agent.py",
+      "line": 105,
+      "type": "named_credential",
+      "length": 18,
+      "sha256": "bcb4b9fb8562b585af59d39be3751cba605bb61ca6bbb5ebdd3218606bd16eeb"
+    },
+    {
+      "file": "src/tools/tiingo_tool.py",
+      "line": 61,
+      "type": "named_credential",
+      "length": 19,
+      "sha256": "1d37f0fb0e764cdcc0394ee5a8b5b99a07b127043f41574d2334cd9aeec1025a"
+    }
+  ],
+  "windows_user_path_count": 36,
+  "windows_user_path_files": 27,
+  "windows_user_paths": [
+    {
+      "file": "docs/data/ACQUISITION_COMPLETION_AUDIT.md",
+      "line": 34
+    },
+    {
+      "file": "docs/data/ALPHA_VANTAGE_VALIDATION.md",
+      "line": 49
+    },
+    {
+      "file": "docs/data/DATA_INVENTORY.md",
+      "line": 4
+    },
+    {
+      "file": "docs/PROJECT_STRUCTURE.md",
+      "line": 7
+    },
+    {
+      "file": "docs/status/PrimoAgent_项目现状与后续讨论_2026-12-09.md",
+      "line": 4
+    },
+    {
+      "file": "docs/status/PrimoAgent_项目现状与后续讨论_2026-12-09.md",
+      "line": 345
+    },
+    {
+      "file": "docs/status/PrimoAgent_项目现状与后续讨论_2026-12-09.md",
+      "line": 352
+    },
+    {
+      "file": "frozen_artifacts/experts/manifest.json",
+      "line": 5
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 7
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 10
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 16
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 23
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 28
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 33
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 41
+    },
+    {
+      "file": "frozen_artifacts/news_agent_evaluation/p7b6d_test_retry1/isolation_evidence.json",
+      "line": 46
+    },
+    {
+      "file": "manifest.json",
+      "line": 5
+    },
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 5
+    },
+    {
+      "file": "reports/PRIMOAGENT_P0_RESTART_AND_FUSION_AUDIT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P1_FUSION_PROTOCOL.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P2_DYNAMIC_WEIGHT_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P3_1_MECHANISM_DIAGNOSTICS.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P3_FUSION_EXPERIMENT_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P4A_SKILL_PERSISTENCE_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P5A_RISK_OPTIMIZER_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P6_SYSTEM_INTEGRATION_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7A_NEWS_LLM_FEASIBILITY_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_2A_FRAMEWORK_REPAIR_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_3A_FINAL_INTEGRATION_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_4_EXECUTION_READINESS_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5A_DEV_PILOT_REPORT.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5B_FORMAL_EXPERIMENT_REPORT.md",
+      "line": 118
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6A_AUDIT_LOOP_REPAIR_REPORT.md",
+      "line": 144
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_LLM_AGENT_PROTOCOL.md",
+      "line": 4
+    },
+    {
+      "file": "reports/PRIMOAGENT_RESEARCH_RESULTS_SUMMARY.md",
+      "line": 4
+    },
+    {
+      "file": "reports/TWO_MONTH_CODEX_CLAUDE_ROADMAP.md",
+      "line": 98
+    }
+  ],
+  "private_report_markers": [
+    {
+      "file": "reports/PRIMOAGENT_FINAL_DELIVERY_READINESS.md",
+      "line": 231,
+      "text": "# 私有参考答案 / 评分（绝不交付，不读不打包）"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_5C_INDEPENDENT_EVALUATION_REPORT.md",
+      "line": 1,
+      "text": "# PrimoAgent P7B.5C — 正式LLM实验独立审计与评分（私有评估报告）"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6E_FINAL_INDEPENDENT_EVALUATION_REPORT.md",
+      "line": 1,
+      "text": "# PrimoAgent P7B.6E — 最终独立审计与研究评分（私有）"
+    },
+    {
+      "file": "reports/PRIMOAGENT_P7B_6E_FINAL_INDEPENDENT_EVALUATION_REPORT.md",
+      "line": 274,
+      "text": "科研实验阶段正式结束。保留负向与正向证据，以真实完成能力和失败边界进入系统集成、结题报告及答辩交付；不提出或执行新实验/算法优化。仅公开PUBLIC_RESEARCH_SUMMARY聚合摘要，完整报告与逐条评分仍私有。"
+    }
+  ],
+  "forbidden_names": [],
+  "docx_scans": [
+    {
+      "file": "docs/status/PrimoAgent_大创项目发展方向建议_对话整理.docx",
+      "inner_xml_scanned": true,
+      "characters": 116975
+    },
+    {
+      "file": "docs/status/PrimoAgent_项目梳理与后续发展建议.docx",
+      "inner_xml_scanned": true,
+      "characters": 113483
+    }
+  ],
+  "possible_stale_claims": [
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 8,
+      "text": "| LLM 新闻理解实验（Track B / P7B） | `src/news/` `src/news_evidence/` `src/news_agents/` `src/news_agents_v2/` | 独立实验轨道 | 四臂 N0/N1/N2/N3，Codex 五字段契约，严格主指标 0/48 |"
+    },
+    {
+      "file": "docs/BACKGROUND.md",
+      "line": 19,
+      "text": "| LLM 融合多源异构信息 | 旧原型 LLM 决策 + P7B LLM 新闻理解四臂 | 保留；LLM 严格主指标 0/48（负结果） |"
+    },
+    {
+      "file": "docs/DEMO.md",
+      "line": 23,
+      "text": "5. **负结果与限制**（~1 分钟）：如实展示 LLM 四臂 0/48、动态权重无增量、OS 隔离未部署，说明「正负结果同等报告、不夸大」。"
+    },
+    {
+      "file": "docs/FEATURES.md",
+      "line": 12,
+      "text": "| LLM 新闻四臂实验 | `python scripts/experiments/run_p7b5b_formal.py` | 需密钥+付费+授权 | 严格主指标 0/48 |"
+    },
+    {
+      "file": "docs/FEATURES.md",
+      "line": 30,
+      "text": "冻结正负结果同等报告：确定性主线描述性结果 + 已核验负向结果（动态权重无增量、专家无 alpha）+ LLM 严格主指标 0/48 + 方法学限制。"
+    },
+    {
+      "file": "docs/LIMITATIONS.md",
+      "line": 5,
+      "text": "1. **严格主指标 0/48**：LLM 新闻理解四臂在 48 自然样本上的政策正确完成率，N0/N1/N2/N3 均未通过真实模型验证；修复后框架未重跑正式实验（修复后仅 486 项测试通过）。"
+    },
+    {
+      "file": "docs/LIMITATIONS.md",
+      "line": 6,
+      "text": "2. **N0 严格 0/48 解读限制**：受缺失字段元数据影响，值政策诊断为 3/48，不能把严格零分完全解释为语义能力；引用存在 ≠ 结论受支持。"
+    },
+    {
+      "file": "docs/REPRODUCTION.md",
+      "line": 44,
+      "text": "- 严格主指标 0/48（修复后框架未重跑）；P7B.6D 重跑口径见 `reports/PRIMOAGENT_P7B_6D_FAILURE_RECOVERY_REPORT.md`。"
+    },
+    {
+      "file": "docs/RESULTS.md",
+      "line": 50,
+      "text": "| N0 规则基线 | 0/48 (0.00%) | 0.4266 | 0.4932 |"
+    },
+    {
+      "file": "docs/RESULTS.md",
+      "line": 56,
+      "text": "- **N0 严格 0/48 的解读**：受缺失字段元数据影响，值政策诊断为 3/48，不能把严格零分完全解释为语义能力；确定性证据定位缓解了修复前全零地板效应，但引用存在 ≠ 结论受支持。"
+    },
+    {
+      "file": "primoagent.py",
+      "line": 10,
+      "text": "  E 研究成果                  —— 冻结正负结果（LLM 严格主指标 0/48 等，诚实呈现）"
+    },
+    {
+      "file": "README.md",
+      "line": 48,
+      "text": "| LLM 新闻理解实验（Track B / P7B） | `src/news/` `src/news_evidence/` `src/news_agents/` `src/news_agents_v2/` | 独立实验轨道，严格主指标 0/48 |"
+    },
+    {
+      "file": "README.md",
+      "line": 65,
+      "text": "| N0 规则基线 | 0/48 (0.00%) |"
+    }
+  ],
+  "largest_files": [
+    {
+      "file": "demo/data/figures/p5b_fig1_nav_10_arms_10bps.png",
+      "bytes": 188048
+    },
+    {
+      "file": "demo/data/figures/p5b_fig2_drawdown_10bps.png",
+      "bytes": 186460
+    },
+    {
+      "file": "demo/data/figures/p3_fig1_nav_8_strategies_10bps.png",
+      "bytes": 184020
+    },
+    {
+      "file": "docs/status/PrimoAgent_项目梳理与后续发展建议.docx",
+      "bytes": 167699
+    },
+    {
+      "file": "demo/data/figures/p3_fig5_w2_w3_weights_regime.png",
+      "bytes": 126014
+    }
+  ]
+}

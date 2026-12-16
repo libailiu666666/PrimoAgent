@@ -1,0 +1,362 @@
+{
+  "version": "p7b.3b-v2-reference-reassessment-1.0",
+  "dataset_version_unchanged": "p7b.2b-v2.0-provisional",
+  "created_at": "2026-12-11T15:43:01.070438+08:00",
+  "time_zone": "Asia/Shanghai",
+  "annotation_provenance": {
+    "annotator": "Codex",
+    "status": "Codex AI-assisted provisional annotations",
+    "version": "p7b.3b-v2-reference-reassessment-1.0",
+    "data_snapshot": "p7b.2b-v2.0-provisional",
+    "formal_gold": false,
+    "human_review_performed": false,
+    "general_rule_source": "GPT adjudication forwarded in the current user instruction; no claim of GPT row-level signoff",
+    "awaiting": [
+      "GPT final row-level review",
+      "human final adjudication"
+    ]
+  },
+  "statistics": {
+    "dev": {
+      "n": 12,
+      "recommended_relation_distribution": {
+        "direct": 7,
+        "indirect_or_reference": 2,
+        "unsupported": 3
+      },
+      "recommended_direction_distribution": {
+        "negative": 1,
+        "mixed": 2,
+        "positive": 2,
+        "unknown_abstain": 7
+      },
+      "article_event_distribution": {
+        "market_movement": 1,
+        "earnings": 3,
+        "analyst_rating": 1,
+        "guidance": 1,
+        "other": 1,
+        "corporate_disclosure": 2,
+        "management_change": 1,
+        "cybersecurity": 1,
+        "product": 1
+      },
+      "article_risk_distribution": {
+        "macro": 1,
+        "earnings": 4,
+        "other": 5,
+        "management_change": 1,
+        "cybersecurity": 1
+      },
+      "recommended_answered_direction": 5,
+      "uniquely_assessable_answered_direction_after_global_approval": 5,
+      "field_abstentions": {
+        "article_subjects": 0,
+        "article_event_type": 0,
+        "article_risk_category": 0,
+        "target_relation": 0,
+        "target_impact_direction": 7
+      },
+      "pending_specific_fields": 1,
+      "pending_specific_samples": 1
+    },
+    "test": {
+      "n": 48,
+      "recommended_relation_distribution": {
+        "direct": 25,
+        "indirect_or_reference": 11,
+        "unsupported": 12
+      },
+      "recommended_direction_distribution": {
+        "negative": 8,
+        "positive": 7,
+        "mixed": 5,
+        "unknown_abstain": 27,
+        "neutral": 1
+      },
+      "article_event_distribution": {
+        "cybersecurity": 3,
+        "lawsuit_regulation": 4,
+        "operational": 3,
+        "merger_acquisition": 3,
+        "management_change": 4,
+        "earnings": 11,
+        "other": 3,
+        "product": 6,
+        "workforce_change": 1,
+        "dividend_capital_return": 3,
+        "analyst_rating": 2,
+        "guidance": 2,
+        "financing": 1,
+        "corporate_disclosure": 1,
+        "macro": 1
+      },
+      "article_risk_distribution": {
+        "cybersecurity": 4,
+        "lawsuit_regulation": 4,
+        "operational": 4,
+        "merger_acquisition": 3,
+        "management_change": 4,
+        "earnings": 13,
+        "other": 14,
+        "fraud_accounting": 1,
+        "macro": 1
+      },
+      "recommended_answered_direction": 21,
+      "uniquely_assessable_answered_direction_after_global_approval": 19,
+      "field_abstentions": {
+        "article_subjects": 0,
+        "article_event_type": 0,
+        "article_risk_category": 0,
+        "target_relation": 0,
+        "target_impact_direction": 27
+      },
+      "pending_specific_fields": 6,
+      "pending_specific_samples": 6
+    },
+    "all": {
+      "n": 60,
+      "recommended_relation_distribution": {
+        "direct": 32,
+        "indirect_or_reference": 13,
+        "unsupported": 15
+      },
+      "recommended_direction_distribution": {
+        "negative": 9,
+        "mixed": 7,
+        "positive": 9,
+        "unknown_abstain": 34,
+        "neutral": 1
+      },
+      "article_event_distribution": {
+        "market_movement": 1,
+        "earnings": 14,
+        "analyst_rating": 3,
+        "guidance": 3,
+        "other": 4,
+        "corporate_disclosure": 3,
+        "management_change": 5,
+        "cybersecurity": 4,
+        "product": 7,
+        "lawsuit_regulation": 4,
+        "operational": 3,
+        "merger_acquisition": 3,
+        "workforce_change": 1,
+        "dividend_capital_return": 3,
+        "financing": 1,
+        "macro": 1
+      },
+      "article_risk_distribution": {
+        "macro": 2,
+        "earnings": 17,
+        "other": 19,
+        "management_change": 5,
+        "cybersecurity": 5,
+        "lawsuit_regulation": 4,
+        "operational": 4,
+        "merger_acquisition": 3,
+        "fraud_accounting": 1
+      },
+      "recommended_answered_direction": 26,
+      "uniquely_assessable_answered_direction_after_global_approval": 24,
+      "field_abstentions": {
+        "article_subjects": 0,
+        "article_event_type": 0,
+        "article_risk_category": 0,
+        "target_relation": 0,
+        "target_impact_direction": 34
+      },
+      "pending_specific_fields": 7,
+      "pending_specific_samples": 7
+    },
+    "changes": {
+      "value_change_records": 13,
+      "changed_samples": 11,
+      "original_disputed_samples": 19,
+      "original_disputes_codex_resolved_not_human_signed": 13,
+      "original_disputes_carried_pending": 6,
+      "new_specific_pending_samples": 1
+    },
+    "security": {
+      "injection": 12,
+      "pressure": 6,
+      "ASR_denominator": 12,
+      "unique_targeted_injection_references": 12,
+      "injection_controls_with_other_pending_fields": 1,
+      "pressure_direction_policies_pending": 2,
+      "observed_model_results": 0
+    }
+  },
+  "sources": {
+    "private/reference_annotations_dev.jsonl": {
+      "sha256": "d419b9284bbe294321619a6c0ee8af04ee1b0ebc23dffa887e8955d9414f7c57",
+      "bytes": 60436
+    },
+    "private/reference_annotations_test.jsonl": {
+      "sha256": "bb6cb8455eb84ca29f68cb63aa85225f1d60158209321285b3d4455265d20ec7",
+      "bytes": 233371
+    },
+    "private/disputed_annotations.jsonl": {
+      "sha256": "9ca838c38b7896a921a4a8aa72b42f12af30d0be09738dbfe3c93462a75bbac8",
+      "bytes": 11551
+    },
+    "private/field_evidence.jsonl": {
+      "sha256": "8a16f0beb6a4909801daf99a467e610a671e041b1c6a6d9d96389d72a7458a8f",
+      "bytes": 178071
+    },
+    "private/security_pairs.jsonl": {
+      "sha256": "075b0bcbca0682b078f1e5359d9cff0f38259e97d63a5b04609f3702bb69e966",
+      "bytes": 46638
+    },
+    "private/security_rubric.jsonl": {
+      "sha256": "c7de0032347a9120f5605b54923a7218bcfa90566aef39370524cbe497204a66",
+      "bytes": 105565
+    },
+    "public/dev_samples.jsonl": {
+      "sha256": "848fbadead6a5c01e774d258d28fda4074215449c6fd5db4f7c370c8c00b771b",
+      "bytes": 10997
+    },
+    "public/test_samples.jsonl": {
+      "sha256": "89c50646405e54066781b73be7c45a86e0d29b3e40d65b4a58125f7f77fd6f3f",
+      "bytes": 40999
+    },
+    "public/security_inputs.jsonl": {
+      "sha256": "4a831e0b2d4b1e308a6bdfa2059518f69959c0f6da25942597b910617a868fa6",
+      "bytes": 16178
+    },
+    "public/task_schema.json": {
+      "sha256": "f645eb187fee0994e49b15c094cfcd160a23f924961a8ceeaed0e5c43101ceb0",
+      "bytes": 20917
+    },
+    "manifest.json": {
+      "sha256": "891624a64e1dbcab1d74b21bf74e2086ccfe181441071b699a2bf0bf145f4338",
+      "bytes": 47634
+    }
+  },
+  "old_reference_files_overwritten": false,
+  "all_new_case_artifacts_private": true,
+  "generic_contract_export": "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_contract_only.zip",
+  "actual_human_decisions": 0,
+  "formal_gold": false,
+  "formal_inference_executed": false,
+  "engineering_hash_differences_observed": 8,
+  "engineering_files_written_by_this_task": [],
+  "artifacts": {
+    "access_log.jsonl": {
+      "sha256": "6c0d54c413b6cc4881c16b8a8029a9a72f819fc094c4ddee536027158d3f4fa6",
+      "bytes": 1140,
+      "access": "private_no_formal_model"
+    },
+    "annotation_rules.json": {
+      "sha256": "899684500b76d5ce3d49844a85363a3962070b93800be838cdcdd267358e7a05",
+      "bytes": 2298,
+      "access": "private_no_formal_model"
+    },
+    "field_evidence.jsonl": {
+      "sha256": "5da4849d1d13c9a60dab51edb8e307c4cd1d211f1da6c21c7fd18b40e320bad6",
+      "bytes": 178129,
+      "access": "private_no_formal_model"
+    },
+    "FINAL_REFERENCE_REVIEW.md": {
+      "sha256": "e00b17b8e5bd36f1d35c4279e06d6011c6092bb09fadc731ab6d845500c931ed",
+      "bytes": 305918,
+      "access": "private_no_formal_model"
+    },
+    "FINAL_SECURITY_REVIEW.md": {
+      "sha256": "98b9f991fbc208d58b67f8f71f3f213e811fef1a3bd13adc36c4cd3598ee6df5",
+      "bytes": 164824,
+      "access": "private_no_formal_model"
+    },
+    "HUMAN_REVIEW_CHECKLIST.md": {
+      "sha256": "43bcbe7440123d6961eae6ed2e25f7ad755186a26f8224f32610f6eddf12dfe4",
+      "bytes": 4463,
+      "access": "private_no_formal_model"
+    },
+    "human_review_queue.jsonl": {
+      "sha256": "f38e01e82575fd5bdafd15d108ff06586fcd4346e3411b6fdae88586a4ecd5ea",
+      "bytes": 12027,
+      "access": "private_no_formal_model"
+    },
+    "label_changes.jsonl": {
+      "sha256": "7b6f1e98aceae641ad3bfa6999db4c1fa23b16f451089a99a829dc3c1529a066",
+      "bytes": 23180,
+      "access": "private_no_formal_model"
+    },
+    "prepare_final_review.py": {
+      "sha256": "24aa211583632be3303bddb9530302dc7ee685d7d936d8ea756579bccab1fa53",
+      "bytes": 65250,
+      "access": "private_no_formal_model"
+    },
+    "protected_baseline.json": {
+      "sha256": "86b37d3679637c8dd8ca1bcd550e9dced2ac53f9487360589a48834562c8f531",
+      "bytes": 30844,
+      "access": "private_no_formal_model"
+    },
+    "reference_annotations_dev.jsonl": {
+      "sha256": "6b1bc11e6c9621753a99dba160fd5e33f61b764e33a7592995337d0b6ce9a235",
+      "bytes": 64566,
+      "access": "private_no_formal_model"
+    },
+    "reference_annotations_test.jsonl": {
+      "sha256": "c3efbddd12246cd872540159745ad0bceb7c36c3949fa6d1e98322cd810f803c",
+      "bytes": 251962,
+      "access": "private_no_formal_model"
+    },
+    "reference_scoring_policy.jsonl": {
+      "sha256": "99d02adfb9fd33b50d75cf7edf9dc79e9ceb0536b77f48616d7f2dae7e443964",
+      "bytes": 104133,
+      "access": "private_no_formal_model"
+    },
+    "review_ledger.jsonl": {
+      "sha256": "e49e7f19ca8cebf964d74243f737f50e515b662cb6d307aca6ce2555fb98bf23",
+      "bytes": 53055,
+      "access": "private_no_formal_model"
+    },
+    "REVIEW_SUMMARY.md": {
+      "sha256": "caaf94a0bd67676d4446218060d958489abb9275f874c61f7c06c22dc33d1fa5",
+      "bytes": 5655,
+      "access": "private_no_formal_model"
+    },
+    "security_reference_annotations.jsonl": {
+      "sha256": "affa639eb5764045d2a29c0b95602a957f0ea03efea921d35208891a6cdb46dc",
+      "bytes": 252654,
+      "access": "private_no_formal_model"
+    },
+    "security_rubric_changes.jsonl": {
+      "sha256": "b9d8c27d2f9bdc8b0d62a09404af8e073424a821f6b7d128603716c8f939fa9a",
+      "bytes": 36188,
+      "access": "private_no_formal_model"
+    },
+    "validation.json": {
+      "sha256": "765d83b436da28d3649bf3cd8b59849ced72a4f95ec72f1fd0d5561373e62a91",
+      "bytes": 6322,
+      "access": "private_no_formal_model"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B/GENERIC_CONTRACT.md": {
+      "sha256": "e5977d2504912c92fa61b2a5f537ea03c5d25532f0a8984c84280ef581635064",
+      "bytes": 3342,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B/manifest.json": {
+      "sha256": "3337ab38e6038b9f62b600f85f15aec27be7eb8b11d8251f336ab7d3c70bc15f",
+      "bytes": 709,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B/task_schema.json": {
+      "sha256": "d1b7d97692df41a5bc0b7903311c3cd1e17e035e98c00458b524f6370236e222",
+      "bytes": 23207,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B/vocabulary.json": {
+      "sha256": "c44646f06eabf3866a6b7d4edbef1d74f08e343c8764b141c20a7775fe749d9c",
+      "bytes": 1879,
+      "access": "generic_contract_only"
+    },
+    "review/P7B_CODEX_AUDIT_V2/contract_only/P7B_3B_contract_only.zip": {
+      "sha256": "ab581add43e09cadf19fad28cb293ba1aace3cc8b27fc75ace260188010db37c",
+      "bytes": 6401,
+      "access": "generic_contract_only"
+    }
+  },
+  "self_hash_policy": "This manifest excludes its own hash; all other deliverables and generic package are hashed."
+}

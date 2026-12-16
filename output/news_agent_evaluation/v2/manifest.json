@@ -1,0 +1,43 @@
+{
+  "version": "v2-final-integration",
+  "status": "frozen",
+  "built_at": "2026-12-11T08:30:41.410817+00:00",
+  "files": {
+    "schema.json": {
+      "sha256": "d6cdd3bc4495241aa2c8cffbbadf56270e49e26bd72a4065fc02a45e035f9609",
+      "kind": "Codex v2 typed JSON Schema (draft-2020-12)"
+    },
+    "protocol.json": {
+      "sha256": "3c72937206a23bf421f1fa8b3ee522a2290fa5f833434b84a8be45757de9f353",
+      "kind": "integrated protocol candidate"
+    },
+    "vocabulary.json": {
+      "sha256": "8e5eb80707c0f5e42b1259a85c97d101d526f56dcf3489a7bf358f9f7d82adba",
+      "kind": "unified vocabulary candidate"
+    },
+    "prompts_manifest.json": {
+      "sha256": "4bf52e690a9cd5c4b5331e667322d805bbf868e9ff3be2efd544f77f3ff936de",
+      "kind": "prompt contracts + frozen exec config"
+    }
+  },
+  "source_modules": [
+    "src/news_agents_v2/vocab.py",
+    "src/news_agents_v2/schema.py",
+    "src/news_agents_v2/contracts.py",
+    "src/news_agents_v2/validate.py",
+    "src/news_agents_v2/agents.py",
+    "src/news_agents_v2/runner.py",
+    "src/news_agents_v2/scorer.py",
+    "src/news_agents_v2/safety.py",
+    "src/news_agents_v2/isolation.py",
+    "src/news_agents_v2/codex_contract.py",
+    "src/news_agents_v2/adapter.py",
+    "src/news_agents_v2/cache.py"
+  ],
+  "not_modified": [
+    "src/news_agents/ (v1, kept frozen)",
+    "output/news_agent_evaluation/v1/",
+    "src/news_evidence/",
+    "review/P7B_CODEX_AUDIT_V2/private/ (never read)"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "passport_version": {
+    "version": "decision_passport_v1",
+    "sections": {
+      "passport_version": "schema version string",
+      "passport_id": "16-hex deterministic hash of (base, mode, fold, anchor, cost, data_version)",
+      "generated_at": "UTC timestamp the passport was issued",
+      "decision_body": "immutable decision-time record (see below)",
+      "execution": "post-hoc execution block appended after the T+1 open fill"
+    }
+  },
+  "decision_body": {
+    "base": "portfolio base id (b1/b2/b3/w0/w1/w2/w3)",
+    "cost_bps": "commission cost tier in basis points",
+    "data_time": {
+      "fold_id": "walk-forward fold index",
+      "anchor_id": "5-trading-day anchor id",
+      "anchor_date": "decision (anchor) date",
+      "feature_as_of": "T close (feature cut-off, UTC)",
+      "signal_generated_at": "T close (signal generation, UTC)",
+      "execution_at": "T+1 open (UTC), null if no next trading date",
+      "data_source": "tiingo_adjusted_ohlcv_cache",
+      "data_version": "data snapshot hash",
+      "config_hash": "experiment config hash",
+      "input_evidence_hash": "sha256 over the decision-time inputs"
+    },
+    "experts": "per-expert layer: signal_id/state_id/versions/available/carried_forward/target/evidence_ids (NA -> null)",
+    "fusion": "fusion layer (null for single-expert/equal-weight bases): expert_weights/n_global/n_regime/regime/fallback",
+    "risk": "risk layer: method, original/risk-adjusted/final targets, vol estimate, k, turnover, flags"
+  },
+  "execution": {
+    "execution_date": "T+1 fill date (null if no fills)",
+    "n_fills": "number of fills",
+    "total_commission": "sum of commissions",
+    "total_slippage": "sum of slippage",
+    "total_notional": "sum of notional",
+    "constraint_checks": "causal_order / nonnegative_weights / no_leverage / cash_safe / positions_within_universe",
+    "fills": "per-fill records (symbol, direction, qty, fill_price, notional, commission, slippage, timestamps)"
+  }
+}

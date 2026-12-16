@@ -1,0 +1,92 @@
+[
+  {
+    "file": "README.md",
+    "target": "docs/ARCHITECTURE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/RESULTS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "reports/PRIMOAGENT_P7B_6E_PUBLIC_RESEARCH_SUMMARY.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/INSTALL.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/REPRODUCTION.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/BACKGROUND.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/ARCHITECTURE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/INSTALL.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/FEATURES.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/DEMO.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/METHODOLOGY.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/RESULTS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/REPRODUCTION.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/DATA_SOURCES.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/ATTRIBUTION_AND_LICENSE.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/CONTRIBUTIONS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/LIMITATIONS.md",
+    "exists": true
+  },
+  {
+    "file": "README.md",
+    "target": "docs/ATTRIBUTION_AND_LICENSE.md",
+    "exists": true
+  }
+]

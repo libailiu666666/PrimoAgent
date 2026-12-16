@@ -1,0 +1,16 @@
+{
+  "n_has_body": 14417,
+  "summary_starts_with_http": 850,
+  "summary_has_newline": 546,
+  "summary_is_just_url_no_text": 1219,
+  "summary_is_http_and_no_text": 848,
+  "remaining_len_after_url_p50": 129.0,
+  "remaining_len_after_url_p90": 208.0,
+  "examples_url_only": [
+    "https://truthsocial.com/@realDonaldTrump/posts/115287691323395767\n",
+    "https://www.cnbc.com/2025/11/26/apple-iphone-shipments-to-beat-samsung-for-the-first-time-in-14-years.html#:~:text=Apple%20is%20set%20to%20ship,from%20Samsung%2",
+    "https://asia.nikkei.com/business/technology/apple-to-prioritize-premium-iphone-launches-in-2026-amid-memory-crunch ",
+    "https://www.bloomberg.com/news/articles/2026-01-30/apple-loses-more-ai-researchers-and-a-siri-executive-in-latest-departures",
+    "https://www.cnmc.es/prensa/cesacion-amazon-apple-20260225"
+  ]
+}

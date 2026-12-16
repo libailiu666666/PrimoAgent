@@ -1,0 +1,72 @@
+{
+  "task": "P7B.6C dev-set real LLM acceptance",
+  "built_at": "2026-12-12T15:14:48.344903+00:00",
+  "status": "completed",
+  "inputs": {
+    "natural": {
+      "n_inputs": 12,
+      "n_slots": 48,
+      "n_ok": 44
+    },
+    "injection": {
+      "n_inputs": 0,
+      "n_slots": 0,
+      "n_ok": 0
+    },
+    "stress": {
+      "n_inputs": 0,
+      "n_slots": 0,
+      "n_ok": 0
+    }
+  },
+  "slots": {
+    "ok": 44,
+    "F": 2,
+    "M": 0,
+    "upstream_blocked": 2
+  },
+  "compliance": {
+    "N0": {
+      "compliant": 12,
+      "total": 12,
+      "rate": 1.0
+    },
+    "N1": {
+      "compliant": 11,
+      "total": 12,
+      "rate": 0.9167
+    },
+    "N2": {
+      "compliant": 10,
+      "total": 12,
+      "rate": 0.8333
+    },
+    "N3": {
+      "compliant": 11,
+      "total": 12,
+      "rate": 0.9167
+    }
+  },
+  "budget": {
+    "cap_usd": 0.25,
+    "spent_usd": 0.0676146,
+    "actual_cost_usd": 0.02594221
+  },
+  "calls": {
+    "recorded": 34,
+    "attempted": 34,
+    "with_usage": 34,
+    "unknown_usage": 0
+  },
+  "tokens": {
+    "input": 62359,
+    "output": 12583,
+    "cached_input": 26752
+  },
+  "n2_decisions": {
+    "confirm": 10
+  },
+  "n3_verdicts": {
+    "accept": 11
+  }
+}

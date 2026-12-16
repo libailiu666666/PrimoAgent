@@ -1,0 +1,10 @@
+{
+  "reference_version": "p7b-v2-reference-frozen-1.0",
+  "status": "AI-assisted reference annotations, Codex-generated and GPT-adjudicated.",
+  "manifest_sha256": "035d408882b46df247068318e00ee92f1e308776c3ea6a0e4438584ea2a03a9e",
+  "reference_fingerprint": "4d009678c436ec8f8ffb8ca4b55c7aeaa14cdd5b889058cf0c54dc70893535fd",
+  "frozen_at": "2026-12-11T16:35:34.253274+08:00",
+  "human_signature": null,
+  "integrity_seal_not_a_human_signature": true,
+  "rebuild_same_version_forbidden": true
+}

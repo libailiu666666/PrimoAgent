@@ -1,0 +1,118 @@
+{
+  "experiment": "p5b_risk_experiment",
+  "version": "v1",
+  "generated_at": "2026-12-10T09:05:58.573668+00:00",
+  "config_path": "configs\\experiments\\gate2_baseline.yaml",
+  "config_hash": "ca3bad52aa2a2d88c84f370f3b9c570158865f71253ca6c13417d9cdb1f8fb4a",
+  "data_snapshot_hash": "cc5b4901438f47f67a8f3356884c29fa2883ddc3b69aff8e96686bb15df6552a",
+  "git": {
+    "commit": "0d70bdc1c54d83b857a5ed74b44d788299a22230",
+    "short": "0d70bdc",
+    "dirty": true
+  },
+  "inputs": {
+    "aligned_evaluation": "output\\aligned_evaluation\\v1",
+    "aligned_evaluation_sha256": "f94d28b3e0e267426afe25f00e0097dccf7335859698d798bdebf5186e471377",
+    "dynamic_weights": "output\\dynamic_weights\\v1",
+    "dynamic_weights_sha256": "3ac4cc40a30a837beb7b7c7a2fb298a52a177992f24bd97efe5eba5b76b8dcc4"
+  },
+  "parameters": {
+    "cost_grid_bps": [
+      0.0,
+      10.0,
+      20.0,
+      50.0
+    ],
+    "slippage_bps": 0.0,
+    "initial_capital": 100000.0,
+    "anchor_step_trading_days": 5,
+    "primary_cost_bps": 10.0,
+    "target_vol": 0.15,
+    "turnover_budget": 0.2
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_start": "2017-01-03",
+      "train_end": "2020-12-31",
+      "calibration_start": "2021-01-04",
+      "calibration_end": "2021-12-31",
+      "test_start": "2022-01-03",
+      "test_end": "2022-12-30",
+      "is_partial_test": false
+    },
+    {
+      "fold": 1,
+      "train_start": "2017-01-03",
+      "train_end": "2021-12-31",
+      "calibration_start": "2022-01-03",
+      "calibration_end": "2022-12-30",
+      "test_start": "2023-01-03",
+      "test_end": "2023-12-29",
+      "is_partial_test": false
+    },
+    {
+      "fold": 2,
+      "train_start": "2017-01-03",
+      "train_end": "2022-12-30",
+      "calibration_start": "2023-01-03",
+      "calibration_end": "2023-12-29",
+      "test_start": "2024-01-02",
+      "test_end": "2024-12-31",
+      "is_partial_test": false
+    },
+    {
+      "fold": 3,
+      "train_start": "2017-01-03",
+      "train_end": "2023-12-29",
+      "calibration_start": "2024-01-02",
+      "calibration_end": "2024-12-31",
+      "test_start": "2025-01-02",
+      "test_end": "2025-12-31",
+      "is_partial_test": false
+    },
+    {
+      "fold": 4,
+      "train_start": "2017-01-03",
+      "train_end": "2024-12-31",
+      "calibration_start": "2025-01-02",
+      "calibration_end": "2025-12-31",
+      "test_start": "2026-01-02",
+      "test_end": "2026-09-11",
+      "is_partial_test": true
+    }
+  ],
+  "r0_gate": {
+    "checked": 40,
+    "failures": 0,
+    "ok": true
+  },
+  "validation": {
+    "n_fills": 245268,
+    "causal_invariant_fills_ok": 245268,
+    "causal_invariant_fills_violations": 0,
+    "risk_decisions": 9360,
+    "leverage_violations": 0,
+    "negative_weight_violations": 0,
+    "r0_gate": {
+      "checked": 40,
+      "failures": 0,
+      "ok": true
+    },
+    "n_folds": 5,
+    "n_strategies": 10
+  },
+  "outputs": [
+    "results.csv",
+    "fold_results.csv",
+    "comparison_results.csv",
+    "risk_diagnostics.csv",
+    "equity/",
+    "fills/",
+    "decision_logs/",
+    "figures/",
+    "protocol.json",
+    "validation.json",
+    "manifest.json"
+  ]
+}

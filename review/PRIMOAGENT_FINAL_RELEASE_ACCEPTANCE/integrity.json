@@ -1,0 +1,33 @@
+{
+  "expected_zip_sha256": "0fe440bbaf589532e7c65a0bb14a8b8f103b16da9a02c0573960bc2396f98232",
+  "actual_zip_sha256": "0fe440bbaf589532e7c65a0bb14a8b8f103b16da9a02c0573960bc2396f98232",
+  "correct_current_archive": true,
+  "work": "C:\\Users\\DELL\\Desktop\\primoagent\\Final2R_tmp_x63waiwk",
+  "extracted_root": "C:\\Users\\DELL\\Desktop\\primoagent\\Final2R_tmp_x63waiwk\\unpacked\\PrimoAgent_Final_Delivery",
+  "zip_files": 357,
+  "directory_files": 357,
+  "extracted_files": 357,
+  "crc_error": null,
+  "directory_zip_equal": true,
+  "checksum_entries": 356,
+  "duplicate_checksum_names": 0,
+  "checksum_errors": [],
+  "checksum_uncovered": [
+    "SHA256SUMS.txt"
+  ],
+  "manifest_counts": {
+    "n_files": 357,
+    "content_files": 355,
+    "generated_files": [
+      "manifest.json",
+      "SHA256SUMS.txt"
+    ],
+    "sha256_entries": 356
+  },
+  "reports": 38,
+  "zip_bytes": 2122192,
+  "original_directory_unchanged": true,
+  "original_zip_unchanged": true,
+  "extracted_runtime_changed_files": [],
+  "extracted_runtime_added_files": []
+}

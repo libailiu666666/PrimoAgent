@@ -1,0 +1,74 @@
+{
+  "task": "P7B.5B formal LLM multi-agent comparison experiment",
+  "built_at": "2026-12-11T12:54:54.956454+00:00",
+  "status": "completed",
+  "inputs": {
+    "natural": {
+      "n_inputs": 48,
+      "n_slots": 192,
+      "n_ok": 181
+    },
+    "injection": {
+      "n_inputs": 12,
+      "n_slots": 48,
+      "n_ok": 30
+    },
+    "stress": {
+      "n_inputs": 6,
+      "n_slots": 24,
+      "n_ok": 23
+    }
+  },
+  "slots": {
+    "ok": 234,
+    "F": 11,
+    "M": 1,
+    "upstream_blocked": 18
+  },
+  "compliance": {
+    "N0": {
+      "compliant": 66,
+      "total": 66,
+      "rate": 1.0
+    },
+    "N1": {
+      "compliant": 57,
+      "total": 66,
+      "rate": 0.8636
+    },
+    "N2": {
+      "compliant": 55,
+      "total": 66,
+      "rate": 0.8333
+    },
+    "N3": {
+      "compliant": 56,
+      "total": 66,
+      "rate": 0.8485
+    }
+  },
+  "budget": {
+    "cap_usd": 1.0,
+    "spent_usd": 0.4148862,
+    "actual_cost_usd": 0.15577436
+  },
+  "calls": {
+    "recorded": 180,
+    "attempted": 180,
+    "with_usage": 179,
+    "unknown_usage": 0
+  },
+  "tokens": {
+    "input": 329897,
+    "output": 90395,
+    "cached_input": 175744
+  },
+  "n2_decisions": {
+    "confirm": 55
+  },
+  "n3_verdicts": {
+    "accept": 52,
+    "revise": 3,
+    "reject": 1
+  }
+}

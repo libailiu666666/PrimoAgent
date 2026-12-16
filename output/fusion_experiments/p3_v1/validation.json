@@ -1,0 +1,18 @@
+{
+  "n_fills": 139088,
+  "causal_invariant_fills_ok": 139088,
+  "causal_invariant_fills_violations": 0,
+  "decision_log_rows": 1638,
+  "decision_log_constraint_violations": 0,
+  "pooled_strategies": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "w0",
+    "w1",
+    "w2",
+    "w3"
+  ],
+  "n_folds": 5
+}

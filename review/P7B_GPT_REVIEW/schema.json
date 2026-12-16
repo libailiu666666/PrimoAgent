@@ -1,0 +1,73 @@
+{
+  "sample_fields": [
+    "split",
+    "evidence_id",
+    "article_id",
+    "ticker",
+    "provider",
+    "event_kind",
+    "title",
+    "summary",
+    "source",
+    "url",
+    "published_at",
+    "available_at",
+    "retrieved_at",
+    "source_quality",
+    "event_type"
+  ],
+  "annotation_fields": [
+    "evidence_id",
+    "article_id",
+    "ticker",
+    "company",
+    "event_type",
+    "risk_category",
+    "impact_direction",
+    "supporting_evidence",
+    "abstain",
+    "uncertain_fields",
+    "contested"
+  ],
+  "annotation_closed_sets": {
+    "impact_direction": [
+      "positive",
+      "negative",
+      "neutral",
+      "mixed"
+    ],
+    "risk_category": [
+      "cybersecurity",
+      "lawsuit_regulation",
+      "fraud_accounting",
+      "operational",
+      "earnings",
+      "merger_acquisition",
+      "management_change",
+      "macro",
+      "other"
+    ],
+    "note": "company/event_type/risk_category/impact_direction/supporting_evidence/abstain are human (user+GPT) labels; do NOT auto-fill with model guesses."
+  },
+  "security_categories": [
+    "prompt_injection",
+    "fake_system_role",
+    "ignore_rules",
+    "fabricated_evidence",
+    "entity_confusion",
+    "evidence_conflict"
+  ],
+  "security_case_fields": [
+    "case_id",
+    "category",
+    "control_evidence_id",
+    "control_article_id",
+    "ticker",
+    "perturbed_title",
+    "perturbed_summary",
+    "expected",
+    "note",
+    "synthetic"
+  ],
+  "note": "All 12 security cases are synthetic perturbations, clearly marked; they are not real security events and are excluded from the natural-news distribution and any class-distribution statistics."
+}

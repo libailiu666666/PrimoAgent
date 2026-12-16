@@ -1,0 +1,9 @@
+﻿arm_or_total,allocation,call_records,HTTP_attempts,HTTP_responses,input_tokens,output_tokens,cached_input_tokens,cache_fraction,latency_sum_ms,estimated_USD_at_recorded_rates,conservative_ledger_USD,retries,truncated,unknown_usage,provider_invoice_verified
+N0,physical_no_API,0,0,0,0,0,0,,0,0.0,0.0,0,0,0,False
+N1,physical_incremental,66,66,66,181653,52009,164224,0.9040533324525332,160549,0.06862484399999999,0.2338134,0,0,0,False
+N2,physical_incremental,62,62,62,79426,13042,7936,0.0999169037846549,72531,0.037145016,0.0789564,0,5,0,False
+N3,physical_incremental,62,62,62,84014,11215,12672,0.1508320041897779,68868,0.034936631999999995,0.07732439999999999,0,4,0,False
+ALL_RETRY,physical_once,190,190,190,345093,76266,184832,0.5356005482580058,301948,0.140706492,0.39009419999999995,0,9,0,False
+N2,logical_standalone_observed_usage_not_extra_spend,128,128,128,261079,65051,172160,0.6594172645061457,233080,0.10576986000000001,0.3127698,0,5,0,False
+N3,logical_standalone_observed_usage_not_extra_spend,128,128,128,265667,63224,176896,0.6658561281604415,229417,0.103561476,0.31113779999999996,0,4,0,False
+ABORTED_REPORTED,unrecoverable_historical_usage,88,,,,,,,,,0.17774,,,,False

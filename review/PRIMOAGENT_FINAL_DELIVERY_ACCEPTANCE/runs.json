@@ -1,0 +1,129 @@
+[
+  {
+    "label": "demo",
+    "args": [
+      "demo"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.324,
+    "dependencies": "fresh stdlib-only venv",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": "==============================================================================\nPrimoAgent 离线演示 —— 五个功能域\n==============================================================================\n\n[A] 金融数据与市场分析 —— PIT 历史数据 + 专家 + 融合（确定性，离线）\n    入口：python primoagent.py research（需完整冻结输入，详见 REPRODUCTION）\n\n[B] 多专家协作与风险管理 —— 专家 + R0/R1/R2/R3/Fixed（确定性，离线）\n    十策略 Sharpe 最佳：b1_r1=1.192，回撤 −0.1846\n    十策略累计收益最佳：b1_r0/b1_r2=+126.25%\n\n[C] 金融新闻风险感知 —— 历史回放（非实时模型推理，独立轨道）\n    严格主指标：N0 0/48 (0.00%) / N1 15/48 (31.25%) / N2 13/48 (27.08%) / N3 15/48 (31.25%)\n    N3−N2 点估计 4.17pp，McNemar p=0.5\n\n[D] 决策与证据审计 / Decision Passport —— 逐笔可追溯\n    样例 Passport 文件 1 份（完整冻结集 3510 份见 manifest）\n\n[E] 研究成果 —— 冻结正负结果（诚实呈现）\n    确定性主线：b1 等权30 +126.25% / Sharpe 1.123\n    动态权重 w1/w2/w3 相对等权无正增量；LLM 审计角色无已实现增量——均如实报告\n\n静态展示页已生成：demo/index.html（浏览器直接打开，无需服务器）\n\n静态展示页已写入：C:\\Users\\DELL\\Desktop\\primoagent\\Final2_tmp_8zdt_gyl\\unpacked\\PrimoAgent_Final_Delivery\\demo\\index.html\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "results",
+    "args": [
+      "results"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.147,
+    "dependencies": "fresh stdlib-only venv",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": "         +95.85%    0.968   -0.2227\n  w0_r0                     +65.85%    0.668   -0.2571\n  w0_r1                     +50.74%    0.653   -0.1940\n  w0_r2                     +61.90%    0.637   -0.2517\n  w0_r3                     +49.83%    0.645   -0.1890\n  w0_fixed_exposure         +50.32%    0.578   -0.2532\n\n[LLM 新闻理解四臂 — 严格主指标（政策正确完成率，48 自然样本）]\n  臂              严格正确   事件 Macro-F1   风险 Macro-F1\n  N0     0/48 (0.00%)        0.4266        0.4932\n  N1     15/48 (31.25%)        0.7633        0.7490\n  N2     13/48 (27.08%)        0.6715        0.7021\n  N3     15/48 (31.25%)        0.7633        0.7490\n\n  N3−N2 点估计 4.17pp，精确 McNemar p=0.5，95% 保守区间 [-8.37, 15.88]pp\n  结论：未确证独立审计优于自审，也不表示等效；两条差异来自自审非法修订造成的任务损失\n\n[已核验的负向/中性结果]\n  - 动态权重 w1/w2/w3 相对等权 w0 无正增量；w2 追错专家（押对率 38.9%）\n  - 短期命中率无持续性（trailing 押对率 0.472 < 0.5）\n  - w3 相对 w2 增量来源机制不可辨识（regime 信息与收缩正则化无法分离）\n  - 专家无选股 alpha（credit≈0 且略负），b1 靠低换手 + 全市场暴露领先\n  - 波动率目标 R1 以收益换风险：b1 Sharpe +0.069；w0 仅回撤改善\n\n[关键限制]\n  - 测试集已见，属事后工程修复验证；OS 权限隔离未部署，非严格隔离盲测\n  - 样本小、类别不均、部分会议时间缺失、同控制安全样本依赖\n  - token 截断（max_tokens=1000）造成 9 处 invalid_json\n  - AI 辅助裁决（GPT 裁决参考版本，无人工 Gold 认证）\n  - 确定性结果区间 2022-2026，重叠窗口非 IID，30 股池幸存者偏差，仅两专家相对差\n\n注意：以上为历史区间描述性结果，不构成未来收益承诺。\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "news",
+    "args": [
+      "news"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.175,
+    "dependencies": "fresh stdlib-only venv",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": "==============================================================================\n功能域 C：金融新闻风险感知 —— 历史回放（非实时模型推理）\n==============================================================================\n\n【历史回放标注】本域展示的是已完成的 P7B 新闻理解实验的冻结结果，\n是「对固定 66 输入样本的历史回放与独立审计」，不是对当前新闻的实时模型推理，\n也不构成对组合决策的实时融合。该轨道为独立实验轨道，未并入确定性主线。\n\n  数据集：48 自然样本 + 12 事实保持指令注入 + 6 可靠性压力 = 66 输入；四臂，固定分母。\n  四臂：N0 规则基线 / N1 单轮分析 / N2 自审 / N3 独立审计\n  严格主指标（政策正确完成率）：\n    N0: 0/48 (0.00%)\n    N1: 15/48 (31.25%)\n    N2: 13/48 (27.08%)\n    N3: 15/48 (31.25%)\n  事件16类 Macro-F1（值层）：N0 0.4266 / N1 0.7633 / N2 0.6715 / N3 0.7633\n  风险9类 Macro-F1（值层）：N0 0.4932 / N1 0.7490 / N2 0.7021 / N3 0.7490\n  修订闭环：5 次非法修订 / 0 次有效，未被真实模型行为实证\n  调用成本：190 次 HTTP 调用，估算约 $0.14071（$0.56783 为保守预算占用，非真实账单）\n\n如需重现该实验需 DeepSeek API key + 付费调用 + GPT 授权，默认交付包不执行。\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "passport",
+    "args": [
+      "passport"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.15,
+    "dependencies": "fresh stdlib-only venv",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": ": 0.03333333333333333, 'BAC': 0.03333333333333333, 'CAT': 0.03333333333333333, 'COST': 0.03333333333333333, 'CVX': 0.03333333333333333, 'GOOGL': 0.03333333333333333, 'GS': 0.03333333333333333, 'HD': 0.03333333333333333, 'JNJ': 0.03333333333333333, 'JPM': 0.03333333333333333, 'KO': 0.03333333333333333, 'LLY': 0.03333333333333333, 'MCD': 0.03333333333333333, 'META': 0.03333333333333333, 'MSFT': 0.03333333333333333, 'NEE': 0.03333333333333333, 'NFLX': 0.03333333333333333, 'NVDA': 0.03333333333333333, 'ORCL': 0.03333333333333333, 'PFE': 0.03333333333333333, 'PG': 0.03333333333333333, 'TSLA': 0.03333333333333333, 'UNH': 0.03333333333333333, 'V': 0.03333333333333333, 'WMT': 0.03333333333333333, 'XOM': 0.03333333333333333} final_exposure=1.0\n    estimated_vol=None vol_scale_k=None risk_target_not_reached=False\n\n  [execution]\n    execution_date=2022-01-06 n_fills=30 notional=99900.09990009989 commission=99.90009990009997\n    constraint_checks={\"causal_order\": true, \"nonnegative_weights\": true, \"no_leverage\": true, \"cash_safe\": true, \"positions_within_universe\": true}\n    first_fill=BUY AAPL qty=19.7386 @ 168.71 (causal_order_ok=True)\n\n说明：decision_body 于决策收盘冻结（不可变），execution 于 T+1 开盘成交后追加。\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "research",
+    "args": [
+      "research"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 0.149,
+    "dependencies": "fresh stdlib-only venv",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": "[错误] 无法加载确定性研究入口：No module named 'numpy'\n该命令需完整冻结输入（Tiingo 缓存 / aligned_evaluation / dynamic_weights /\nexpert_states / regime_history / P3·P5B decision_logs），默认交付包仅含小文件，\n请改用 `python primoagent.py demo` 查看冻结结果，或在完整仓库内重现。\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "verify",
+    "args": [
+      "verify"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.186,
+    "dependencies": "fresh stdlib-only venv",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": "交付完整性自检：\n  [OK] 统一入口: primoagent.py\n  [OK] demo 运行器: run_demo.py\n  [OK] 冻结结果: frozen_results.json\n  [OK] README: README.md\n  [OK] 源码 src/: src\n  [OK] 测试 tests/: tests\n  [OK] LICENSE: LICENSE\n  [OK] .env.example: .env.example\n  [OK] 未发现 .env / private / 逐条原始响应文件\n\n自检结果：通过\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "research_with_declared_dependencies",
+    "args": [
+      "research"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 3.939,
+    "dependencies": "explicit host site packages; not repository",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": "",
+    "stderr_tail": "tmp_8zdt_gyl\\unpacked\\PrimoAgent_Final_Delivery\\primoagent.py\", line 313, in main\n    return args.func(args)\n           ~~~~~~~~~^^^^^^\n  File \"C:\\Users\\DELL\\Desktop\\primoagent\\Final2_tmp_8zdt_gyl\\unpacked\\PrimoAgent_Final_Delivery\\primoagent.py\", line 201, in cmd_research\n    research_main()\n    ~~~~~~~~~~~~~^^\n  File \"C:\\Users\\DELL\\Desktop\\primoagent\\Final2_tmp_8zdt_gyl\\unpacked\\PrimoAgent_Final_Delivery\\scripts\\experiments\\run_research_entry.py\", line 113, in main\n    ctx = load_context()\n  File \"C:\\Users\\DELL\\Desktop\\primoagent\\Final2_tmp_8zdt_gyl\\unpacked\\PrimoAgent_Final_Delivery\\src\\research\\context.py\", line 121, in load_context\n    pd.read_parquet(evaluation_dir / \"aligned_evaluation.parquet\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\DELL\\anaconda3\\Lib\\site-packages\\pandas\\io\\parquet.py\", line 669, in read_parquet\n    return impl.read(\n           ~~~~~~~~~^\n        path,\n        ^^^^^\n    ...<6 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\DELL\\anaconda3\\Lib\\site-packages\\pandas\\io\\parquet.py\", line 258, in read\n    path_or_handle, handles, filesystem = _get_path_or_handle(\n                                          ~~~~~~~~~~~~~~~~~~~^\n        path,\n        ^^^^^\n    ...<2 lines>...\n        mode=\"rb\",\n        ^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\DELL\\anaconda3\\Lib\\site-packages\\pandas\\io\\parquet.py\", line 141, in _get_path_or_handle\n    handles = get_handle(\n        path_or_handle, mode, is_text=False, storage_options=storage_options\n    )\n  File \"C:\\Users\\DELL\\anaconda3\\Lib\\site-packages\\pandas\\io\\common.py\", line 882, in get_handle\n    handle = open(handle, ioargs.mode)\nFileNotFoundError: [Errno 2] No such file or directory: 'output\\\\aligned_evaluation\\\\v1\\\\aligned_evaluation.parquet'\n"
+  },
+  {
+    "label": "light_tests",
+    "args": [
+      "tests/test_delivery_smoke.py",
+      "-q",
+      "--import-mode=importlib",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.651,
+    "dependencies": "explicit host site packages; not repository",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": ".......                                                                  [100%]\n7 passed in 0.04s\n",
+    "stderr_tail": ""
+  },
+  {
+    "label": "documented_test_collection",
+    "args": [
+      "tests/",
+      "--collect-only",
+      "-q",
+      "--import-mode=importlib",
+      "-p",
+      "no:cacheprovider",
+      "--maxfail=1"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.865,
+    "dependencies": "explicit host site packages; not repository",
+    "api_credentials_supplied": false,
+    "events": [],
+    "stdout_tail": "ol_within_budget_no_change\ntests/risk_optimizer/test_turnover.py::test_turnover_control_keeps_nonnegative_and_bounded\ntests/risk_optimizer/test_weights.py::test_with_cash_adds_explicit_cash\ntests/risk_optimizer/test_weights.py::test_with_cash_full_investment_has_zero_cash\ntests/risk_optimizer/test_weights.py::test_with_cash_rejects_overweight\ntests/risk_optimizer/test_weights.py::test_stock_only_strips_cash\ntests/risk_optimizer/test_weights.py::test_stock_sum_ignores_cash\ntests/risk_optimizer/test_weights.py::test_validate_long_only_ok\ntests/risk_optimizer/test_weights.py::test_validate_rejects_negative\ntests/risk_optimizer/test_weights.py::test_validate_rejects_nonunit_sum\ntests/risk_optimizer/test_weights.py::test_validate_rejects_nan\ntests/test_delivery_smoke.py::test_frozen_results_present_and_correct\ntests/test_delivery_smoke.py::test_sample_passport_valid\ntests/test_delivery_smoke.py::test_replay_cases_present\ntests/test_delivery_smoke.py::test_results_csv_present\ntests/test_delivery_smoke.py::test_figures_present\ntests/test_delivery_smoke.py::test_entry_point_present\ntests/test_delivery_smoke.py::test_frozen_results_do_not_fabricate_superiority\n\n493 tests collected in 3.65s\n",
+    "stderr_tail": ""
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "name": "P5B risk-overlay core experiment",
+  "version": "v1",
+  "execution_protocol": "T close -> signal after close -> T+1 open",
+  "causal_invariant": "feature_as_of <= signal_generated_at < execution_at",
+  "rebalance": "every 5 trading days at the fixed global anchor grid",
+  "positions": "long-only, no leverage (cash-safe scale-down)",
+  "risk_overlay": {
+    "target_vol": 0.15,
+    "turnover_budget": 0.2,
+    "modes": [
+      "r0",
+      "r1",
+      "r2",
+      "r3",
+      "fixed_exposure"
+    ],
+    "fixed_exposure": "calibration-mean R1 exposure per fold (frozen)"
+  },
+  "cost_model": {
+    "commission_bps_grid": [
+      0.0,
+      10.0,
+      20.0,
+      50.0
+    ],
+    "slippage_bps": 0.0,
+    "initial_capital": 100000.0
+  },
+  "bases": [
+    "b1",
+    "w0"
+  ],
+  "anchor_step_trading_days": 5,
+  "primary_cost_bps": 10.0,
+  "fixed_budgets": {
+    "b1_fold0": 0.9929635169383622,
+    "w0_fold0": 0.9831359175875495,
+    "b1_fold1": 0.6464350435014388,
+    "w0_fold1": 0.6637662578772456,
+    "b1_fold2": 0.936054043235205,
+    "w0_fold2": 0.8994100778919735,
+    "b1_fold3": 0.9937702277522318,
+    "w0_fold3": 0.9873534870262105,
+    "b1_fold4": 0.8665770113394984,
+    "w0_fold4": 0.8715198341527508
+  }
+}
