@@ -62,10 +62,11 @@ def _prepare_news_for_member_a(news: Any) -> List[Dict[str, Any]]:
         summary = str(item.get("summary") or "")
         text = str(item.get("text") if item.get("text") is not None else (summary or item.get("content") or title))
         available_at = item.get("available_at")
-        known_at = item.get("known_at") or available_at
+        available_at_utc = item.get("available_at_utc")
+        known_at = item.get("known_at") if item.get("known_at") is not None else (available_at or available_at_utc)
         published_at = item.get("published_at")
 
-        # 保留原始全部扩展字段，同时补齐成员 A 期望的标准键
+        # 保留原始全部扩展字段与时间/精度字段，同时补齐成员 A 期望的标准键
         record = dict(item)
         record.update(
             {
@@ -80,6 +81,10 @@ def _prepare_news_for_member_a(news: Any) -> List[Dict[str, Any]]:
                 "known_at": known_at,
             }
         )
+        if "available_at_utc" in item:
+            record["available_at_utc"] = available_at_utc
+        if "time_precision" in item:
+            record["time_precision"] = item.get("time_precision")
         prepared.append(record)
     return prepared
 
@@ -180,10 +185,16 @@ def _normalize_risk_response(
         "exploratory_prediction": raw.get("exploratory_prediction"),
         "source": raw.get("source") or source_tag,
     }
-    if "known_at" in raw:
-        out["known_at"] = raw.get("known_at")
-    if "available_at" in raw:
-        out["available_at"] = raw.get("available_at")
+    # 完整保留成员 A 返回的原始时间、精度与证据来源追溯字段，禁止丢弃或覆盖
+    for time_trace_key in (
+        "known_at",
+        "available_at",
+        "available_at_utc",
+        "time_precision",
+        "evidence_sources",
+    ):
+        if time_trace_key in raw:
+            out[time_trace_key] = raw.get(time_trace_key)
     if isinstance(raw.get("input_news_timing_audit"), dict):
         out["input_news_timing_audit"] = dict(raw["input_news_timing_audit"])
 
