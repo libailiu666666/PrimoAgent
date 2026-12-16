@@ -148,9 +148,13 @@ from integration.service import (
   - **股票拆分**（`splitFactor != 1.0`）：在拆股生效日开盘前调整拆股前已有持仓股数（`shares *= splitFactor`）并同步缩放平均持仓成本（`avg_cost /= splitFactor`），先于当日开盘成交，防止虚假亏损与虚假止损。
   - **现金分红**（`divCash > 0`）：在除息日开盘前按除息持仓股数计入现金账户（`cash += shares * divCash`），并记录到 `corporate_actions`。
   - **跨拆股技术指标与传统风控**：`trading_engine/engine.py` 使用截至分析日 `T` 的局部 PIT 拆股复权窗口（仅使用 `<= T` 的已知 `splitFactor`），零未来泄露且无重复复权。
-- **正式实验资格与风险时间边界审计（`risk_audit`）**：
-  - 单日历史决策（`replay.py`）与三组对照回测（`backtest.py`）共同调用 `trading_engine/risk_validation.py::validate_risk_record`，保证元数据（`symbol/analysis_date/data_mode`）、状态冲突、双时间保守校验（`known_at` 与 `available_at` 取较晚者，当天仅日期精度不可默认收盘前已知）与实质性证据（拒绝 `[]` / `[{}]`）100% 一致。
-  - `mock` / `scenario` 无条件禁止标记为正式实验；空风险序列或稀疏未覆盖序列不获正式资格；外部测试注入（非真实运行时成员 A 核验）可用于交易测试，但不获正式科研资格。
+- **完整交易日历与决策失败容错（P0-3）**：
+  - 交易日历严格由真实 OHLCV 行情决定；若缺少执行所需真实行情，返回明确 `status="unavailable"`，绝不伪造成交或静默跨日。
+  - 若五智能体在某交易日执行失败，绝不删除该交易日：前一日待执行订单仍在该日开盘正常执行，拆股/分红/收盘估值及独立止损照常运行，当日保守暂停新开仓；失败日完整记录于 `risk_audit.pipeline_failures`、纳入覆盖率分母并取消正式实验资格。
+- **正式实验资格、输入新闻双时间与语义一致性审计（`risk_audit`）**：
+  - 单日历史决策（`replay.py`）与三组对照回测（`backtest.py`）共同调用 `trading_engine/risk_validation.py::validate_risk_record`，保证元数据（`symbol/analysis_date/data_mode`）、事件状态语义冲突（`is_ai_event=False`、`credibility.abstained=True`、`credibility.evidence_verified=False`、`relation="unrelated"` 与有效风险等级冲突均降级 `unknown`）、严格双时间保守校验（`known_at` 与 `available_at` 均存在时分别校验并取较晚者；全缺失或非标准格式如 `2025/05/28` 与同日纯日期一律拒绝）与实质性证据（拒绝 `[]` / `[{}]`）100% 一致。
+  - **调用路径来源资格**：正式科研资格严格按调用路径判定，绝不信任外部字典中的 `_runtime_audit` 或布尔参数；调用方自行传入的 `ai_risk_schedule` / `ai_risk_resolver` 统一视为外部测试来源（可用于交易逻辑测试，不得获得正式科研资格）；仅程序内部真实成员 A 调用路径（`risk_provenance="internal_member_a_runtime"`）可获正式科研资格。
+  - `mock` / `scenario` 无条件禁止标记为正式实验；空风险序列、稀疏未覆盖序列或存在决策失败日的回测均不获正式资格。
   - 输出完整 `risk_audit`：区分 `risk_coverage_rate`（已验证连续覆盖率）、`assessment_coverage_rate`（总评估覆盖率）与 `event_coverage_rate`（事件覆盖率），以及 `ai_decision_adjustments`（决策调整次数）、`executable_ai_adjustments`（具下一交易日执行机会次数）、`actual_execution_impact_count`（实际执行影响次数）、`blocked_planned_buys`、`buy_notional_reduction` 及因回测结束/止损/现金约束未执行次数。
 
 ---

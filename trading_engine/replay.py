@@ -46,6 +46,8 @@ def replay_historical_decision(
     prefer_legacy_csv: bool = False,
     provider: Optional[HistoricalDataProvider] = None,
     fusion_config: Optional[RiskFusionConfig] = None,
+    trusted_member_a_runtime: bool = False,
+    trusted_input_news_pit_ok: bool = False,
 ) -> Dict[str, Any]:
     """在真实历史数据（replay 模式）下回放五智能体交易决策并经统一风险校验后融合 AI 安全风险。"""
     sym, sym_err = validate_symbol(symbol)
@@ -111,7 +113,7 @@ def replay_historical_decision(
         "message": "AI 安全分析模块未接入或该日期无可用风险记录。",
     }
 
-    # 统一风险校验（与 backtest.py 共享完全一致的时间/状态/元数据/证据准入规则）
+    # 统一风险校验（与 backtest.py 共享完全一致的时间/状态/元数据/证据/语义与来源路径准入规则）
     feature_as_of = dp.get_feature_as_of(dt)
     validation = validate_risk_record(
         raw_risk_payload,
@@ -119,6 +121,8 @@ def replay_historical_decision(
         signal_date=dt,
         feature_as_of=feature_as_of,
         expected_data_mode="replay",
+        trusted_member_a_runtime=bool(trusted_member_a_runtime),
+        trusted_input_news_pit_ok=bool(trusted_input_news_pit_ok),
     )
 
     adopted_risk_level = validation["effective_risk_level"]

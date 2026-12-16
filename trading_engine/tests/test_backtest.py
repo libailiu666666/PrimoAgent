@@ -7,6 +7,7 @@ import pytest
 
 from trading_engine.backtest import (
     BacktestConfig,
+    _TrustedInternalRiskRunner,
     _simulate_single_strategy,
     run_three_strategy_backtest,
 )
@@ -426,8 +427,8 @@ def test_formal_experiment_eligibility_and_zero_intervention_status():
     assert res_unverified_lambda["protocol"]["is_formal_ai_safety_experiment"] is False
     assert res_unverified_lambda["risk_audit"]["research_conclusion_status"] == "not_formal_experiment"
 
-    # 3. 具备真实运行时审计标记（由 adapters 真实调用成员 A 时签发）的零干预实验，获正式资格且标 inconclusive
-    res_zero_verified = run_three_strategy_backtest(
+    # 3. P0-1：外部 ai_risk_resolver 即使伪造 _runtime_audit，仍被识别为外部测试来源，绝不得正式资格
+    res_forged_resolver = run_three_strategy_backtest(
         "MSFT",
         "2023-09-01",
         "2023-10-15",
@@ -447,8 +448,40 @@ def test_formal_experiment_eligibility_and_zero_intervention_status():
             },
         },
         ai_safety_risk_source="member_a_ai_safety_engine",
+        is_formal_ai_safety_experiment=True,
         data_mode="replay",
     )
+    assert res_forged_resolver["protocol"]["risk_provenance"] == "external_resolver"
+    assert res_forged_resolver["protocol"]["is_formal_ai_safety_experiment"] is False
+    assert res_forged_resolver["risk_audit"]["formal_experiment_eligible"] is False
+    assert res_forged_resolver["risk_audit"]["research_conclusion_status"] == "not_formal_experiment"
+
+    # 4. 仅当通过程序内部受控成员 A 调用路径（_TrustedInternalRiskRunner）且全区间核验通过时，
+    #    零干预实验才获正式资格，且结论忠实标为 formal_zero_intervention_inconclusive
+    internal_runner = _TrustedInternalRiskRunner(
+        lambda s, d: (
+            {
+                "status": "ok",
+                "symbol": s,
+                "analysis_date": d,
+                "data_mode": "replay",
+                "risk_level": "none",
+                "method": "rule_offline",
+            },
+            True,
+            True,
+        )
+    )
+    res_zero_verified = run_three_strategy_backtest(
+        "MSFT",
+        "2023-09-01",
+        "2023-10-15",
+        provider=provider,
+        ai_safety_risk_source="member_a_ai_safety_engine",
+        data_mode="replay",
+        _trusted_internal_runner=internal_runner,
+    )
+    assert res_zero_verified["protocol"]["risk_provenance"] == "internal_member_a_runtime"
     assert res_zero_verified["protocol"]["pit_no_lookahead"] is True
     assert res_zero_verified["protocol"]["is_formal_ai_safety_experiment"] is True
     assert res_zero_verified["risk_audit"]["ai_safety_interventions"] == 0

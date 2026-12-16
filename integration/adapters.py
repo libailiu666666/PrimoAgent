@@ -184,8 +184,8 @@ def _normalize_risk_response(
         out["known_at"] = raw.get("known_at")
     if "available_at" in raw:
         out["available_at"] = raw.get("available_at")
-    if isinstance(raw.get("_runtime_audit"), dict):
-        out["_runtime_audit"] = dict(raw["_runtime_audit"])
+    if isinstance(raw.get("input_news_timing_audit"), dict):
+        out["input_news_timing_audit"] = dict(raw["input_news_timing_audit"])
 
     return to_json_safe(out)
 
@@ -348,82 +348,142 @@ def call_ai_safety_adapter(
         )
 
     # 4. replay 模式：严格使用真实成员 A 分析模块，绝不静默降级为 mock/scenario
+    risk_dict, _, _ = _invoke_replay_member_a(
+        symbol=symbol,
+        news=news,
+        analysis_date=analysis_date,
+        member_a_fn=member_a_fn,
+    )
+    return risk_dict
+
+
+def _invoke_replay_member_a(
+    *,
+    symbol: str,
+    news: Any,
+    analysis_date: str,
+    member_a_fn: Optional[Callable[..., Any]] = None,
+) -> tuple[Dict[str, Any], bool, bool]:
+    """replay 模式受控调用成员 A，返回 (risk_dict, is_real_installed_runtime, input_news_pit_ok)。
+
+    P0-2 严格新闻时间校验：
+      - available_at 与 known_at 均存在时分别校验并取较晚者；
+      - 全部缺失、非标准格式、同日纯日期或晚于收盘的新闻一律剔除，绝不送入成员 A 产生风险干预；
+      - 完整保留 input_news_timing_audit 审计原因。
+    """
     using_real_installed_member_a = not callable(member_a_fn)
     fn = member_a_fn if callable(member_a_fn) else _resolve_member_a_callable()
     if fn is None:
-        return make_risk_error_response(
-            status="unavailable",
-            data_mode="replay",
-            symbol=symbol,
-            analysis_date=analysis_date,
-            risk_level="unknown",
-            message=(
-                "成员 A 的 ai_safety_engine 模块尚未合并接入，replay 模式严禁静默降级为 mock；"
-                "当前返回 unavailable 且 risk_level='unknown'。"
+        return (
+            make_risk_error_response(
+                status="unavailable",
+                data_mode="replay",
+                symbol=symbol,
+                analysis_date=analysis_date,
+                risk_level="unknown",
+                message=(
+                    "成员 A 的 ai_safety_engine 模块尚未合并接入，replay 模式严禁静默降级为 mock；"
+                    "当前返回 unavailable 且 risk_level='unknown'。"
+                ),
+                extra={"source": "ai_safety_engine_missing"},
             ),
-            extra={"source": "ai_safety_engine_missing"},
+            False,
+            False,
         )
 
-    prepared_news = _prepare_news_for_member_a(news)
-    # 核验传递给成员 A 的新闻时间边界（供运行时审计留证）
-    from trading_engine.risk_validation import parse_and_validate_timestamp
     from src.data.contracts import DEFAULT_EXCHANGE, close_time_utc, ensure_utc
     import pandas as pd
+    from trading_engine.risk_validation import audit_input_news_timing
+
+    # 原始新闻先规范基础文本字段，但绝不混用/覆盖 available_at 与 known_at 的独立存在性
+    raw_news_list: List[Dict[str, Any]] = []
+    for idx, item in enumerate(news or []):
+        if not isinstance(item, dict):
+            raw_news_list.append(item)  # 交给 audit_input_news_timing 记录类型拒绝
+            continue
+        rec = dict(item)
+        title = str(item.get("title") or "")
+        summary = str(item.get("summary") or "")
+        rec["id"] = str(item.get("id") or f"news_{idx + 1:03d}")
+        rec["title"] = title
+        rec["summary"] = summary
+        rec["text"] = str(
+            item.get("text") if item.get("text") is not None else (summary or item.get("content") or title)
+        )
+        raw_news_list.append(rec)
 
     feature_as_of = ensure_utc(close_time_utc(pd.Timestamp(analysis_date), DEFAULT_EXCHANGE))
-    input_news_pit_ok = True
-    for n_item in prepared_news:
-        t_val = n_item.get("available_at") or n_item.get("known_at")
-        if t_val is not None:
-            ok_t, _, _, _ = parse_and_validate_timestamp(
-                t_val,
-                field_name="available_at",
-                signal_date=analysis_date,
-                feature_as_of=feature_as_of,
-            )
-            if not ok_t:
-                input_news_pit_ok = False
-                break
+    news_audit = audit_input_news_timing(
+        raw_news_list,
+        signal_date=analysis_date,
+        feature_as_of=feature_as_of,
+    )
+    verified_news = news_audit["verified_news"]
+    input_news_pit_ok = bool(news_audit["all_verified"])
+    audit_summary = {
+        "total_input_news": news_audit["total_input_news"],
+        "verified_news_count": news_audit["verified_news_count"],
+        "rejected_news_count": news_audit["rejected_news_count"],
+        "all_verified": input_news_pit_ok,
+        "reasons": news_audit["reasons"],
+    }
 
     try:
-        raw = fn(symbol, prepared_news, analysis_date, "replay")
+        raw = fn(symbol, verified_news, analysis_date, "replay")
     except Exception as exc:
-        return make_risk_error_response(
-            status="error",
-            data_mode="replay",
-            symbol=symbol,
-            analysis_date=analysis_date,
-            risk_level="unknown",
-            message=f"调用成员 A 的 ai_safety_engine.analyze_ai_risk 异常（replay 不降级为 mock）：{exc}",
-            extra={"source": "member_a_error"},
+        return (
+            make_risk_error_response(
+                status="error",
+                data_mode="replay",
+                symbol=symbol,
+                analysis_date=analysis_date,
+                risk_level="unknown",
+                message=f"调用成员 A 的 ai_safety_engine.analyze_ai_risk 异常（replay 不降级为 mock）：{exc}",
+                extra={"source": "member_a_error", "input_news_timing_audit": audit_summary},
+            ),
+            False,
+            False,
         )
 
     if not isinstance(raw, dict):
-        return make_risk_error_response(
-            status="error",
-            data_mode="replay",
-            symbol=symbol,
-            analysis_date=analysis_date,
-            risk_level="unknown",
-            message=f"成员 A 的 analyze_ai_risk 返回非法类型：{type(raw).__name__}",
-            extra={"source": "member_a_invalid_return"},
+        return (
+            make_risk_error_response(
+                status="error",
+                data_mode="replay",
+                symbol=symbol,
+                analysis_date=analysis_date,
+                risk_level="unknown",
+                message=f"成员 A 的 analyze_ai_risk 返回非法类型：{type(raw).__name__}",
+                extra={"source": "member_a_invalid_return", "input_news_timing_audit": audit_summary},
+            ),
+            False,
+            False,
         )
 
     enriched = {k: v for k, v in raw.items() if k != "_runtime_audit"}
-    if using_real_installed_member_a:
-        enriched["_runtime_audit"] = {
-            "provider": "member_a_ai_safety_engine",
-            "verified_runtime_call": True,
-            "input_news_count": len(prepared_news),
-            "input_news_pit_verified": input_news_pit_ok,
-        }
+    enriched["input_news_timing_audit"] = audit_summary
 
-    return _normalize_risk_response(
+    normalized = _normalize_risk_response(
         enriched,
         symbol=str(enriched.get("symbol") or symbol),
         analysis_date=str(enriched.get("analysis_date") or analysis_date),
         data_mode=str(enriched.get("data_mode") or "replay"),
         source_tag="member_a_ai_safety_engine",
+    )
+    return normalized, bool(using_real_installed_member_a), input_news_pit_ok
+
+
+def call_trusted_member_a_replay(
+    symbol: str,
+    news: Any,
+    analysis_date: str,
+) -> tuple[Dict[str, Any], bool, bool]:
+    """仅供程序内部受控调用的真实成员 A 入口（不接受外部任意回调）。"""
+    return _invoke_replay_member_a(
+        symbol=symbol,
+        news=news,
+        analysis_date=analysis_date,
+        member_a_fn=None,
     )
 
 

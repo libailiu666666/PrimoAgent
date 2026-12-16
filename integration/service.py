@@ -17,7 +17,11 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Optional
 
-from trading_engine.backtest import BacktestConfig, run_three_strategy_backtest
+from trading_engine.backtest import (
+    BacktestConfig,
+    _TrustedInternalRiskRunner,
+    run_three_strategy_backtest,
+)
 from trading_engine.data_provider import HistoricalDataProvider
 from trading_engine.replay import replay_historical_decision
 from trading_engine.risk_fusion import RiskFusionConfig, fuse_ai_safety_risk
@@ -34,6 +38,7 @@ from trading_engine.schemas import (
 from .adapters import (
     build_simulated_backtest_risk_schedule,
     call_ai_safety_adapter,
+    call_trusted_member_a_replay,
     check_integration_readiness,
     load_msft_demo_fixture,
     load_preset_scenarios,
@@ -336,14 +341,24 @@ def get_trading_decision(
     # ------------------------------------------------------------------ replay 模式（严格真实历史，绝不静默降级）
     dp = _get_provider(provider)
     pit_news = dp.get_pit_news(sym, dt, lookback_days=7, limit=20)
-    risk_payload = get_risk_analysis(
-        sym,
-        news=pit_news.get("items", []),
-        analysis_date=dt,
-        data_mode="replay",
-        ai_risk_override=ai_risk_override,
-        member_a_fn=member_a_fn,
-    )
+    if ai_risk_override is None and member_a_fn is None:
+        risk_payload, trusted_runtime, trusted_news_pit = call_trusted_member_a_replay(
+            sym,
+            pit_news.get("items", []),
+            dt,
+        )
+    else:
+        risk_payload = get_risk_analysis(
+            sym,
+            news=pit_news.get("items", []),
+            analysis_date=dt,
+            data_mode="replay",
+            ai_risk_override=ai_risk_override,
+            member_a_fn=member_a_fn,
+        )
+        trusted_runtime = False
+        trusted_news_pit = False
+
     return replay_historical_decision(
         sym,
         dt,
@@ -352,6 +367,8 @@ def get_trading_decision(
         prefer_legacy_csv=prefer_legacy_csv,
         provider=dp,
         fusion_config=fusion_config,
+        trusted_member_a_runtime=trusted_runtime,
+        trusted_input_news_pit_ok=trusted_news_pit,
     )
 
 
@@ -435,6 +452,7 @@ def get_backtest(
     eff_resolver = ai_risk_resolver
     eff_source = ai_safety_risk_source
     eff_formal = bool(is_formal_ai_safety_experiment)
+    internal_runner: Optional[_TrustedInternalRiskRunner] = None
 
     if mode in ("mock", "scenario"):
         if eff_schedule is None and eff_resolver is None:
@@ -445,16 +463,16 @@ def get_backtest(
         # mock / scenario 无条件禁止标记为正式实验
         eff_formal = False
     else:
-        # replay 模式：严格不自动注入模拟风险序列，亦不因成员 A 可导入就自动认定正式实验
-        # 正式实验资格统一由 run_three_strategy_backtest 基于实际时间/状态/证据审计结果确定性裁决
+        # replay 模式：严格按调用路径隔离外部测试注入与程序内部真实成员 A 调用路径
         if eff_schedule is None and eff_resolver is None:
             readiness = check_integration_readiness(dp)
             if readiness["member_a_ai_safety_engine"]["analyze_ai_risk_available"]:
-                eff_resolver = lambda s, d: get_risk_analysis(
-                    s,
-                    news=dp.get_pit_news(s, d, lookback_days=7, limit=20).get("items", []),
-                    analysis_date=d,
-                    data_mode="replay",
+                internal_runner = _TrustedInternalRiskRunner(
+                    lambda s, d: call_trusted_member_a_replay(
+                        s,
+                        dp.get_pit_news(s, d, lookback_days=7, limit=20).get("items", []),
+                        d,
+                    )
                 )
                 eff_source = eff_source or "member_a_ai_safety_engine"
             else:
@@ -479,6 +497,7 @@ def get_backtest(
         ai_safety_risk_source=eff_source,
         is_formal_ai_safety_experiment=eff_formal,
         data_mode=mode,
+        _trusted_internal_runner=internal_runner,
     )
 
 

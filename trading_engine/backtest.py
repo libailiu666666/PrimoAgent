@@ -1,17 +1,19 @@
-"""T5/T6.2 三组策略对照回测引擎（统一风险校验 + 拆股/分红公司行动 + 决策/执行分离核算）。
+"""T5/T6.3 三组策略对照回测引擎（调用路径来源资格 + 完整真实交易日历 + 统一风险校验 + 拆股/分红公司行动）。
 
 三组公平对照策略（统一股票池、区间、初始资金、佣金、滑点、公司行动与基础信号源）：
   - 策略 A（strategy_a）：原始五智能体交易决策（无传统风控，无 AI 安全风控）
   - 策略 B（strategy_b）：原始多智能体 + 传统风险管理（Regime/VaR/回撤/止损）
   - 策略 C（strategy_c）：原始多智能体 + 传统风险管理 + AI 安全风险管理
 
-T6.2 核心加固：
-  - P0-1/P0-3：与 replay.py 共同调用 trading_engine.risk_validation.validate_risk_record；
-  - P0-2：缺失日期计为 uncovered，绝不自动计为 valid_none；空风险序列覆盖率为 0 且不获正式资格；
-          区分连续风险评估覆盖率（risk_coverage_rate）与事件覆盖率（event_coverage_rate）；
-  - P0-3：分离“可用于交易调整”与“具备正式科研实验资格”，正式资格要求真实运行时成员 A 核验；
-  - P1-4：明确区分 AI 决策调整次数、具备下一交易日执行机会次数、实际执行影响次数、
-          被阻止原计划买入次数、实际买入规模减少金额，以及因止损覆盖/回测结束/现金约束未执行次数。
+T6.3 核心加固：
+  - P0-1：正式实验来源资格严格按调用路径判定——调用方传入的 ai_risk_schedule 与
+          ai_risk_resolver 统一视为外部测试来源（绝不信任字典中 _runtime_audit）；
+          仅程序内部真实成员 A 调用路径（_TrustedInternalRiskRunner）可获正式科研资格；
+  - P0-2：输入新闻双时间严格审计（available_at 与 known_at 分别校验并取保守时间）；
+  - P0-3：完整交易日历由真实 OHLCV 行情决定；智能体单日执行失败绝不删除交易日，
+          前一日待执行订单、拆股、分红、收盘估值及独立止损照常运行，失败日计入覆盖率分母并取消正式资格；
+          缺少执行所需真实行情时返回明确 unavailable，绝不伪造成交或静默跨日；
+  - P1：事件状态与可信性语义一致性检查（is_ai_event=False / abstained / unrelated 冲突降级 unknown）。
 """
 from __future__ import annotations
 
@@ -46,6 +48,22 @@ class BacktestConfig:
     prefer_legacy_csv: bool = False
     lookback_days: int = 120
     news_lookback_days: int = 7
+
+
+class _TrustedInternalRiskRunner:
+    """程序内部真实成员 A 调用路径包装器（仅供 integration.service 内部构造）。
+
+    调用方传入的外部 ai_risk_schedule / ai_risk_resolver 绝不经过此包装器，
+    因此外部测试来源与程序内部真实成员 A 路径在调用链层面彻底隔离。
+    """
+
+    __slots__ = ("_fn",)
+
+    def __init__(self, fn: Callable[[str, str], tuple[Dict[str, Any], bool, bool]]):
+        self._fn = fn
+
+    def run(self, symbol: str, analysis_date: str) -> tuple[Dict[str, Any], bool, bool]:
+        return self._fn(symbol, analysis_date)
 
 
 def _calc_buy_qty_and_notional(
@@ -524,6 +542,7 @@ def run_three_strategy_backtest(
     ai_safety_risk_source: str = "unconfigured",
     is_formal_ai_safety_experiment: bool = False,  # 仅保留参数兼容，禁止调用方借此绕过资质审核
     data_mode: str = "replay",
+    _trusted_internal_runner: Optional[_TrustedInternalRiskRunner] = None,
 ) -> Dict[str, Any]:
     """在统一条件下执行 A / B / C 三组策略对照回测，并与 replay.py 共用统一风险校验器。"""
     cfg = config or BacktestConfig()
@@ -561,10 +580,80 @@ def run_three_strategy_backtest(
             }
         )
 
+    # P0-3：交易日历严格由真实 OHLCV 行情决定；缺失或异常执行行情直接返回 unavailable，拒绝伪造成交或静默跨日
     bars: List[Dict[str, Any]] = []
+    missing_market_dates: List[str] = []
+    for dt in dates:
+        ohlcv_probe = dp.get_ohlcv_window(sym, dt, lookback_days=1, require_exact_date=True)
+        if not ohlcv_probe.get("available") or not isinstance(ohlcv_probe.get("bar"), dict):
+            missing_market_dates.append(dt)
+            continue
+        bar_raw = ohlcv_probe["bar"]
+        try:
+            open_v = float(bar_raw["open"])
+            close_v = float(bar_raw["close"])
+            high_v = float(bar_raw.get("high", close_v))
+            low_v = float(bar_raw.get("low", close_v))
+        except (KeyError, TypeError, ValueError):
+            missing_market_dates.append(dt)
+            continue
+        if (
+            not math.isfinite(open_v)
+            or not math.isfinite(close_v)
+            or open_v <= 0.0
+            or close_v <= 0.0
+        ):
+            missing_market_dates.append(dt)
+            continue
+        bars.append(
+            {
+                "date": dt,
+                "open": open_v,
+                "high": high_v if math.isfinite(high_v) else close_v,
+                "low": low_v if math.isfinite(low_v) else close_v,
+                "close": close_v,
+                "volume": int(bar_raw.get("volume", 0) or 0),
+                "split_factor": float(bar_raw.get("split_factor", 1.0) or 1.0),
+                "div_cash": float(bar_raw.get("div_cash", 0.0) or 0.0),
+            }
+        )
+
+    if missing_market_dates:
+        return to_json_safe(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "status": "unavailable",
+                "data_mode": data_mode,
+                "symbol": sym,
+                "start_date": s_dt,
+                "end_date": e_dt,
+                "missing_market_dates": missing_market_dates,
+                "message": (
+                    f"{sym} 在 {s_dt}..{e_dt} 缺少执行所需的真实 OHLC 行情"
+                    f"（缺失/异常 {len(missing_market_dates)} 天：{', '.join(missing_market_dates[:5])}），"
+                    "拒绝伪造成交或静默跨日。"
+                ),
+            }
+        )
+
+    # P0-1：按实际调用路径判定风险来源（外部传入 schedule/resolver 统一视为外部测试来源，绝不获正式科研资格）
+    if ai_risk_resolver is not None:
+        risk_provenance = "external_resolver"
+        use_internal_runner = False
+    elif ai_risk_schedule is not None:
+        risk_provenance = "external_schedule"
+        use_internal_runner = False
+    elif isinstance(_trusted_internal_runner, _TrustedInternalRiskRunner):
+        risk_provenance = "internal_member_a_runtime"
+        use_internal_runner = True
+    else:
+        risk_provenance = "unconfigured"
+        use_internal_runner = False
+
     decisions_a: List[Dict[str, Any]] = []
     decisions_b: List[Dict[str, Any]] = []
     decisions_c: List[Dict[str, Any]] = []
+    pipeline_failures: List[Dict[str, str]] = []
 
     market_and_news_pit_verified = True
     validation_violations: List[str] = []
@@ -581,35 +670,57 @@ def run_three_strategy_backtest(
     validation_rejected_days = 0
     formal_source_days = 0
 
-    for dt in dates:
-        pipe = run_five_agent_pipeline(
-            sym,
-            dt,
-            provider=dp,
-            enable_traditional_risk=True,
-            prefer_legacy_csv=cfg.prefer_legacy_csv,
-            lookback_days=cfg.lookback_days,
-            news_lookback_days=cfg.news_lookback_days,
-        )
-        if pipe.get("status") != "ok":
+    for bar in bars:
+        dt = bar["date"]
+        try:
+            pipe = run_five_agent_pipeline(
+                sym,
+                dt,
+                provider=dp,
+                enable_traditional_risk=True,
+                prefer_legacy_csv=cfg.prefer_legacy_csv,
+                lookback_days=cfg.lookback_days,
+                news_lookback_days=cfg.news_lookback_days,
+            )
+        except Exception as exc:
+            pipe = {
+                "status": "error",
+                "message": f"五智能体执行异常: {exc}",
+            }
+
+        if not isinstance(pipe, dict) or pipe.get("status") != "ok":
+            fail_reason = (
+                str(pipe.get("message") or f"status={pipe.get('status')!r}")
+                if isinstance(pipe, dict)
+                else f"非字典返回 ({type(pipe).__name__})"
+            )
+            pipeline_failures.append({"date": dt, "reason": fail_reason})
+            # P0-3：智能体执行失败不删除真实交易日，保留在完整交易日历中；
+            # 当日保守暂停新开仓（HOLD 0%），前一日待执行订单/拆股/分红/收盘估值/独立止损均照常执行；
+            # 失败日期计入覆盖率分母并取消正式实验资格。
+            uncovered_days += 1
+            unknown_days += 1
+            fail_summary = f"五智能体执行失败（{fail_reason}），保守暂停当日新订单（独立止损照常保留）"
+            for target_list in (decisions_a, decisions_b, decisions_c):
+                target_list.append(
+                    {
+                        "signal_date": dt,
+                        "final_signal": "HOLD",
+                        "final_position": 0.0,
+                        "original_position": 0.0,
+                        "base_signal": "HOLD",
+                        "base_position": 0.0,
+                        "risk_level": "unknown",
+                        "ai_risk_adjusted": False,
+                        "position_adjusted": False,
+                        "pipeline_failed": True,
+                        "summary_reason": fail_summary,
+                    }
+                )
             continue
 
         if not (pipe.get("pit_check") or {}).get("passed", False):
             market_and_news_pit_verified = False
-
-        mkt = pipe["market_data"]
-        bars.append(
-            {
-                "date": dt,
-                "open": mkt["open"],
-                "high": mkt["high"],
-                "low": mkt["low"],
-                "close": mkt["close"],
-                "volume": mkt["volume"],
-                "split_factor": mkt.get("split_factor", 1.0),
-                "div_cash": mkt.get("div_cash", 0.0),
-            }
-        )
 
         orig_sig = pipe["original_signal"]
         orig_pos = float(pipe["original_position"])
@@ -649,7 +760,23 @@ def run_three_strategy_backtest(
 
         # 策略 C：获取当日原始风险并经统一验证器严格校验（缺失日期传 None -> uncovered）
         raw_risk_item: Optional[Dict[str, Any]] = None
-        if ai_risk_resolver is not None:
+        trusted_runtime_day = False
+        trusted_news_pit_day = False
+        if use_internal_runner and _trusted_internal_runner is not None:
+            try:
+                raw_risk_item, trusted_runtime_day, trusted_news_pit_day = _trusted_internal_runner.run(sym, dt)
+            except Exception as exc:
+                raw_risk_item = {
+                    "status": "error",
+                    "risk_level": "unknown",
+                    "symbol": sym,
+                    "analysis_date": dt,
+                    "data_mode": data_mode,
+                    "message": f"内部成员 A 风险分析器异常: {exc}",
+                }
+                trusted_runtime_day = False
+                trusted_news_pit_day = False
+        elif ai_risk_resolver is not None:
             try:
                 raw_risk_item = ai_risk_resolver(sym, dt)
             except Exception as exc:
@@ -671,6 +798,8 @@ def run_three_strategy_backtest(
             signal_date=dt,
             feature_as_of=feat_as_of,
             expected_data_mode=data_mode,
+            trusted_member_a_runtime=trusted_runtime_day,
+            trusted_input_news_pit_ok=trusted_news_pit_day,
         )
 
         cat = val["category"]
@@ -780,11 +909,12 @@ def run_three_strategy_backtest(
     }
 
     total_days = len(bars)
+    pipeline_failure_days = len(pipeline_failures)
     assessed_days = total_days - uncovered_days
     validation_violation_count = len(validation_violations)
     time_violation_count = len(time_violations)
 
-    # 清晰分离三种覆盖率（绝不把未覆盖缺失日期算成已验证无风险）
+    # 清晰分离三种覆盖率（绝不把未覆盖缺失日期或决策失败日算成已验证无风险）
     risk_coverage_rate = round(valid_risk_days / total_days, 6) if total_days > 0 else 0.0
     assessment_coverage_rate = round(assessed_days / total_days, 6) if total_days > 0 else 0.0
     event_coverage_rate = round(actionable_risk_days / total_days, 6) if total_days > 0 else 0.0
@@ -801,14 +931,22 @@ def run_three_strategy_backtest(
         and time_violation_count == 0
     )
 
-    # 正式科研实验资格 7 条硬准入条件（严格与“可用于交易调整”分离，不靠字符串关键词猜来源）
+    # 正式科研实验资格硬准入条件（严格按调用路径判定，不信任外部字典标记或布尔参数）
     disqualifiers: List[str] = []
     if data_mode != "replay":
         disqualifiers.append(f"当前数据模式为 {data_mode!r}（mock/scenario 无条件禁止标记为正式实验）。")
+    if risk_provenance != "internal_member_a_runtime":
+        disqualifiers.append(
+            f"风险来源路径为 {risk_provenance!r}（调用方传入的 ai_risk_schedule / ai_risk_resolver "
+            "统一视为外部测试来源，仅程序内部真实成员 A 调用路径可获正式科研资格）。"
+        )
     if formal_source_days != total_days:
         disqualifiers.append(
-            f"风险来源未经全区间真实成员 A 运行时核验（已核验真实来源 {formal_source_days}/{total_days} 天；"
-            "测试注入/外部 schedule 或未接入成员 A 不能获得正式科研资格）。"
+            f"风险来源未经全区间真实成员 A 运行时核验（已核验真实来源 {formal_source_days}/{total_days} 天）。"
+        )
+    if pipeline_failure_days > 0:
+        disqualifiers.append(
+            f"存在 {pipeline_failure_days}/{total_days} 个交易日五智能体决策失败（失败日期已保留在完整交易日历并纳入覆盖率分母），不得获得正式实验资格。"
         )
     if not market_and_news_pit_verified:
         disqualifiers.append("行情或新闻 PIT 校验未通过。")
@@ -818,7 +956,7 @@ def run_three_strategy_backtest(
         )
     if uncovered_days > 0:
         disqualifiers.append(
-            f"存在 {uncovered_days}/{total_days} 个交易日缺少风险评估记录（空风险序列或稀疏事件序列不得代表完整连续风险评估覆盖）。"
+            f"存在 {uncovered_days}/{total_days} 个交易日缺少风险评估记录（空风险序列、稀疏事件序列或决策失败日不得代表完整连续风险评估覆盖）。"
         )
     if valid_risk_days == 0:
         disqualifiers.append("区间内有效已验证风险评估日数为 0（risk_coverage_rate=0）。")
@@ -842,6 +980,9 @@ def run_three_strategy_backtest(
         "total_days": total_days,
         "assessed_days": assessed_days,
         "uncovered_days": uncovered_days,
+        "pipeline_failure_days": pipeline_failure_days,
+        "pipeline_failures": pipeline_failures,
+        "risk_provenance": risk_provenance,
         "valid_risk_days": valid_risk_days,
         "actionable_risk_days": actionable_risk_days,
         "none_days": none_days,
@@ -883,6 +1024,10 @@ def run_three_strategy_backtest(
             f"但实际产生交易执行的 AI 安全影响次数为 0（决策调整 {c_decision_adj} 次，可执行 {c_exec_opps} 次）；"
             "零干预/零实际执行影响属于真实实验结果，不得据此宣称 AI 安全风控有效。"
         )
+    if pipeline_failure_days > 0:
+        caveats.append(
+            f"存在 {pipeline_failure_days} 个交易日五智能体执行失败（已完整保留交易日历并正常执行前日订单与止损，当日暂停新单）。"
+        )
     if uncovered_days > 0 and uncovered_days < total_days:
         caveats.append(
             f"本次回测为稀疏事件覆盖（已覆盖 {assessed_days}/{total_days} 天，未覆盖 {uncovered_days} 天，"
@@ -917,6 +1062,7 @@ def run_three_strategy_backtest(
                 "slippage_rate": cfg.slippage_rate,
                 "stop_loss_pct": cfg.stop_loss_pct,
                 "execution_timing": "T_close_signal_to_T_plus_1_open_fill",
+                "calendar_policy": "full_real_ohlcv_trading_calendar_no_day_drop",
                 "price_and_corporate_action_policy": {
                     "execution_and_valuation_price": "raw_unadjusted_ohlc",
                     "indicator_and_regime_price": "pit_split_adjusted_as_of_analysis_date",
@@ -931,6 +1077,8 @@ def run_three_strategy_backtest(
                 "market_data_source": f"output/cache/tiingo/{sym}_ohlcv.parquet",
                 "news_data_source": "output/data/news/news_events_primary.parquet",
                 "ai_safety_risk_source": ai_safety_risk_source,
+                "risk_provenance": risk_provenance,
+                "pipeline_failure_days": pipeline_failure_days,
                 "is_formal_ai_safety_experiment": formal_eligible,
                 "formal_experiment_eligible": formal_eligible,
                 "research_conclusion_status": conclusion_status,
