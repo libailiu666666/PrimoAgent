@@ -32,6 +32,12 @@ from .config import (
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TIME_HM_RE = re.compile(r"^(\d{2}):(\d{2})(?::(\d{2}))?$")
+EXACT_ISO_TZ_RE = re.compile(
+    r"^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:[Zz]|[+-]\d{2}:?\d{2}|[+-]\d{2})$"
+)
+NAIVE_DATETIME_RE = re.compile(
+    r"^\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?$"
+)
 
 # 统一接口必须包含的顶层键（与任务书第五章逐项对齐）
 REQUIRED_OUTPUT_KEYS: Tuple[str, ...] = (
@@ -59,7 +65,13 @@ REQUIRED_OUTPUT_KEYS: Tuple[str, ...] = (
 )
 
 VALID_STATUSES: Tuple[str, ...] = ("ok", "abstained", "degraded", "error")
+AVAILABILITY_TIME_FIELDS: Tuple[str, ...] = ("available_at", "available_at_utc", "known_at")
 NEWS_TIME_FIELD_PRIORITY: Tuple[str, ...] = ("available_at", "available_at_utc", "known_at", "published_at")
+TIME_FIELD_SEMANTICS: Dict[str, str] = {
+    "known_at": "美东交易所自然日日期摘要 (YYYY-MM-DD, America/New_York)，用于向后兼容与按日展示，不替代盘中/盘后秒级 PIT 校验",
+    "available_at_utc": "权威精确 UTC 可用时刻 (ISO-8601 Z)，交易层精确 PIT 校验应以 available_at_utc <= analysis_cutoff_utc 为准；date_only 记录按保守次日规则折算为美东当日 23:59:59 ET 对应 UTC",
+    "time_precision": "可用时间精度标识：exact_utc（真实精确带时区时间戳）| date_only（仅日期保守折算）| mixed（多条新闻混合）| missing（无有效新闻）",
+}
 
 
 def _fallback_us_eastern_offset(local_dt: datetime) -> timezone:
@@ -90,28 +102,47 @@ def get_us_eastern_tz(ref_dt: Optional[datetime] = None) -> tzinfo:
 
 
 def format_utc_iso(dt: datetime) -> str:
-    """将任意带时区的 ``datetime`` 规范化为标准 UTC ISO-8601 字符串（末尾 ``Z``）。"""
-    utc_dt = dt.astimezone(timezone.utc).replace(microsecond=0)
-    return utc_dt.isoformat().replace("+00:00", "Z")
+    """将任意带时区的 ``datetime`` 规范化为标准 UTC ISO-8601 字符串（末尾 ``Z``）。
+
+    保留非零亚秒精度（避免收盘后亚秒被截断放行），整秒时刻不输出冗余小数位。
+    """
+    utc_dt = dt.astimezone(timezone.utc)
+    if utc_dt.microsecond == 0:
+        return utc_dt.isoformat().replace("+00:00", "Z")
+    base = utc_dt.replace(microsecond=0).isoformat().replace("+00:00", "")
+    frac = f"{utc_dt.microsecond:06d}".rstrip("0")
+    return f"{base}.{frac}Z"
 
 
 def parse_exact_utc_timestamp(value: Any) -> Optional[datetime]:
-    """严格解析带明确时区（``Z`` 或 ``±HH:MM``）的 ISO-8601 时间戳为 UTC ``datetime``。
+    """严格解析带明确时区（``Z`` 或 ``±HH:MM``）的 ISO-8601 精确时间戳为 UTC ``datetime``。
 
-    拒绝无时区偏移的裸时间（naive datetime）与非法格式，避免时区歧义引发盘后未来信息穿越。
+    明确拒绝：
+    - 无时区偏移的裸精确时间戳（naive datetime，如 ``2023-09-19T15:00:00``）；
+    - 仅日期或无时分秒的畸形时间戳（如 ``2023-09-19``、``2023-09-19Z``）；
+    - 任意非法日期时间格式。
     """
     if not isinstance(value, str):
         return None
     text = value.strip()
     if not text or DATE_RE.match(text):
         return None
-    # 统一将结尾 Z/z 转换为 +00:00 以兼容 Python fromisoformat
-    iso_text = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
+    if not EXACT_ISO_TZ_RE.match(text):
+        return None
+    # 规范化时区后缀：Z/z -> +00:00，±HH -> ±HH:00，±HHMM -> ±HH:MM
+    if text.endswith(("Z", "z")):
+        iso_text = text[:-1] + "+00:00"
+    elif re.search(r"[+-]\d{2}$", text):
+        iso_text = text + ":00"
+    elif re.search(r"[+-]\d{4}$", text):
+        iso_text = text[:-2] + ":" + text[-2:]
+    else:
+        iso_text = text
     try:
         parsed = datetime.fromisoformat(iso_text)
     except ValueError:
         return None
-    if parsed.tzinfo is None:
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
         return None
     return parsed.astimezone(timezone.utc)
 
@@ -185,6 +216,7 @@ def parse_news_timestamp(value: Any) -> Dict[str, Any]:
             "status": "ok",
             "precision": "date_only",
             "date": parsed_d.isoformat(),
+            "utc_date": parsed_d.isoformat(),
             "utc_dt": utc_eod,
             "utc_iso": format_utc_iso(utc_eod),
             "raw": text,
@@ -200,13 +232,25 @@ def parse_news_timestamp(value: Any) -> Dict[str, Any]:
             "status": "ok",
             "precision": "exact_utc",
             "date": et_date,
+            "utc_date": utc_dt.date().isoformat(),
             "utc_dt": utc_dt,
             "utc_iso": format_utc_iso(utc_dt),
             "raw": text,
             "error": None,
         }
 
-    # 3. 显式区分无时区裸时间与其他非法时间
+    # 3. 明确拒绝无时区的精确时间戳（naive datetime）
+    if NAIVE_DATETIME_RE.match(text):
+        return {
+            "status": "invalid",
+            "precision": "invalid",
+            "date": None,
+            "utc_date": None,
+            "utc_dt": None,
+            "utc_iso": None,
+            "raw": text,
+            "error": f"拒绝无时区的精确时间戳（必须包含 Z 或 ±HH:MM 时区偏移）: {text!r}",
+        }
     try:
         naive_dt = datetime.fromisoformat(text)
         if naive_dt.tzinfo is None:
@@ -214,10 +258,11 @@ def parse_news_timestamp(value: Any) -> Dict[str, Any]:
                 "status": "invalid",
                 "precision": "invalid",
                 "date": None,
+                "utc_date": None,
                 "utc_dt": None,
                 "utc_iso": None,
                 "raw": text,
-                "error": f"时间戳缺少明确时区偏移（须含 Z 或 ±HH:MM）: {text!r}",
+                "error": f"拒绝无时区的精确时间戳（必须包含 Z 或 ±HH:MM 时区偏移）: {text!r}",
             }
     except ValueError:
         pass
@@ -226,6 +271,7 @@ def parse_news_timestamp(value: Any) -> Dict[str, Any]:
         "status": "invalid",
         "precision": "invalid",
         "date": None,
+        "utc_date": None,
         "utc_dt": None,
         "utc_iso": None,
         "raw": text,
@@ -325,13 +371,24 @@ class NewsItem:
     time_source_field: Optional[str] = None
     raw_timestamp: Optional[str] = None
     time_error: Optional[str] = None
+    time_fields_checked: Tuple[str, ...] = ()
 
     @classmethod
     def from_dict(cls, raw: Dict[str, Any], index: int = 0) -> "NewsItem":
-        """解析输入新闻字典，按 ``available_at > available_at_utc > known_at > published_at`` 确定可用时间。
+        """解析输入新闻字典并执行全时间字段一致性与因果校验。
 
-        高优先级字段若存在但格式非法，绝不静默降级至低优先级字段，而是显式标记 ``time_status="invalid"``
-        交由 PIT 时间边界拦截器拒绝进入正式历史分析。
+        严格规则（彻底消除单字段短路忽略未来时间的隐患）：
+        1. 全字段解析：对同时出现的 ``available_at``、``available_at_utc``、``known_at``、
+           ``published_at`` 逐一校验；任意字段格式非法或为无时区精确时间戳，整条新闻判 ``invalid``；
+        2. 可用时间一致性（``available_at`` / ``available_at_utc`` / ``known_at``）：
+           - 多个精确 UTC 字段归一化至秒后必须完全一致，禁止通过较早字段忽略较晚或未来时间；
+           - 多个仅日期字段日期必须完全一致；
+           - 精确 UTC 与仅日期字段混用时，仅日期字段必须与精确时刻的美东或 UTC 自然日一致，
+             且最终可用时间保留精确 UTC 时刻（杜绝按日期放行盘后或忽略未来时间）；
+        3. 发布时间因果一致性（``published_at`` vs 实际可用时间）：
+           - ``published_at`` 不得晚于实际可用时间（精确秒级比较或日期边界比较），违背因果一律判 ``invalid``；
+           - 若可用时间仅为 ``date_only`` 而 ``published_at`` 为精确时间，不放宽可用时间的保守 ``date_only`` 边界；
+        4. 若所有可用时间字段均未提供，则回退以 ``published_at`` 作为可用时间。
         """
         if not isinstance(raw, dict):
             raise TypeError(f"单篇新闻必须为 dict，收到 {type(raw).__name__}")
@@ -342,38 +399,217 @@ class NewsItem:
             if raw.get("text") is not None
             else (raw.get("summary") or raw.get("content") or "")
         )
-
-        # 按优先级选择首个非空时间字段
-        selected_field: Optional[str] = None
-        selected_raw: Any = None
-        for fname in NEWS_TIME_FIELD_PRIORITY:
-            if fname in raw and raw[fname] is not None and str(raw[fname]).strip() != "":
-                selected_field = fname
-                selected_raw = raw[fname]
-                break
-
-        parsed_ts = parse_news_timestamp(selected_raw)
-        known_at = parsed_ts["date"]
         available_at = str(raw["available_at"]) if raw.get("available_at") is not None else None
         published_at = str(raw["published_at"]) if raw.get("published_at") is not None else None
         url = str(raw["url"]) if raw.get("url") else None
         source = str(raw["source"]) if raw.get("source") else None
 
+        def _make_invalid(
+            *,
+            source_field: Optional[str],
+            raw_val: Optional[str],
+            error_msg: str,
+            checked_fields: Tuple[str, ...],
+        ) -> "NewsItem":
+            return cls(
+                id=news_id,
+                title=title,
+                text=text,
+                known_at=None,
+                url=url,
+                source=source,
+                published_at=published_at,
+                available_at=available_at,
+                available_at_utc=None,
+                time_precision="invalid",
+                time_status="invalid",
+                time_source_field=source_field,
+                raw_timestamp=raw_val,
+                time_error=error_msg,
+                time_fields_checked=checked_fields,
+            )
+
+        # 1. 解析全部非空时间字段（严禁短路忽略任何字段）
+        parsed_fields: Dict[str, Dict[str, Any]] = {}
+        for fname in NEWS_TIME_FIELD_PRIORITY:
+            if fname not in raw or raw[fname] is None:
+                continue
+            val = raw[fname]
+            if isinstance(val, str) and val.strip() == "":
+                continue
+            parsed_fields[fname] = parse_news_timestamp(val)
+
+        checked_tuple = tuple(parsed_fields.keys())
+        if not parsed_fields:
+            missing_ts = parse_news_timestamp(None)
+            return cls(
+                id=news_id,
+                title=title,
+                text=text,
+                known_at=None,
+                url=url,
+                source=source,
+                published_at=published_at,
+                available_at=available_at,
+                available_at_utc=None,
+                time_precision=missing_ts["precision"],
+                time_status=missing_ts["status"],
+                time_source_field=None,
+                raw_timestamp=None,
+                time_error=missing_ts["error"],
+                time_fields_checked=(),
+            )
+
+        # 1b. 任一字段格式非法或缺少时区偏移，立即拒绝整条记录
+        for fname in NEWS_TIME_FIELD_PRIORITY:
+            if fname in parsed_fields and parsed_fields[fname]["status"] == "invalid":
+                bad = parsed_fields[fname]
+                return _make_invalid(
+                    source_field=fname,
+                    raw_val=bad["raw"],
+                    error_msg=f"字段 {fname} 时间戳非法: {bad['error']}",
+                    checked_fields=checked_tuple,
+                )
+
+        # 2. 可用时间字段组（available_at / available_at_utc / known_at）一致性检查
+        avail_fields: Dict[str, Dict[str, Any]] = {
+            fname: parsed_fields[fname]
+            for fname in AVAILABILITY_TIME_FIELDS
+            if fname in parsed_fields
+        }
+
+        selected_field: str
+        resolved_ts: Dict[str, Any]
+
+        if avail_fields:
+            exact_entries = [
+                (fname, p) for fname, p in avail_fields.items() if p["precision"] == "exact_utc"
+            ]
+            date_entries = [
+                (fname, p) for fname, p in avail_fields.items() if p["precision"] == "date_only"
+            ]
+
+            # 2a. 多个精确 UTC 可用时间必须完全一致（秒级），禁止用较早字段屏蔽未来时间
+            if len(exact_entries) > 1:
+                unique_utcs = {p["utc_iso"] for _, p in exact_entries}
+                if len(unique_utcs) > 1:
+                    detail = ", ".join(f"{f}={p['utc_iso']}" for f, p in exact_entries)
+                    return _make_invalid(
+                        source_field=exact_entries[0][0],
+                        raw_val=detail,
+                        error_msg=f"可用时间字段存在冲突（禁止忽略较晚或未来时间）: {detail}",
+                        checked_fields=checked_tuple,
+                    )
+
+            # 2b. 多个仅日期可用时间必须完全一致
+            if len(date_entries) > 1:
+                unique_dates = {p["date"] for _, p in date_entries}
+                if len(unique_dates) > 1:
+                    detail = ", ".join(f"{f}={p['date']}" for f, p in date_entries)
+                    return _make_invalid(
+                        source_field=date_entries[0][0],
+                        raw_val=detail,
+                        error_msg=f"可用日期字段存在冲突（禁止忽略较晚或未来日期）: {detail}",
+                        checked_fields=checked_tuple,
+                    )
+
+            # 2c. 精确 UTC 与仅日期字段混用时，日期必须与该时刻的美东自然日或 UTC 自然日一致
+            if exact_entries and date_entries:
+                exact_field, exact_p = exact_entries[0]
+                only_date = date_entries[0][1]["date"]
+                exact_et_date = exact_p["date"]
+                exact_utc_date = exact_p.get("utc_date") or exact_p["utc_dt"].date().isoformat()
+                if only_date not in (exact_et_date, exact_utc_date):
+                    date_detail = ", ".join(f"{f}={p['date']}" for f, p in date_entries)
+                    return _make_invalid(
+                        source_field=exact_field,
+                        raw_val=f"{exact_field}={exact_p['utc_iso']}; {date_detail}",
+                        error_msg=(
+                            f"可用时间字段日期冲突（禁止忽略不一致日期）: "
+                            f"{exact_field}={exact_p['utc_iso']} (ET={exact_et_date}, UTC={exact_utc_date}) "
+                            f"与 {date_detail} 不一致"
+                        ),
+                        checked_fields=checked_tuple,
+                    )
+
+            # 2d. 在全部可用字段一致的前提下，优先保留精确 UTC 时刻（按 AVAILABILITY_TIME_FIELDS 顺序）
+            if exact_entries:
+                selected_field, resolved_ts = exact_entries[0]
+            else:
+                selected_field, resolved_ts = date_entries[0]
+        else:
+            # 仅提供了 published_at 时回退作为可用时间
+            selected_field = "published_at"
+            resolved_ts = parsed_fields["published_at"]
+
+        # 3. published_at 与实际可用时间的因果/逻辑一致性检查（发布时间不得晚于可用时间）
+        if "published_at" in parsed_fields and avail_fields:
+            pub = parsed_fields["published_at"]
+            if pub["precision"] == "exact_utc" and resolved_ts["precision"] == "exact_utc":
+                if pub["utc_dt"] > resolved_ts["utc_dt"]:
+                    return _make_invalid(
+                        source_field="published_at",
+                        raw_val=f"published_at={pub['utc_iso']}; {selected_field}={resolved_ts['utc_iso']}",
+                        error_msg=(
+                            f"published_at ({pub['utc_iso']}) 晚于实际可用时间 "
+                            f"{selected_field} ({resolved_ts['utc_iso']})，违背时间因果一致性"
+                        ),
+                        checked_fields=checked_tuple,
+                    )
+            elif pub["precision"] == "date_only" and resolved_ts["precision"] == "exact_utc":
+                avail_max_date = max(
+                    resolved_ts["date"],
+                    resolved_ts.get("utc_date") or resolved_ts["utc_dt"].date().isoformat(),
+                )
+                if pub["date"] > avail_max_date:
+                    return _make_invalid(
+                        source_field="published_at",
+                        raw_val=f"published_at={pub['date']}; {selected_field}={resolved_ts['utc_iso']}",
+                        error_msg=(
+                            f"published_at ({pub['date']}) 晚于实际可用时间 "
+                            f"{selected_field} ({resolved_ts['utc_iso']})，违背时间因果一致性"
+                        ),
+                        checked_fields=checked_tuple,
+                    )
+            elif pub["precision"] == "exact_utc" and resolved_ts["precision"] == "date_only":
+                if pub["utc_dt"] > resolved_ts["utc_dt"]:
+                    return _make_invalid(
+                        source_field="published_at",
+                        raw_val=f"published_at={pub['utc_iso']}; {selected_field}={resolved_ts['date']}",
+                        error_msg=(
+                            f"published_at ({pub['utc_iso']}) 晚于实际可用日期 "
+                            f"{selected_field} ({resolved_ts['date']})，违背时间因果一致性"
+                        ),
+                        checked_fields=checked_tuple,
+                    )
+            elif pub["precision"] == "date_only" and resolved_ts["precision"] == "date_only":
+                if pub["date"] > resolved_ts["date"]:
+                    return _make_invalid(
+                        source_field="published_at",
+                        raw_val=f"published_at={pub['date']}; {selected_field}={resolved_ts['date']}",
+                        error_msg=(
+                            f"published_at ({pub['date']}) 晚于实际可用日期 "
+                            f"{selected_field} ({resolved_ts['date']})，违背时间因果一致性"
+                        ),
+                        checked_fields=checked_tuple,
+                    )
+
         return cls(
             id=news_id,
             title=title,
             text=text,
-            known_at=known_at,
+            known_at=resolved_ts["date"],
             url=url,
             source=source,
             published_at=published_at,
             available_at=available_at,
-            available_at_utc=parsed_ts["utc_iso"],
-            time_precision=parsed_ts["precision"],
-            time_status=parsed_ts["status"],
+            available_at_utc=resolved_ts["utc_iso"],
+            time_precision=resolved_ts["precision"],
+            time_status=resolved_ts["status"],
             time_source_field=selected_field,
-            raw_timestamp=parsed_ts["raw"],
-            time_error=parsed_ts["error"],
+            raw_timestamp=resolved_ts["raw"],
+            time_error=resolved_ts["error"],
+            time_fields_checked=checked_tuple,
         )
 
     def field_value(self, field_name: str) -> str:
@@ -585,6 +821,14 @@ def validate_output_contract(payload: Dict[str, Any]) -> Tuple[bool, List[str]]:
     if ad is not None and normalize_date_str(ad) != ad:
         errors.append(f"analysis_date 必须为 YYYY-MM-DD: {ad!r}")
 
+    top_known = payload.get("known_at")
+    if top_known is not None and (not isinstance(top_known, str) or not DATE_RE.match(top_known) or normalize_date_str(top_known) != top_known):
+        errors.append(f"known_at 必须为 YYYY-MM-DD 日期摘要: {top_known!r}")
+
+    top_utc = payload.get("available_at_utc")
+    if top_utc is not None and (not isinstance(top_utc, str) or not top_utc.endswith("Z") or parse_exact_utc_timestamp(top_utc) is None):
+        errors.append(f"available_at_utc 必须为标准 UTC ISO-8601 (Z) 时间戳: {top_utc!r}")
+
     prob = payload.get("downside_probability")
     if prob is not None:
         if not isinstance(prob, (int, float)) or not (0.0 <= float(prob) <= 1.0):
@@ -595,6 +839,17 @@ def validate_output_contract(payload: Dict[str, Any]) -> Tuple[bool, List[str]]:
 
     if not isinstance(payload.get("evidence"), list):
         errors.append("evidence 必须为列表")
+    else:
+        for idx, ev in enumerate(payload["evidence"]):
+            if not isinstance(ev, dict):
+                errors.append(f"evidence[{idx}] 必须为 dict")
+                continue
+            ev_known = ev.get("known_at")
+            if ev_known is not None and (not isinstance(ev_known, str) or not DATE_RE.match(ev_known) or normalize_date_str(ev_known) != ev_known):
+                errors.append(f"evidence[{idx}].known_at 必须为 YYYY-MM-DD 日期摘要: {ev_known!r}")
+            ev_utc = ev.get("available_at_utc")
+            if ev_utc is not None and (not isinstance(ev_utc, str) or not ev_utc.endswith("Z") or parse_exact_utc_timestamp(ev_utc) is None):
+                errors.append(f"evidence[{idx}].available_at_utc 必须为标准 UTC ISO-8601 (Z) 时间戳: {ev_utc!r}")
 
     if not isinstance(payload.get("similar_events"), list):
         errors.append("similar_events 必须为列表")

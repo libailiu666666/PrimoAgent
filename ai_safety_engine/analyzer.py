@@ -43,7 +43,9 @@ from .impact import evaluate_market_impact
 from .retrieval import retrieve_similar_events
 from .schemas import (
     DATE_RE,
+    TIME_FIELD_SEMANTICS,
     NewsItem,
+    format_utc_iso,
     normalize_date_str,
     parse_exact_utc_timestamp,
     resolve_market_close_cutoff_utc,
@@ -115,7 +117,9 @@ def _summarize_news_audit_entry(item: NewsItem) -> Dict[str, Any]:
         "source": item.source,
         "url": item.url,
         "time_source_field": item.time_source_field,
+        "time_fields_checked": list(item.time_fields_checked),
         "raw_timestamp": item.raw_timestamp,
+        "published_at": item.published_at,
         "known_at": item.known_at,
         "available_at_utc": item.available_at_utc,
         "time_precision": item.time_precision,
@@ -219,12 +223,31 @@ def _filter_pit_news(
 
 def _collect_traceable_time_and_sources(
     pit_news: Sequence[NewsItem],
-) -> Tuple[Optional[str], Optional[str], List[Dict[str, Any]]]:
-    """汇总参与分析的新闻中最晚有效 ``known_at``、``available_at_utc`` 与证据来源列表。"""
+) -> Tuple[Optional[str], Optional[str], str, List[Dict[str, Any]]]:
+    """汇总参与分析的新闻中最晚有效 ``known_at``（美东日期摘要）、``available_at_utc``（权威精确 UTC）、
+    时间精度汇总 ``time_precision`` 与证据来源列表。
+    """
     valid_dates = [n.known_at for n in pit_news if n.known_at]
-    valid_utcs = [n.available_at_utc for n in pit_news if n.available_at_utc]
     latest_known_at = max(valid_dates) if valid_dates else None
-    latest_available_utc = max(valid_utcs) if valid_utcs else None
+
+    valid_utc_dts: List[datetime] = []
+    precisions: List[str] = []
+    for n in pit_news:
+        if n.available_at_utc:
+            parsed_utc = parse_exact_utc_timestamp(n.available_at_utc)
+            if parsed_utc is not None:
+                valid_utc_dts.append(parsed_utc)
+        if n.time_precision in ("exact_utc", "date_only"):
+            precisions.append(n.time_precision)
+
+    latest_available_utc = format_utc_iso(max(valid_utc_dts)) if valid_utc_dts else None
+    unique_precisions = set(precisions)
+    if not unique_precisions:
+        summary_precision = "missing"
+    elif len(unique_precisions) == 1:
+        summary_precision = next(iter(unique_precisions))
+    else:
+        summary_precision = "mixed"
 
     sources: List[Dict[str, Any]] = []
     seen = set()
@@ -242,9 +265,10 @@ def _collect_traceable_time_and_sources(
                 "available_at_utc": n.available_at_utc,
                 "time_precision": n.time_precision,
                 "time_source_field": n.time_source_field,
+                "published_at": n.published_at,
             }
         )
-    return latest_known_at, latest_available_utc, sources
+    return latest_known_at, latest_available_utc, summary_precision, sources
 
 
 def _build_assessment_text(
@@ -316,7 +340,7 @@ def _run_mock_mode(
                     "time_precision": first.time_precision,
                 }
             )
-    latest_known_at, latest_available_utc, evidence_sources = _collect_traceable_time_and_sources(news_items)
+    latest_known_at, latest_available_utc, summary_precision, evidence_sources = _collect_traceable_time_and_sources(news_items)
 
     payload: Dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -326,6 +350,7 @@ def _run_mock_mode(
         "analysis_date": analysis_date,
         "known_at": latest_known_at,
         "available_at_utc": latest_available_utc,
+        "time_precision": summary_precision,
         "is_ai_event": True,
         "event_type": "privacy_data_leakage",
         "event_status": "incident",
@@ -349,6 +374,7 @@ def _run_mock_mode(
             "analysis_cutoff_utc": cutoff_utc_iso,
             "exchange_close_rule": exchange_close_rule,
             "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+            "time_field_semantics": dict(TIME_FIELD_SEMANTICS),
             "input_news_total": len(news_items),
             "accepted_news_count": len(news_items),
             "filtered_future_news_count": 0,
@@ -379,6 +405,9 @@ def _error_response(
         "data_mode": data_mode if data_mode in VALID_DATA_MODES else "replay",
         "symbol": str(symbol or "").upper(),
         "analysis_date": normalize_date_str(analysis_date) or "1970-01-01",
+        "known_at": None,
+        "available_at_utc": None,
+        "time_precision": "missing",
         "is_ai_event": False,
         "event_type": None,
         "event_status": None,
@@ -386,6 +415,7 @@ def _error_response(
         "severity": "unknown",
         "risk_level": "unknown",
         "evidence": [],
+        "evidence_sources": [],
         "similar_events": [],
         "sample_count": 0,
         "expected_car": None,
@@ -477,11 +507,11 @@ def analyze_ai_risk(
         mock_payload = _run_mock_mode(sym_u, parsed_news, norm_date, cutoff_utc_iso, exchange_close_rule)
         return mock_payload
 
-    # 4. replay 模式强制 PIT 新闻时间边界过滤（精确 UTC 收盘截断 + 缺失/非法时间拦截 + 仅日期保守规则）
+    # 4. replay 模式强制 PIT 新闻时间边界过滤（精确 UTC 收盘截断 + 缺失/非法/冲突时间拦截 + 仅日期保守规则）
     enforce_pit_news = mode == "replay"
     pit_news, news_time_audit = _filter_pit_news(parsed_news, norm_date, cutoff_utc, enforce_pit_news)
     filtered_future_count = news_time_audit["filtered_future_news_count"]
-    latest_known_at, latest_available_utc, evidence_sources = _collect_traceable_time_and_sources(pit_news)
+    latest_known_at, latest_available_utc, summary_precision, evidence_sources = _collect_traceable_time_and_sources(pit_news)
 
     # 5. 确定是否启用 LLM
     if use_llm is None:
@@ -609,9 +639,12 @@ def analyze_ai_risk(
         "assessment": assessment,
         "method": detection.method,
         "message": " ".join(messages).strip(),
-        # --- 扩展研究与可追溯时间/来源审计字段（不破坏核心契约，供主线融合与前端审计使用） ---
+        # --- 扩展研究与可追溯时间/来源审计字段（不破坏核心契约，供主线融合与交易层精确 PIT 校验使用） ---
+        # known_at: 美东自然日日期摘要 (YYYY-MM-DD, America/New_York)，向后兼容按日口径
+        # available_at_utc: 权威精确 UTC 可用时刻 (ISO-8601 Z)，交易层秒级 PIT 校验以此为准
         "known_at": latest_known_at,
         "available_at_utc": latest_available_utc,
+        "time_precision": summary_precision,
         "evidence_sources": evidence_sources,
         "impact_direction": impact_result["impact_direction"] if impact_result else None,
         "rationale": classification.rationale,
@@ -635,6 +668,7 @@ def analyze_ai_risk(
             "analysis_cutoff_utc": cutoff_utc_iso,
             "exchange_close_rule": exchange_close_rule,
             "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+            "time_field_semantics": dict(TIME_FIELD_SEMANTICS),
             **news_time_audit,
             "excluded_self_event_ids": excluded_self_ids,
             "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
