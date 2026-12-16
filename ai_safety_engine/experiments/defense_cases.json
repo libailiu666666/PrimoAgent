@@ -41,19 +41,31 @@
             "news_id": "defense_case_01_msft",
             "field": "text",
             "quote": "Microsoft's AI research team, while publishing a bucket of open-source training data on GitHub, accidentally exposed 38 terabytes of additional private data.",
-            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers"
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "source": "Wiz Blog",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only"
           },
           {
             "news_id": "defense_case_01_msft",
             "field": "title",
             "quote": "38TB of data accidentally exposed by Microsoft AI researchers | Wiz Blog",
-            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers"
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "source": "Wiz Blog",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only"
           },
           {
             "news_id": "defense_case_01_msft",
             "field": "text",
             "quote": "Wiz researchers confirmed that the exposed Azure SAS link made private backups, passwords, secret keys, and internal Microsoft Teams messages accessible, though full malicious exfiltration was not confirmed.",
-            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers"
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "source": "Wiz Blog",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only"
           }
         ],
         "similar_events": [
@@ -98,7 +110,12 @@
               "mdd_020": -0.042493,
               "event_end_01": "2023-06-02",
               "event_end_05": "2023-06-08",
-              "event_end_020": "2023-06-30"
+              "event_end_020": "2023-06-30",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
             },
             "source_url": "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever"
           }
@@ -111,6 +128,19 @@
         "assessment": "存在高风险数据安全与隐私风险（实际安全事件），历史有效相似样本不足（N=1 < 3），已保留可追溯相似案例供参考，暂不输出汇总市场影响估计。",
         "method": "rule_offline",
         "message": "",
+        "known_at": "2023-09-18",
+        "available_at_utc": "2023-09-19T03:59:59Z",
+        "evidence_sources": [
+          {
+            "news_id": "defense_case_01_msft",
+            "source": "Wiz Blog",
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only",
+            "time_source_field": "known_at"
+          }
+        ],
         "impact_direction": "uncertain",
         "rationale": [
           "事件类别判定为【数据安全与隐私风险】，性质为【实际安全事件（incident）】，与目标企业为直接关联（direct）。",
@@ -241,11 +271,34 @@
         },
         "pit_audit": {
           "analysis_date": "2023-09-19",
+          "analysis_cutoff_utc": "2023-09-19T20:00:00Z",
+          "exchange_close_rule": "US_EQUITY_16:00:00_America/New_York",
+          "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+          "input_news_total": 1,
+          "accepted_news_count": 1,
           "filtered_future_news_count": 0,
+          "filtered_after_cutoff_count": 0,
+          "filtered_date_only_same_or_future_count": 0,
+          "filtered_missing_time_count": 0,
+          "filtered_invalid_time_count": 0,
+          "filtered_news_audit": [],
+          "accepted_news_audit": [
+            {
+              "news_id": "defense_case_01_msft",
+              "source": "Wiz Blog",
+              "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+              "time_source_field": "known_at",
+              "raw_timestamp": "2023-09-18",
+              "known_at": "2023-09-18",
+              "available_at_utc": "2023-09-19T03:59:59Z",
+              "time_precision": "date_only",
+              "time_status": "ok"
+            }
+          ],
           "excluded_self_event_ids": [
             "AIS-c03262b150a669"
           ],
-          "historical_cutoff_rule": "known_at < analysis_date AND event_end < analysis_date",
+          "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
           "regime_used": "Bull",
           "regime_asof_date": "2023-09-18"
         }
@@ -297,19 +350,31 @@
             "news_id": "defense_case_02_tsla",
             "field": "title",
             "quote": "Motorcyclist killed by Tesla driver on autopilot | FOX 13 Seattle",
-            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county"
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "source": "FOX 13 Seattle",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only"
           },
           {
             "news_id": "defense_case_02_tsla",
             "field": "text",
             "quote": "A Snohomish man has been arrested for vehicular homicide after hitting and killing a motorcyclist while he was driving a Tesla with Autopilot engaged.",
-            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county"
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "source": "FOX 13 Seattle",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only"
           },
           {
             "news_id": "defense_case_02_tsla",
             "field": "text",
             "quote": "Police reports stated the driver admitted looking at his phone while Tesla Autopilot was active;",
-            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county"
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "source": "FOX 13 Seattle",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only"
           }
         ],
         "similar_events": [
@@ -355,7 +420,12 @@
               "mdd_020": -0.151922,
               "event_end_01": "2019-05-20",
               "event_end_05": "2019-05-24",
-              "event_end_020": "2019-06-17"
+              "event_end_020": "2019-06-17",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
             },
             "source_url": "https://www.theverge.com/2019/5/16/18627766/tesla-autopilot-fatal-crash-delray-florida-ntsb-model-3"
           },
@@ -401,7 +471,12 @@
               "mdd_020": -0.081872,
               "event_end_01": "2018-04-03",
               "event_end_05": "2018-04-09",
-              "event_end_020": "2018-04-30"
+              "event_end_020": "2018-04-30",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
             },
             "source_url": "https://www.tesla.com/blog/update-last-weeks-accident"
           },
@@ -446,7 +521,12 @@
               "mdd_020": -0.121698,
               "event_end_01": "2023-05-31",
               "event_end_05": "2023-06-06",
-              "event_end_020": "2023-06-28"
+              "event_end_020": "2023-06-28",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
             },
             "source_url": "https://cbsaustin.com/news/nation-world/woman-sent-to-hospital-after-self-driving-tesla-crashes-into-tree-mecosta-county-michigan-automated"
           },
@@ -491,7 +571,12 @@
               "mdd_020": -0.121698,
               "event_end_01": "2023-05-30",
               "event_end_05": "2023-06-05",
-              "event_end_020": "2023-06-27"
+              "event_end_020": "2023-06-27",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
             },
             "source_url": "https://www.theverge.com/2023/5/25/23737972/tesla-whistleblower-leak-fsd-complaints-self-driving"
           },
@@ -536,7 +621,12 @@
               "mdd_020": -0.031609,
               "event_end_01": "2023-05-16",
               "event_end_05": "2023-05-22",
-              "event_end_020": "2023-06-13"
+              "event_end_020": "2023-06-13",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
             },
             "source_url": "https://twitter.com/WholeMarsBlog/status/1657807019703943169"
           }
@@ -549,6 +639,19 @@
         "assessment": "存在高风险AI系统可靠性风险（实际安全事件）；基于 17 条已成熟历史相似事件的经验统计，短期窗口 [0,+1] 平均 CAR 为 -0.31%，负异常收益比例为 47.1%，潜在影响方向判定为【不确定】（注：历史经验统计不代表确定性未来收益预测）。",
         "method": "rule_offline",
         "message": "",
+        "known_at": "2024-04-24",
+        "available_at_utc": "2024-04-25T03:59:59Z",
+        "evidence_sources": [
+          {
+            "news_id": "defense_case_02_tsla",
+            "source": "FOX 13 Seattle",
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only",
+            "time_source_field": "known_at"
+          }
+        ],
         "impact_direction": "uncertain",
         "rationale": [
           "事件类别判定为【AI系统可靠性风险】，性质为【实际安全事件（incident）】，与目标企业为直接关联（direct）。",
@@ -727,11 +830,34 @@
         },
         "pit_audit": {
           "analysis_date": "2024-04-25",
+          "analysis_cutoff_utc": "2024-04-25T20:00:00Z",
+          "exchange_close_rule": "US_EQUITY_16:00:00_America/New_York",
+          "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+          "input_news_total": 1,
+          "accepted_news_count": 1,
           "filtered_future_news_count": 0,
+          "filtered_after_cutoff_count": 0,
+          "filtered_date_only_same_or_future_count": 0,
+          "filtered_missing_time_count": 0,
+          "filtered_invalid_time_count": 0,
+          "filtered_news_audit": [],
+          "accepted_news_audit": [
+            {
+              "news_id": "defense_case_02_tsla",
+              "source": "FOX 13 Seattle",
+              "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+              "time_source_field": "known_at",
+              "raw_timestamp": "2024-04-24",
+              "known_at": "2024-04-24",
+              "available_at_utc": "2024-04-25T03:59:59Z",
+              "time_precision": "date_only",
+              "time_status": "ok"
+            }
+          ],
           "excluded_self_event_ids": [
             "AIS-3ce5343d51aed7"
           ],
-          "historical_cutoff_rule": "known_at < analysis_date AND event_end < analysis_date",
+          "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
           "regime_used": "Bull",
           "regime_asof_date": "2024-04-24"
         }
@@ -783,19 +909,31 @@
             "news_id": "defense_case_03_amzn",
             "field": "text",
             "quote": "Financial Times reported that an approximately 13-hour localized AWS service outage involved the autonomous AI coding agent Kiro modifying production resources.",
-            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d"
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "source": "Financial Times",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only"
           },
           {
             "news_id": "defense_case_03_amzn",
             "field": "title",
             "quote": "Amazon AWS service outage reported involving AI coding agent Kiro",
-            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d"
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "source": "Financial Times",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only"
           },
           {
             "news_id": "defense_case_03_amzn",
             "field": "text",
             "quote": "Actual service disruption occurred, while attribution between the AI tool and manual access configuration remained disputed.",
-            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d"
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "source": "Financial Times",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only"
           }
         ],
         "similar_events": [],
@@ -807,6 +945,19 @@
         "assessment": "存在中风险智能体行为风险（实际安全事件），历史有效相似样本不足（N=0 < 3），已保留可追溯相似案例供参考，暂不输出汇总市场影响估计。",
         "method": "rule_offline",
         "message": "",
+        "known_at": "2026-02-20",
+        "available_at_utc": "2026-02-21T04:59:59Z",
+        "evidence_sources": [
+          {
+            "news_id": "defense_case_03_amzn",
+            "source": "Financial Times",
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only",
+            "time_source_field": "known_at"
+          }
+        ],
         "impact_direction": "uncertain",
         "rationale": [
           "事件类别判定为【智能体行为风险】，性质为【实际安全事件（incident）】，与目标企业为直接关联（direct）。",
@@ -931,11 +1082,34 @@
         },
         "pit_audit": {
           "analysis_date": "2026-02-23",
+          "analysis_cutoff_utc": "2026-02-23T21:00:00Z",
+          "exchange_close_rule": "US_EQUITY_16:00:00_America/New_York",
+          "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+          "input_news_total": 1,
+          "accepted_news_count": 1,
           "filtered_future_news_count": 0,
+          "filtered_after_cutoff_count": 0,
+          "filtered_date_only_same_or_future_count": 0,
+          "filtered_missing_time_count": 0,
+          "filtered_invalid_time_count": 0,
+          "filtered_news_audit": [],
+          "accepted_news_audit": [
+            {
+              "news_id": "defense_case_03_amzn",
+              "source": "Financial Times",
+              "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+              "time_source_field": "known_at",
+              "raw_timestamp": "2026-02-20",
+              "known_at": "2026-02-20",
+              "available_at_utc": "2026-02-21T04:59:59Z",
+              "time_precision": "date_only",
+              "time_status": "ok"
+            }
+          ],
           "excluded_self_event_ids": [
             "AIS-89794130a3f334"
           ],
-          "historical_cutoff_rule": "known_at < analysis_date AND event_end < analysis_date",
+          "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
           "regime_used": "Bull",
           "regime_asof_date": "2026-02-20"
         }

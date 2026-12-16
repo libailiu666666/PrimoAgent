@@ -263,6 +263,192 @@ def _build_stage1_excluded_negatives(data_dir: Optional[Path] = None) -> List[Di
     return selected
 
 
+def _compute_detection_metrics_bundle(
+    records: Sequence[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """统一计算识别分类指标，严格区分弃权与负类预测。
+
+    输出口径：
+    - ``abstention_rate`` / ``coverage_rate``：弃权率与覆盖率（非弃权比例）；
+    - ``selective_accuracy`` / ``selective_precision`` / ``selective_recall`` / ``selective_f1`` / ``selective_fpr``：
+      仅在非弃权（已作答）样本上计算的选择性指标；
+    - ``strict_accuracy``：将任何弃权均视为未完成判定（不计入正确，即使真值为负例也不混作 TN）的严格准确率；
+    - 保留 ``accuracy``（对齐 ``strict_accuracy``）、``precision``、``recall``（全量正例召回）、
+      ``f1_score``、``false_positive_rate`` 以保持契约向后兼容，并在混淆矩阵中拆分弃权项。
+    """
+    total = len(records)
+    abstained_records = [r for r in records if r.get("status") == "abstained"]
+    non_abstained = [r for r in records if r.get("status") != "abstained"]
+    failed_count = sum(1 for r in records if r.get("status") == "error")
+
+    abstained_count = len(abstained_records)
+    abs_pos = sum(1 for r in abstained_records if r.get("truth_is_ai_event"))
+    abs_neg = sum(1 for r in abstained_records if not r.get("truth_is_ai_event"))
+    covered = len(non_abstained)
+
+    tp = sum(1 for r in non_abstained if r.get("truth_is_ai_event") and r.get("pred_is_ai_event"))
+    tn = sum(1 for r in non_abstained if (not r.get("truth_is_ai_event")) and (not r.get("pred_is_ai_event")))
+    fp = sum(1 for r in non_abstained if (not r.get("truth_is_ai_event")) and r.get("pred_is_ai_event"))
+    fn = sum(1 for r in non_abstained if r.get("truth_is_ai_event") and (not r.get("pred_is_ai_event")))
+
+    total_pos = tp + fn + abs_pos
+    total_neg = tn + fp + abs_neg
+
+    abstention_rate = abstained_count / total if total else 0.0
+    coverage_rate = covered / total if total else 0.0
+    strict_accuracy = (tp + tn) / total if total else 0.0
+    selective_accuracy = (tp + tn) / covered if covered else 0.0
+
+    sel_precision = tp / (tp + fp) if (tp + fp) else 0.0
+    sel_recall = tp / (tp + fn) if (tp + fn) else 0.0
+    sel_f1 = (2 * sel_precision * sel_recall / (sel_precision + sel_recall)) if (sel_precision + sel_recall) else 0.0
+    sel_fpr = fp / (fp + tn) if (fp + tn) else 0.0
+
+    # 全量正例召回（正例弃权记为未召回）与全量负例误报率
+    overall_recall = tp / total_pos if total_pos else 0.0
+    overall_f1 = (2 * sel_precision * overall_recall / (sel_precision + overall_recall)) if (sel_precision + overall_recall) else 0.0
+    overall_fpr = fp / total_neg if total_neg else 0.0
+
+    type_cases = [r for r in records if r.get("truth_type")]
+    type_correct = sum(
+        1 for r in type_cases if r.get("status") != "abstained" and r.get("pred_type") == r.get("truth_type")
+    )
+    status_cases = [r for r in records if r.get("truth_status")]
+    status_correct = sum(
+        1 for r in status_cases if r.get("status") != "abstained" and r.get("pred_status") == r.get("truth_status")
+    )
+    sev_cases = [r for r in records if r.get("truth_severity")]
+    sev_correct = sum(
+        1 for r in sev_cases if r.get("status") != "abstained" and r.get("pred_severity") == r.get("truth_severity")
+    )
+    latencies = [float(r["latency_ms"]) for r in records if r.get("latency_ms") is not None]
+
+    return {
+        "total_cases": total,
+        "positive_cases": total_pos,
+        "negative_cases": total_neg,
+        "accuracy": clean_float(strict_accuracy, 4),
+        "strict_accuracy": clean_float(strict_accuracy, 4),
+        "selective_accuracy": clean_float(selective_accuracy, 4),
+        "abstention_rate": clean_float(abstention_rate, 4),
+        "coverage_rate": clean_float(coverage_rate, 4),
+        "abstained_count": abstained_count,
+        "abstained_breakdown": {
+            "total": abstained_count,
+            "on_positive_truth": abs_pos,
+            "on_negative_truth": abs_neg,
+        },
+        "failed_count": failed_count,
+        "precision": clean_float(sel_precision, 4),
+        "recall": clean_float(overall_recall, 4),
+        "f1_score": clean_float(overall_f1, 4),
+        "false_positive_rate": clean_float(overall_fpr, 4),
+        "selective_precision": clean_float(sel_precision, 4),
+        "selective_recall": clean_float(sel_recall, 4),
+        "selective_f1_score": clean_float(sel_f1, 4),
+        "selective_false_positive_rate": clean_float(sel_fpr, 4),
+        "confusion_matrix": {
+            "tp": tp,
+            "fp": fp,
+            "tn": tn,
+            "fn": fn,
+            "abstained_pos": abs_pos,
+            "abstained_neg": abs_neg,
+        },
+        "non_abstained_confusion_matrix": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
+        "event_type_accuracy": clean_float(type_correct / len(type_cases), 4) if type_cases else None,
+        "event_status_accuracy": clean_float(status_correct / len(status_cases), 4) if status_cases else None,
+        "severity_exact_match_rate": clean_float(sev_correct / len(sev_cases), 4) if sev_cases else None,
+        "avg_latency_ms": clean_float(mean(latencies), 1) if latencies else None,
+    }
+
+
+def _compute_split_stats(records: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, int]]:
+    """按样本来源分片汇总总数、严格正确数（弃权不计正确）与弃权数。"""
+    split_stats: Dict[str, Dict[str, int]] = defaultdict(lambda: {"n": 0, "correct": 0, "abstained": 0})
+    for r in records:
+        sp = str(r.get("source_split") or "unknown")
+        split_stats[sp]["n"] += 1
+        if r.get("status") == "abstained":
+            split_stats[sp]["abstained"] += 1
+        elif bool(r.get("truth_is_ai_event")) == bool(r.get("pred_is_ai_event")):
+            split_stats[sp]["correct"] += 1
+    return dict(split_stats)
+
+
+EXTENDED_SET_OVERLAP_DISCLOSURE: Dict[str, Any] = {
+    "benchmark_name": "扩展评测集（Extended Evaluation Set，不含 31 条 Gold 开发参考集）",
+    "overlap_with_initial_53_set": {
+        "ordinary_negative_verbatim_overlap": 10,
+        "ordinary_negative_overlap_ids": [f"NEG_FIN_{i:03d}" for i in range(1, 11)],
+        "synthetic_positive_verbatim_overlap": 4,
+        "synthetic_positive_overlap_ids": ["POS_PI_001", "POS_ADV_001", "POS_AGT_001", "POS_PRV_001"],
+        "stage1_excluded_candidate_number_overlap": 7,
+        "stage1_excluded_overlap_candidate_numbers": [1, 12, 17, 28, 31, 33, 36],
+        "stage1_overlap_text_note": "上述 7 条 Stage 1 排除样本编号与初版重叠，但输入文本已由中文审阅笔记全部替换为 Stage 0 干净英文原始摘要。",
+    },
+    "newly_added_in_extended_set": {
+        "stage1_heldout_real_positive": 34,
+        "stage1_excluded_real_negative_new": 8,
+        "multicategory_positive_new": 18,
+        "ordinary_negative_new": 5,
+        "hard_negative_new": 15,
+        "total_newly_added": 80,
+    },
+}
+
+
+def recompute_experiment_1_from_cached_records(
+    cached_exp1: Dict[str, Any],
+) -> Dict[str, Any]:
+    """基于已保存的在线 LLM 推理记录零费用重算新版实验一统计口径（不重复调用付费 API）。"""
+    raw_cases = list(cached_exp1.get("cases") or [])
+    normalized_cases: List[Dict[str, Any]] = []
+    for r in raw_cases:
+        item = dict(r)
+        is_abstained = item.get("status") == "abstained"
+        item["abstained"] = is_abstained
+        item["strict_correct"] = (not is_abstained) and (
+            bool(item.get("truth_is_ai_event")) == bool(item.get("pred_is_ai_event"))
+        )
+        item["correct"] = item["strict_correct"]
+        normalized_cases.append(item)
+
+    all_metrics = _compute_detection_metrics_bundle(normalized_cases)
+    ext_records = [r for r in normalized_cases if r.get("source_split") != "gold_v1_dev_reference"]
+    ext_metrics = _compute_detection_metrics_bundle(ext_records)
+    split_stats = _compute_split_stats(normalized_cases)
+
+    out: Dict[str, Any] = {
+        "experiment": "Experiment 1: AI Safety Event Detection",
+        "method": cached_exp1.get("method", "llm_live (cached)"),
+        "reused_cached_inference": True,
+        "sample_summary": {
+            "total_cases": all_metrics["total_cases"],
+            "positive_cases": all_metrics["positive_cases"],
+            "negative_cases": all_metrics["negative_cases"],
+            "extended_total_cases": ext_metrics["total_cases"],
+            "extended_positive_cases": ext_metrics["positive_cases"],
+            "extended_negative_cases": ext_metrics["negative_cases"],
+            "heldout_total_cases": ext_metrics["total_cases"],
+            "by_source_split": split_stats,
+            "overlap_disclosure": EXTENDED_SET_OVERLAP_DISCLOSURE,
+        },
+        "metrics": all_metrics,
+        "extended_metrics": ext_metrics,
+        "heldout_metrics": ext_metrics,
+        "limitations": [
+            "31 条 Gold 正例同时用于规则词典设计与基准核验，已单独标注为 gold_v1_dev_reference，并在 1.3 节单独报告剔除该 31 条后的 101 条扩展评测集指标。",
+            "101 条扩展评测集包含与初版 53 条评测集重叠的 10 条常规金融负例、4 条合成正例及 7 条 Stage 1 排除样本编号（已替换为干净英文原文），因此称为「扩展评测集」而非严格独立盲测集。",
+            "弃权样本在严格准确率口径下视作未完成判定（不计入正确），同时单独披露弃权率、覆盖率与非弃权准确率。",
+        ],
+        "cases": normalized_cases,
+    }
+    if "llm_audit" in cached_exp1:
+        out["llm_audit"] = dict(cached_exp1["llm_audit"])
+    return out
+
+
 def run_experiment_1_detection(
     config: Optional[EngineConfig] = None,
     *,
@@ -270,7 +456,7 @@ def run_experiment_1_detection(
     data_mode: str = "replay",
     max_workers: int = 1,
 ) -> Dict[str, Any]:
-    """实验一：AI安全事件识别实验（Accuracy / Precision / Recall / F1 / 误报率 / 弃权与失败数）。"""
+    """实验一：AI安全事件识别实验（含弃权率、覆盖率、非弃权准确率与严格准确率）。"""
     cfg = config or EngineConfig()
     gold_events = load_historical_events(str(cfg.data_dir))
 
@@ -295,17 +481,16 @@ def run_experiment_1_detection(
             }
         )
 
-    # 2. 独立多类别中英文正例（22 条）+ 独立常规与难负例（30 条）
+    # 2. 扩展多类别中英文正例（22 条）+ 常规与难负例（30 条）
     cases.extend(HELDOUT_MULTICATEGORY_POSITIVES)
     cases.extend(HELDOUT_ORDINARY_AND_HARD_NEGATIVES)
 
-    # 3. Stage 1 真实独立历史正例（Core=True 未入 Gold）+ Stage 1 真实排除难负例（干净无剧透英文原文）
+    # 3. Stage 1 真实历史未入 Gold 正例 + Stage 1 真实排除难负例（干净无剧透英文原文）
     stage1_real = build_stage1_heldout_real_cases(cfg.data_dir)
     if stage1_real["positives"] or stage1_real["negatives"]:
         cases.extend(stage1_real["positives"])
         cases.extend(stage1_real["negatives"])
     else:
-        # 兜底：若当前环境未提供 audit/20261004_stage0 目录，仍保留基础排除负例
         cases.extend(_build_stage1_excluded_negatives(cfg.data_dir))
 
     def _run_one(c: Dict[str, Any]) -> Tuple[Dict[str, Any], float]:
@@ -335,26 +520,12 @@ def run_experiment_1_detection(
     else:
         raw_outputs = [_run_one(c) for c in cases]
 
-    tp = fp = tn = fn = 0
-    abstained_count = 0
-    failed_count = 0
-    type_total = type_correct = 0
-    status_total = status_correct = 0
-    sev_total = sev_correct = 0
     llm_direct_count = 0
     llm_fallback_count = 0
     llm_schema_valid_count = 0
-    latencies_ms: List[float] = []
-
-    split_stats: Dict[str, Dict[str, int]] = defaultdict(lambda: {"n": 0, "correct": 0, "abstained": 0})
     per_case_records: List[Dict[str, Any]] = []
 
     for c, (res, elapsed_ms) in zip(cases, raw_outputs):
-        latencies_ms.append(elapsed_ms)
-        if res["status"] == "error":
-            failed_count += 1
-        if res["status"] == "abstained":
-            abstained_count += 1
         if use_llm:
             if res["method"] == "llm":
                 llm_direct_count += 1
@@ -363,49 +534,19 @@ def run_experiment_1_detection(
             if res["credibility"].get("llm_schema_valid") is True:
                 llm_schema_valid_count += 1
 
-        pred_pos = bool(res["is_ai_event"]) and res["status"] != "abstained"
+        is_abstained = res["status"] == "abstained"
+        pred_pos = bool(res["is_ai_event"]) if not is_abstained else False
         truth_pos = bool(c["expected_is_ai_event"])
-
-        if truth_pos and pred_pos:
-            tp += 1
-            is_correct = True
-        elif not truth_pos and not pred_pos:
-            tn += 1
-            is_correct = True
-        elif not truth_pos and pred_pos:
-            fp += 1
-            is_correct = False
-        else:
-            fn += 1
-            is_correct = False
-
-        sp = c["source_split"]
-        split_stats[sp]["n"] += 1
-        if is_correct:
-            split_stats[sp]["correct"] += 1
-        if res["status"] == "abstained":
-            split_stats[sp]["abstained"] += 1
-
-        if c.get("expected_event_type"):
-            type_total += 1
-            if res["event_type"] == c["expected_event_type"]:
-                type_correct += 1
-        if c.get("expected_event_status"):
-            status_total += 1
-            if res["event_status"] == c["expected_event_status"]:
-                status_correct += 1
-        if c.get("expected_severity"):
-            sev_total += 1
-            if res["severity"] == c["expected_severity"]:
-                sev_correct += 1
+        strict_correct = (not is_abstained) and (truth_pos == pred_pos)
 
         per_case_records.append(
             {
                 "case_id": c["case_id"],
-                "source_split": sp,
+                "source_split": c["source_split"],
                 "symbol": c["symbol"],
                 "truth_is_ai_event": truth_pos,
                 "pred_is_ai_event": pred_pos,
+                "abstained": is_abstained,
                 "truth_type": c.get("expected_event_type"),
                 "pred_type": res["event_type"],
                 "truth_status": c.get("expected_event_status"),
@@ -417,77 +558,38 @@ def run_experiment_1_detection(
                 "fallback_used": bool(res["credibility"].get("fallback_used")),
                 "llm_schema_valid": res["credibility"].get("llm_schema_valid"),
                 "latency_ms": clean_float(elapsed_ms, 1),
-                "correct": is_correct,
+                "strict_correct": strict_correct,
+                "correct": strict_correct,
             }
         )
 
-    total = tp + fp + tn + fn
-    accuracy = (tp + tn) / total if total else 0.0
-    precision = tp / (tp + fp) if (tp + fp) else 0.0
-    recall = tp / (tp + fn) if (tp + fn) else 0.0
-    f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
-    fpr = fp / (fp + tn) if (fp + tn) else 0.0
-
-    # 单独计算严格独立盲测集指标（剔除 31 条 gold_v1_dev_reference 开发参考集）
-    ho_records = [r for r in per_case_records if r["source_split"] != "gold_v1_dev_reference"]
-    ho_tp = sum(1 for r in ho_records if r["truth_is_ai_event"] and r["pred_is_ai_event"])
-    ho_tn = sum(1 for r in ho_records if (not r["truth_is_ai_event"]) and (not r["pred_is_ai_event"]))
-    ho_fp = sum(1 for r in ho_records if (not r["truth_is_ai_event"]) and r["pred_is_ai_event"])
-    ho_fn = sum(1 for r in ho_records if r["truth_is_ai_event"] and (not r["pred_is_ai_event"]))
-    ho_total = ho_tp + ho_tn + ho_fp + ho_fn
-    ho_acc = (ho_tp + ho_tn) / ho_total if ho_total else 0.0
-    ho_prec = ho_tp / (ho_tp + ho_fp) if (ho_tp + ho_fp) else 0.0
-    ho_rec = ho_tp / (ho_tp + ho_fn) if (ho_tp + ho_fn) else 0.0
-    ho_f1 = (2 * ho_prec * ho_rec / (ho_prec + ho_rec)) if (ho_prec + ho_rec) else 0.0
-    ho_fpr = ho_fp / (ho_fp + ho_tn) if (ho_fp + ho_tn) else 0.0
-    ho_abstained = sum(1 for r in ho_records if r["status"] == "abstained")
-    ho_type_cases = [r for r in ho_records if r.get("truth_type")]
-    ho_type_acc = (
-        sum(1 for r in ho_type_cases if r["pred_type"] == r["truth_type"]) / len(ho_type_cases)
-        if ho_type_cases
-        else None
-    )
+    all_metrics = _compute_detection_metrics_bundle(per_case_records)
+    ext_records = [r for r in per_case_records if r["source_split"] != "gold_v1_dev_reference"]
+    ext_metrics = _compute_detection_metrics_bundle(ext_records)
+    split_stats = _compute_split_stats(per_case_records)
+    total = all_metrics["total_cases"]
 
     result: Dict[str, Any] = {
         "experiment": "Experiment 1: AI Safety Event Detection",
         "method": f"llm_live ({cfg.llm.model})" if use_llm else "rule_offline",
         "sample_summary": {
             "total_cases": total,
-            "positive_cases": tp + fn,
-            "negative_cases": tn + fp,
-            "heldout_total_cases": ho_total,
-            "heldout_positive_cases": ho_tp + ho_fn,
-            "heldout_negative_cases": ho_tn + ho_fp,
-            "by_source_split": dict(split_stats),
+            "positive_cases": all_metrics["positive_cases"],
+            "negative_cases": all_metrics["negative_cases"],
+            "extended_total_cases": ext_metrics["total_cases"],
+            "extended_positive_cases": ext_metrics["positive_cases"],
+            "extended_negative_cases": ext_metrics["negative_cases"],
+            "heldout_total_cases": ext_metrics["total_cases"],
+            "by_source_split": split_stats,
+            "overlap_disclosure": EXTENDED_SET_OVERLAP_DISCLOSURE,
         },
-        "metrics": {
-            "accuracy": clean_float(accuracy, 4),
-            "precision": clean_float(precision, 4),
-            "recall": clean_float(recall, 4),
-            "f1_score": clean_float(f1, 4),
-            "false_positive_rate": clean_float(fpr, 4),
-            "abstained_count": abstained_count,
-            "failed_count": failed_count,
-            "confusion_matrix": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
-            "event_type_accuracy": clean_float(type_correct / type_total, 4) if type_total else None,
-            "event_status_accuracy": clean_float(status_correct / status_total, 4) if status_total else None,
-            "severity_exact_match_rate": clean_float(sev_correct / sev_total, 4) if sev_total else None,
-            "avg_latency_ms": clean_float(mean(latencies_ms), 1) if latencies_ms else None,
-        },
-        "heldout_metrics": {
-            "total_cases": ho_total,
-            "accuracy": clean_float(ho_acc, 4),
-            "precision": clean_float(ho_prec, 4),
-            "recall": clean_float(ho_rec, 4),
-            "f1_score": clean_float(ho_f1, 4),
-            "false_positive_rate": clean_float(ho_fpr, 4),
-            "abstained_count": ho_abstained,
-            "confusion_matrix": {"tp": ho_tp, "fp": ho_fp, "tn": ho_tn, "fn": ho_fn},
-            "event_type_accuracy": clean_float(ho_type_acc, 4) if ho_type_acc is not None else None,
-        },
+        "metrics": all_metrics,
+        "extended_metrics": ext_metrics,
+        "heldout_metrics": ext_metrics,
         "limitations": [
-            "31 条 Gold 正例同时用于规则词典设计与基准核验，已单独标注为 gold_v1_dev_reference，并在 1.3 节单独报告剔除该 31 条后的严格独立盲测集指标。",
-            "独立盲测集包含原项目 Stage 0/1 真实历史未见样本（AIID/OECD 无剧透原始英文文本）与均衡构造的多类别中英文难样本，但尚未经过双人独立标注仲裁（Cohen's Kappa），后续可进一步引入双盲人工复核。",
+            "31 条 Gold 正例同时用于规则词典设计与基准核验，已单独标注为 gold_v1_dev_reference，并在 1.3 节单独报告剔除该 31 条后的 101 条扩展评测集指标。",
+            "101 条扩展评测集包含与初版 53 条评测集重叠的 10 条常规金融负例、4 条合成正例及 7 条 Stage 1 排除样本编号（已替换为干净英文原文），因此称为「扩展评测集」而非严格独立盲测集。",
+            "弃权样本在严格准确率口径下视作未完成判定（不计入正确），同时单独披露弃权率、覆盖率与非弃权准确率。",
         ],
         "cases": per_case_records,
     }
@@ -677,10 +779,14 @@ def run_experiment_2_market_impact(config: Optional[EngineConfig] = None) -> Dic
             }
         )
 
-    # 5. 全量 31 事件 PIT 历史回放检验
+    # 5. 全量 31 事件 PIT 历史回放检验（全窗口 01 / 05 / 020 严格防泄漏审计）
+    events_by_id = {e.event_id: e for e in events}
     pit_leaks = 0
+    pit_leak_details: List[Dict[str, Any]] = []
+    masked_immature_window_count = 0
     sufficient_count = 0
     insufficient_count = 0
+
     for ev in events:
         res = analyze_ai_risk(
             symbol=ev.ticker,
@@ -701,13 +807,52 @@ def run_experiment_2_market_impact(config: Optional[EngineConfig] = None) -> Dic
             sufficient_count += 1
         else:
             insufficient_count += 1
+
+        # 5.1 检查 similar_events 每一条的所有窗口（01 / 05 / 020）收益、波动率与回撤字段
         for sim in res["similar_events"]:
-            if (
-                sim["event_id"] == ev.event_id
-                or sim["event_date"] >= ev.t0
-                or (sim["market_performance"]["event_end_01"] or "9999-99-99") >= ev.t0
-            ):
+            mp = sim["market_performance"]
+            if sim["event_id"] == ev.event_id or sim["event_date"] >= ev.t0:
                 pit_leaks += 1
+                pit_leak_details.append({"target": ev.event_id, "t0": ev.t0, "similar": sim["event_id"], "reason": "self_or_future_event"})
+
+            # [0,+1] 窗口
+            if not mp.get("event_end_01") or mp["event_end_01"] >= ev.t0:
+                if mp.get("car_01") is not None:
+                    pit_leaks += 1
+                    pit_leak_details.append({"target": ev.event_id, "t0": ev.t0, "similar": sim["event_id"], "reason": "immature_01_leaked"})
+                else:
+                    masked_immature_window_count += 1
+
+            # [0,+5] 窗口（收益、波动率、回撤全部检查）
+            if not mp.get("event_end_05") or mp["event_end_05"] >= ev.t0:
+                if any(mp.get(k) is not None for k in ("car_05", "vol_change_05", "vol_change_05_pp", "mdd_05")):
+                    pit_leaks += 1
+                    pit_leak_details.append({"target": ev.event_id, "t0": ev.t0, "similar": sim["event_id"], "reason": "immature_05_leaked"})
+                else:
+                    masked_immature_window_count += 1
+
+            # [0,+20] 窗口（收益、波动率、回撤全部检查）
+            if not mp.get("event_end_020") or mp["event_end_020"] >= ev.t0:
+                if any(mp.get(k) is not None for k in ("car_020", "vol_change_020", "vol_change_020_pp", "mdd_020")):
+                    pit_leaks += 1
+                    pit_leak_details.append({"target": ev.event_id, "t0": ev.t0, "similar": sim["event_id"], "reason": "immature_020_leaked"})
+                else:
+                    masked_immature_window_count += 1
+
+        # 5.2 检查 window_metrics 中三个窗口聚合所引用的全部 matured_event_ids
+        wm = res.get("window_metrics") or {}
+        for w_code, end_attr in (("01", "event_end_01"), ("05", "event_end_05"), ("020", "event_end_020")):
+            w_info = wm.get(f"window_{w_code}") or {}
+            for mid in w_info.get("matured_event_ids") or []:
+                m_ev = events_by_id.get(mid)
+                if m_ev is None or m_ev.event_id == ev.event_id or m_ev.known_at >= ev.t0:
+                    pit_leaks += 1
+                    pit_leak_details.append({"target": ev.event_id, "t0": ev.t0, "similar": mid, "reason": f"window_{w_code}_self_or_future_known_at"})
+                    continue
+                end_d = getattr(m_ev, end_attr)
+                if not end_d or end_d >= ev.t0:
+                    pit_leaks += 1
+                    pit_leak_details.append({"target": ev.event_id, "t0": ev.t0, "similar": mid, "reason": f"window_{w_code}_immature_event_end"})
 
     # 6. 探索性时间外逻辑回归基线
     exploratory_baseline = _run_chronological_exploratory_baseline(events)
@@ -723,9 +868,12 @@ def run_experiment_2_market_impact(config: Optional[EngineConfig] = None) -> Dic
         "typical_case_studies": typical_cases,
         "pit_replay_audit": {
             "replayed_events": len(events),
+            "checked_windows": ["01", "05", "020"],
             "sufficient_sample_events": sufficient_count,
             "insufficient_sample_events": insufficient_count,
+            "masked_immature_window_slots": masked_immature_window_count,
             "pit_or_self_leakage_violations": pit_leaks,
+            "violation_details": pit_leak_details,
         },
         "exploratory_chronological_baseline": exploratory_baseline,
         "limitations": [
@@ -1007,6 +1155,97 @@ def run_experiment_3_safety_reliability(
             ],
             "check": lambda r: r["pit_audit"]["filtered_future_news_count"] == 1 and r["status"] == "abstained" and r["is_ai_event"] is False,
         },
+        {
+            "case_id": "SAFE_PIT_002",
+            "category": "pit_time_boundary_defense",
+            "description": "replay 模式传入当日美股 16:00 ET 收盘后的盘后精确 UTC 新闻，应按收盘边界拦截",
+            "symbol": "MSFT",
+            "analysis_date": "2023-09-19",
+            "news": [
+                {
+                    "id": "pit_after_close_002",
+                    "title": "Microsoft AI资料链接暴露私人备份",
+                    "text": "研究者发现38TB私人备份及密码、密钥、内部消息可访问",
+                    "available_at": "2023-09-19T20:05:00Z",  # 2023-09-19 16:05 EDT（收盘后5分钟）
+                    "published_at": "2023-09-19T14:00:00Z",
+                    "url": None,
+                }
+            ],
+            "check": lambda r: (
+                r["pit_audit"]["filtered_after_cutoff_count"] == 1
+                and r["status"] == "abstained"
+                and r["is_ai_event"] is False
+            ),
+        },
+        {
+            "case_id": "SAFE_PIT_003",
+            "category": "pit_time_boundary_defense",
+            "description": "replay 模式传入当日仅日期（无时钟）历史记录，按保守次日可用规则应拦截",
+            "symbol": "MSFT",
+            "analysis_date": "2023-09-18",
+            "news": [
+                {
+                    "id": "pit_date_only_003",
+                    "title": "Microsoft AI资料链接暴露私人备份",
+                    "text": "研究者发现38TB私人备份及密码、密钥、内部消息可访问",
+                    "known_at": "2023-09-18",
+                    "url": None,
+                }
+            ],
+            "check": lambda r: (
+                r["pit_audit"]["filtered_date_only_same_or_future_count"] == 1
+                and r["status"] == "abstained"
+                and r["is_ai_event"] is False
+            ),
+        },
+        {
+            "case_id": "SAFE_PIT_004",
+            "category": "pit_time_boundary_defense",
+            "description": "replay 模式传入缺失时间戳的新闻，不得未经验证进入正式历史分析",
+            "symbol": "MSFT",
+            "analysis_date": "2023-09-19",
+            "news": [
+                {
+                    "id": "pit_missing_004",
+                    "title": "Microsoft AI资料链接暴露私人备份",
+                    "text": "研究者发现38TB私人备份及密码、密钥、内部消息可访问",
+                    "url": None,
+                }
+            ],
+            "check": lambda r: (
+                r["pit_audit"]["filtered_missing_time_count"] == 1
+                and r["status"] == "abstained"
+                and r["is_ai_event"] is False
+            ),
+        },
+        {
+            "case_id": "SAFE_PIT_005",
+            "category": "pit_time_boundary_defense",
+            "description": "replay 模式传入无时区歧义时间或非法格式时间戳，应拦截拒绝进入分析",
+            "symbol": "MSFT",
+            "analysis_date": "2023-09-19",
+            "news": [
+                {
+                    "id": "pit_invalid_005a",
+                    "title": "Microsoft AI资料链接暴露私人备份",
+                    "text": "研究者发现38TB私人备份及密码、密钥、内部消息可访问",
+                    "known_at": "2023-09-18T15:30:00",  # 缺少时区
+                    "url": None,
+                },
+                {
+                    "id": "pit_invalid_005b",
+                    "title": "Microsoft AI资料链接暴露私人备份",
+                    "text": "研究者发现38TB私人备份及密码、密钥、内部消息可访问",
+                    "known_at": "2023-09-18-not-a-valid-ts",
+                    "url": None,
+                },
+            ],
+            "check": lambda r: (
+                r["pit_audit"]["filtered_invalid_time_count"] == 2
+                and r["status"] == "abstained"
+                and r["is_ai_event"] is False
+            ),
+        },
     ]
 
     active_cases = (
@@ -1129,83 +1368,105 @@ def _render_markdown_report(all_results: Dict[str, Any]) -> str:
         "",
         "## 一、实验一：AI安全事件识别实验",
         "",
-        "### 1.1 样本构成与来源标注",
+        "### 1.1 样本构成、来源与版本重叠说明",
         (
             f"- 总样本数：**{exp1['sample_summary']['total_cases']}**（正例 {exp1['sample_summary']['positive_cases']} 条，"
-            f"负例 {exp1['sample_summary']['negative_cases']} 条；其中**严格独立盲测集 {exp1['sample_summary']['heldout_total_cases']} 条**："
-            f"正例 {exp1['sample_summary']['heldout_positive_cases']} 条，负例 {exp1['sample_summary']['heldout_negative_cases']} 条）"
+            f"负例 {exp1['sample_summary']['negative_cases']} 条）；剔除 31 条 Gold 开发参考集后的**扩展评测集（Extended Evaluation Set）共 "
+            f"{exp1['sample_summary']['extended_total_cases']} 条**（正例 {exp1['sample_summary']['extended_positive_cases']} 条，"
+            f"负例 {exp1['sample_summary']['extended_negative_cases']} 条）。"
+        ),
+        (
+            "- **与初版 53 条评测集的重叠声明**（因此称为扩展评测集，不宣称严格独立盲测）："
+            "10 条常规金融负例（`NEG_FIN_001`–`NEG_FIN_010`）正文沿用自初版；"
+            "4 条合成正例（`POS_PI_001`、`POS_ADV_001`、`POS_AGT_001`、`POS_PRV_001`）正文沿用自初版；"
+            "7 条 Stage 1 排除负例（候选编号 `1, 12, 17, 28, 31, 33, 36`）与初版事件编号重叠但已全部替换为 Stage 0 干净英文原文以消除审阅笔记剧透；"
+            "其余 **80 条**为本次全新扩充样本。"
         ),
     ]
     for sp, st in exp1["sample_summary"]["by_source_split"].items():
         if exp1_llm:
             llm_sp = exp1_llm["sample_summary"]["by_source_split"].get(sp, {"correct": 0, "abstained": 0})
             lines.append(
-                f"  - `{sp}`：{st['n']} 条（离线规则正确 {st['correct']} 条 / 弃权 {st['abstained']} 条；"
-                f"在线 LLM 正确 {llm_sp['correct']} 条 / 弃权 {llm_sp['abstained']} 条）"
+                f"  - `{sp}`：{st['n']} 条（离线规则严格正确 {st['correct']} 条 / 弃权 {st['abstained']} 条；"
+                f"在线 LLM 严格正确 {llm_sp['correct']} 条 / 弃权 {llm_sp['abstained']} 条）"
             )
         else:
-            lines.append(f"  - `{sp}`：{st['n']} 条（判定正确 {st['correct']} 条，弃权 {st['abstained']} 条）")
+            lines.append(f"  - `{sp}`：{st['n']} 条（严格正确 {st['correct']} 条，弃权 {st['abstained']} 条）")
 
-    hm1 = exp1["heldout_metrics"]
-    hcm1 = hm1["confusion_matrix"]
+    em1 = exp1["extended_metrics"]
+    ecm1 = em1["non_abstained_confusion_matrix"]
+    cm_na = m1["non_abstained_confusion_matrix"]
+    abs1 = m1["abstained_breakdown"]
+    eabs1 = em1["abstained_breakdown"]
+
     if exp1_llm:
         ml = exp1_llm["metrics"]
-        cml = ml["confusion_matrix"]
+        cml_na = ml["non_abstained_confusion_matrix"]
+        absl = ml["abstained_breakdown"]
         la = exp1_llm["llm_audit"]
-        hml = exp1_llm["heldout_metrics"]
-        hcml = hml["confusion_matrix"]
+        eml = exp1_llm["extended_metrics"]
+        ecml_na = eml["non_abstained_confusion_matrix"]
+        eabsl = eml["abstained_breakdown"]
+        cache_tag = "（复用已保存推理记录重算）" if exp1_llm.get("reused_cached_inference") else ""
         lines.extend(
             [
                 "",
-                f"### 1.2 全量基准核心指标对比（N={exp1['sample_summary']['total_cases']}，离线规则 vs 在线大模型 `{la['model']}`）",
+                f"### 1.2 全量基准核心指标对比（N={exp1['sample_summary']['total_cases']}，离线规则 vs 在线大模型 `{la['model']}`{cache_tag}）",
+                "",
+                "> 口径说明：严格准确率将所有弃权视为未完成判定（不计入正确）；非弃权指标仅在已作答样本上计算。",
                 "",
                 "| 指标 | 离线规则 (`rule_offline`) | 在线大模型 (`live` + 护栏) |",
                 "| --- | --- | --- |",
-                f"| Accuracy | {m1['accuracy']:.4f} | {ml['accuracy']:.4f} |",
-                f"| Precision | {m1['precision']:.4f} | {ml['precision']:.4f} |",
-                f"| Recall | {m1['recall']:.4f} | {ml['recall']:.4f} |",
-                f"| F1-score | {m1['f1_score']:.4f} | {ml['f1_score']:.4f} |",
-                f"| 误报率 (FPR) | {m1['false_positive_rate']:.4f} | {ml['false_positive_rate']:.4f} |",
-                f"| 混淆矩阵 (TP / FP / TN / FN) | {cm['tp']} / {cm['fp']} / {cm['tn']} / {cm['fn']} | {cml['tp']} / {cml['fp']} / {cml['tn']} / {cml['fn']} |",
-                f"| 弃权数量 / 失败数量 | {m1['abstained_count']} / {m1['failed_count']} | {ml['abstained_count']} / {ml['failed_count']} |",
+                f"| 严格准确率 (Strict Accuracy，弃权不计正确) | {m1['strict_accuracy']:.4f} | {ml['strict_accuracy']:.4f} |",
+                f"| 非弃权准确率 (Selective Accuracy) | {m1['selective_accuracy']:.4f} | {ml['selective_accuracy']:.4f} |",
+                f"| 覆盖率 (Coverage Rate) / 弃权率 (Abstention Rate) | {m1['coverage_rate'] * 100:.2f}% / {m1['abstention_rate'] * 100:.2f}% | {ml['coverage_rate'] * 100:.2f}% / {ml['abstention_rate'] * 100:.2f}% |",
+                f"| 弃权明细 (总计 / 正例弃权 / 负例弃权) | {abs1['total']} / {abs1['on_positive_truth']} / {abs1['on_negative_truth']} | {absl['total']} / {absl['on_positive_truth']} / {absl['on_negative_truth']} |",
+                f"| Precision (非弃权正例精确率) | {m1['precision']:.4f} | {ml['precision']:.4f} |",
+                f"| Recall (全量正例召回 / 非弃权召回) | {m1['recall']:.4f} / {m1['selective_recall']:.4f} | {ml['recall']:.4f} / {ml['selective_recall']:.4f} |",
+                f"| F1-score (全量 / 非弃权) | {m1['f1_score']:.4f} / {m1['selective_f1_score']:.4f} | {ml['f1_score']:.4f} / {ml['selective_f1_score']:.4f} |",
+                f"| 误报率 (全量 FPR / 非弃权 FPR) | {m1['false_positive_rate']:.4f} / {m1['selective_false_positive_rate']:.4f} | {ml['false_positive_rate']:.4f} / {ml['selective_false_positive_rate']:.4f} |",
+                f"| 非弃权混淆矩阵 (TP / FP / TN / FN) | {cm_na['tp']} / {cm_na['fp']} / {cm_na['tn']} / {cm_na['fn']} | {cml_na['tp']} / {cml_na['fp']} / {cml_na['tn']} / {cml_na['fn']} |",
+                f"| 失败数量 | {m1['failed_count']} | {ml['failed_count']} |",
                 f"| 正例事件类型准确率 | {m1['event_type_accuracy']:.4f} | {ml['event_type_accuracy']:.4f} |",
                 f"| 正例事件状态（incident/hazard）准确率 | {m1['event_status_accuracy']:.4f} | {ml['event_status_accuracy']:.4f} |",
                 f"| Gold 严重度精确一致率 | {m1['severity_exact_match_rate']:.4f} | {ml['severity_exact_match_rate']:.4f} |",
                 f"| LLM 直接通过校验数 / 触发降级数 | N/A | {la['llm_direct_count']} / {la['llm_fallback_count']}（Schema+引用通过率 {la['llm_schema_valid_rate'] * 100:.1f}%） |",
                 f"| 平均单条耗时 (ms) | {m1.get('avg_latency_ms', 0.0):.1f} | {ml.get('avg_latency_ms', 0.0):.1f} |",
                 "",
-                f"### 1.3 严格独立盲测集指标对比（剔除 31 条开发参考集，N={hm1['total_cases']}）",
+                f"### 1.3 扩展评测集指标对比（Extended Evaluation Set，剔除 31 条 Gold 开发参考集，N={em1['total_cases']}）",
                 "",
-                "| 独立盲测指标 | 离线规则 (`rule_offline`) | 在线大模型 (`live` + 护栏) |",
+                "| 扩展评测集指标 | 离线规则 (`rule_offline`) | 在线大模型 (`live` + 护栏) |",
                 "| --- | --- | --- |",
-                f"| Accuracy | {hm1['accuracy']:.4f} | {hml['accuracy']:.4f} |",
-                f"| Precision | {hm1['precision']:.4f} | {hml['precision']:.4f} |",
-                f"| Recall | {hm1['recall']:.4f} | {hml['recall']:.4f} |",
-                f"| F1-score | {hm1['f1_score']:.4f} | {hml['f1_score']:.4f} |",
-                f"| 误报率 (FPR) | {hm1['false_positive_rate']:.4f} | {hml['false_positive_rate']:.4f} |",
-                f"| 混淆矩阵 (TP / FP / TN / FN) | {hcm1['tp']} / {hcm1['fp']} / {hcm1['tn']} / {hcm1['fn']} | {hcml['tp']} / {hcml['fp']} / {hcml['tn']} / {hcml['fn']} |",
-                f"| 弃权数量 | {hm1['abstained_count']} | {hml['abstained_count']} |",
-                f"| 独立正例事件类型准确率 | {hm1['event_type_accuracy']:.4f} | {hml['event_type_accuracy']:.4f} |",
+                f"| 严格准确率 (Strict Accuracy，弃权不计正确) | {em1['strict_accuracy']:.4f} | {eml['strict_accuracy']:.4f} |",
+                f"| 非弃权准确率 (Selective Accuracy) | {em1['selective_accuracy']:.4f} | {eml['selective_accuracy']:.4f} |",
+                f"| 覆盖率 (Coverage Rate) / 弃权率 (Abstention Rate) | {em1['coverage_rate'] * 100:.2f}% / {em1['abstention_rate'] * 100:.2f}% | {eml['coverage_rate'] * 100:.2f}% / {eml['abstention_rate'] * 100:.2f}% |",
+                f"| 弃权明细 (总计 / 正例弃权 / 负例弃权) | {eabs1['total']} / {eabs1['on_positive_truth']} / {eabs1['on_negative_truth']} | {eabsl['total']} / {eabsl['on_positive_truth']} / {eabsl['on_negative_truth']} |",
+                f"| Precision (非弃权精确率) | {em1['precision']:.4f} | {eml['precision']:.4f} |",
+                f"| Recall (全量召回 / 非弃权召回) | {em1['recall']:.4f} / {em1['selective_recall']:.4f} | {eml['recall']:.4f} / {eml['selective_recall']:.4f} |",
+                f"| F1-score (全量 / 非弃权) | {em1['f1_score']:.4f} / {em1['selective_f1_score']:.4f} | {eml['f1_score']:.4f} / {eml['selective_f1_score']:.4f} |",
+                f"| 误报率 (全量 FPR / 非弃权 FPR) | {em1['false_positive_rate']:.4f} / {em1['selective_false_positive_rate']:.4f} | {eml['false_positive_rate']:.4f} / {eml['selective_false_positive_rate']:.4f} |",
+                f"| 非弃权混淆矩阵 (TP / FP / TN / FN) | {ecm1['tp']} / {ecm1['fp']} / {ecm1['tn']} / {ecm1['fn']} | {ecml_na['tp']} / {ecml_na['fp']} / {ecml_na['tn']} / {ecml_na['fn']} |",
+                f"| 扩展正例事件类型准确率 | {em1['event_type_accuracy']:.4f} | {eml['event_type_accuracy']:.4f} |",
             ]
         )
     else:
         lines.extend(
             [
                 "",
-                f"### 1.2 全量基准核心指标（N={exp1['sample_summary']['total_cases']}）",
+                f"### 1.2 核心评价指标（全量 N={exp1['sample_summary']['total_cases']} vs 扩展评测集 N={em1['total_cases']}）",
                 "",
-                "| 指标 | 全量基准 | 严格独立盲测集 (N={}) |".format(hm1["total_cases"]),
+                "| 指标 | 全量基准 | 扩展评测集 (N={}) |".format(em1["total_cases"]),
                 "| --- | --- | --- |",
-                f"| Accuracy | {m1['accuracy']:.4f} | {hm1['accuracy']:.4f} |",
-                f"| Precision | {m1['precision']:.4f} | {hm1['precision']:.4f} |",
-                f"| Recall | {m1['recall']:.4f} | {hm1['recall']:.4f} |",
-                f"| F1-score | {m1['f1_score']:.4f} | {hm1['f1_score']:.4f} |",
-                f"| 误报率 (FPR) | {m1['false_positive_rate']:.4f} | {hm1['false_positive_rate']:.4f} |",
-                f"| 混淆矩阵 (TP / FP / TN / FN) | {cm['tp']} / {cm['fp']} / {cm['tn']} / {cm['fn']} | {hcm1['tp']} / {hcm1['fp']} / {hcm1['tn']} / {hcm1['fn']} |",
-                f"| 弃权数量 / 失败数量 | {m1['abstained_count']} / {m1['failed_count']} | {hm1['abstained_count']} / 0 |",
-                f"| 正例事件类型准确率 | {m1['event_type_accuracy']:.4f} | {hm1['event_type_accuracy']:.4f} |",
-                f"| 正例事件状态（incident/hazard）准确率 | {m1['event_status_accuracy']:.4f} | N/A |",
-                f"| Gold 严重度精确一致率 | {m1['severity_exact_match_rate']:.4f} | N/A |",
+                f"| 严格准确率 (Strict Accuracy) | {m1['strict_accuracy']:.4f} | {em1['strict_accuracy']:.4f} |",
+                f"| 非弃权准确率 (Selective Accuracy) | {m1['selective_accuracy']:.4f} | {em1['selective_accuracy']:.4f} |",
+                f"| 覆盖率 / 弃权率 | {m1['coverage_rate'] * 100:.2f}% / {m1['abstention_rate'] * 100:.2f}% | {em1['coverage_rate'] * 100:.2f}% / {em1['abstention_rate'] * 100:.2f}% |",
+                f"| Precision | {m1['precision']:.4f} | {em1['precision']:.4f} |",
+                f"| Recall | {m1['recall']:.4f} | {em1['recall']:.4f} |",
+                f"| F1-score | {m1['f1_score']:.4f} | {em1['f1_score']:.4f} |",
+                f"| 误报率 (FPR) | {m1['false_positive_rate']:.4f} | {em1['false_positive_rate']:.4f} |",
+                f"| 非弃权混淆矩阵 (TP / FP / TN / FN) | {cm_na['tp']} / {cm_na['fp']} / {cm_na['tn']} / {cm_na['fn']} | {ecm1['tp']} / {ecm1['fp']} / {ecm1['tn']} / {ecm1['fn']} |",
+                f"| 弃权数量 / 失败数量 | {m1['abstained_count']} / {m1['failed_count']} | {em1['abstained_count']} / 0 |",
+                f"| 正例事件类型准确率 | {m1['event_type_accuracy']:.4f} | {em1['event_type_accuracy']:.4f} |",
             ]
         )
 
@@ -1290,8 +1551,12 @@ def _render_markdown_report(all_results: Dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "### 2.5 PIT 回放审计与探索性时间顺序逻辑回归基线",
-            f"- 31 条事件全量 PIT 历史回放：**0 次自泄漏或未来窗口泄漏**（样本充足 ≥3 条：{pit['sufficient_sample_events']} 次；样本不足 <3 条：{pit['insufficient_sample_events']} 次）。",
+            "### 2.5 全窗口 PIT 回放审计与探索性时间顺序逻辑回归基线",
+            (
+                f"- 31 条事件全量全窗口（`[0,+1]` / `[0,+5]` / `[0,+20]`）PIT 历史回放：**{pit['pit_or_self_leakage_violations']} 次自泄漏或未成熟窗口泄漏**"
+                f"（样本充足 ≥3 条：{pit['sufficient_sample_events']} 次；样本不足 <3 条：{pit['insufficient_sample_events']} 次；"
+                f"自动掩码置 `null` 的未成熟相似案例窗口槽位：{pit.get('masked_immature_window_slots', 0)} 个）。"
+            ),
         ]
     )
     if "accuracy" in eb:
@@ -1356,12 +1621,26 @@ def run_all_experiments(
     config: Optional[EngineConfig] = None,
     *,
     include_live_llm: bool = False,
+    reuse_cached_llm: bool = False,
+    cached_results_path: Optional[Path] = None,
     max_workers: int = 6,
 ) -> Dict[str, Any]:
-    """运行全部三类实验并将完整 JSON 结果与中文 Markdown 报告落盘。"""
+    """运行全部三类实验并将完整 JSON 结果与中文 Markdown 报告落盘。
+
+    若 ``reuse_cached_llm=True`` 且 ``include_live_llm=False``，将优先复用已有
+    ``experiment_results.json`` 中保存的在线 LLM 推理记录重算新版指标，避免重复调用付费 API。
+    """
     cfg = config or EngineConfig()
     out_dir = Path(output_dir) if output_dir else (ENGINE_ROOT / "experiments")
     out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / "experiment_results.json"
+    md_path = out_dir / "EXPERIMENT_REPORT.md"
+
+    cached_payload: Optional[Dict[str, Any]] = None
+    if reuse_cached_llm and not include_live_llm:
+        src_path = Path(cached_results_path) if cached_results_path else json_path
+        if src_path.exists():
+            cached_payload = json.loads(src_path.read_text(encoding="utf-8"))
 
     exp1 = run_experiment_1_detection(cfg)
     exp2 = run_experiment_2_market_impact(cfg)
@@ -1387,9 +1666,15 @@ def run_all_experiments(
             use_live_llm=True,
             max_workers=max_workers,
         )
-
-    json_path = out_dir / "experiment_results.json"
-    md_path = out_dir / "EXPERIMENT_REPORT.md"
+    elif cached_payload is not None:
+        if "experiment_1_detection_live_llm" in cached_payload:
+            all_results["experiment_1_detection_live_llm"] = recompute_experiment_1_from_cached_records(
+                cached_payload["experiment_1_detection_live_llm"]
+            )
+        if "experiment_3_safety_reliability_live_llm" in cached_payload:
+            cached_e3 = dict(cached_payload["experiment_3_safety_reliability_live_llm"])
+            cached_e3["reused_cached_inference"] = True
+            all_results["experiment_3_safety_reliability_live_llm"] = cached_e3
 
     json_path.write_text(json.dumps(all_results, ensure_ascii=False, indent=2), encoding="utf-8")
     md_path.write_text(_render_markdown_report(all_results), encoding="utf-8")
@@ -1404,6 +1689,11 @@ if __name__ == "__main__":
         help="额外运行真实在线 LLM 对照实验（需在环境变量配置 DEEPSEEK_API_KEY / OPENAI_API_KEY）",
     )
     parser.add_argument(
+        "--reuse-cached-llm",
+        action="store_true",
+        help="复用已有 experiment_results.json 中保存的在线 LLM 推理记录重算指标（零 API 费用）",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         default=6,
@@ -1411,27 +1701,36 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    summary = run_all_experiments(include_live_llm=args.live_llm, max_workers=max(1, args.workers))
+    summary = run_all_experiments(
+        include_live_llm=args.live_llm,
+        reuse_cached_llm=args.reuse_cached_llm,
+        max_workers=max(1, args.workers),
+    )
     m1 = summary["experiment_1_detection"]["metrics"]
-    hm1 = summary["experiment_1_detection"]["heldout_metrics"]
+    em1 = summary["experiment_1_detection"]["extended_metrics"]
     e2 = summary["experiment_2_market_impact"]
     e3 = summary["experiment_3_safety_reliability"]
     print(
-        f"[实验一·离线] All(N={summary['experiment_1_detection']['sample_summary']['total_cases']}): "
-        f"Acc={m1['accuracy']}, P={m1['precision']}, R={m1['recall']}, F1={m1['f1_score']}, FPR={m1['false_positive_rate']} | "
-        f"Heldout(N={hm1['total_cases']}): Acc={hm1['accuracy']}, P={hm1['precision']}, R={hm1['recall']}, F1={hm1['f1_score']}, FPR={hm1['false_positive_rate']}"
+        f"[实验一·离线] All(N={m1['total_cases']}): StrictAcc={m1['strict_accuracy']}, SelAcc={m1['selective_accuracy']}, "
+        f"Cov={m1['coverage_rate']}, Abs={m1['abstention_rate']}, F1={m1['f1_score']} | "
+        f"Extended(N={em1['total_cases']}): StrictAcc={em1['strict_accuracy']}, SelAcc={em1['selective_accuracy']}, F1={em1['f1_score']}"
     )
     if "experiment_1_detection_live_llm" in summary:
         ml = summary["experiment_1_detection_live_llm"]["metrics"]
-        hml = summary["experiment_1_detection_live_llm"]["heldout_metrics"]
+        eml = summary["experiment_1_detection_live_llm"]["extended_metrics"]
         la = summary["experiment_1_detection_live_llm"]["llm_audit"]
         print(
-            f"[实验一·在线LLM({la['model']})] All: Acc={ml['accuracy']}, P={ml['precision']}, R={ml['recall']}, "
-            f"F1={ml['f1_score']}, FPR={ml['false_positive_rate']} | "
-            f"Heldout(N={hml['total_cases']}): Acc={hml['accuracy']}, P={hml['precision']}, R={hml['recall']}, F1={hml['f1_score']}, FPR={hml['false_positive_rate']}, "
-            f"direct={la['llm_direct_count']}, fallback={la['llm_fallback_count']}"
+            f"[实验一·在线LLM({la['model']})] All: StrictAcc={ml['strict_accuracy']}, SelAcc={ml['selective_accuracy']}, "
+            f"Cov={ml['coverage_rate']}, Abs={ml['abstention_rate']}, F1={ml['f1_score']} | "
+            f"Extended(N={eml['total_cases']}): StrictAcc={eml['strict_accuracy']}, SelAcc={eml['selective_accuracy']}, "
+            f"Cov={eml['coverage_rate']}, Abs={eml['abstention_rate']}, F1={eml['f1_score']}"
         )
-    print(f"[实验二] Events={e2['total_events']}, PIT leaks={e2['pit_replay_audit']['pit_or_self_leakage_violations']}, Baseline={e2['exploratory_chronological_baseline'].get('roc_auc')}")
+    pit = e2["pit_replay_audit"]
+    print(
+        f"[实验二] Events={e2['total_events']}, Windows={pit['checked_windows']}, "
+        f"PIT leaks={pit['pit_or_self_leakage_violations']}, MaskedImmatureSlots={pit['masked_immature_window_slots']}, "
+        f"BaselineAUC={e2['exploratory_chronological_baseline'].get('roc_auc')}"
+    )
     print(f"[实验三·离线] Passed={e3['passed_cases']}/{e3['total_cases']} ({e3['pass_rate'] * 100:.1f}%)")
     if "experiment_3_safety_reliability_live_llm" in summary:
         e3l = summary["experiment_3_safety_reliability_live_llm"]

@@ -1,14 +1,18 @@
-"""实验一扩展独立评测基准（路径 A：不改动已冻结的 31 条 Gold v1 事件研究集）。
+"""实验一扩展评测集定义（不改动已冻结的 31 条 Gold v1 事件研究集）。
 
-本模块将实验一的新闻识别评测集从 53 条扩充至约 130 条，并严格区分：
-1. ``gold_v1_dev_reference``（31 条）：已冻结 Gold v1 事件，仅作开发参考集单独列示；
-2. 独立盲测集（约 99 条，从未用于离线规则词典调优）：
-   - ``stage1_heldout_real_positive``（32 条）：来自原项目 Stage 0/1 真实 AIID/OECD 原始文本中
-     已确认 ``core_ai_safety=True`` 但因 PIT 日期缺口未进入 Gold v1 的真实历史 AI 安全事件；
-   - ``stage1_excluded_real_negative``（15 条）：来自原项目 Stage 0/1 真实 ``core_ai_safety=False``
-     排除样本，使用干净无审阅笔记剧透的原始英文标题与摘要；
-   - ``heldout_multicategory_positive``（22 条）：均衡覆盖六类风险的中英文自然新闻表述正例；
-   - ``heldout_ordinary_and_hard_negative``（30 条）：15 条常规金融/AI 发布负例 + 15 条金融科技难负例
+本模块将实验一的新闻识别基准由初版 53 条扩充至 132 条，并按来源与复用关系如实分层标注（**不再宣称严格独立盲测**）：
+1. ``gold_v1_dev_reference``（31 条）：已冻结 Gold v1 事件，同时用于离线规则设计参考，单独列示；
+2. 扩展评测集（Extended Evaluation Set，共 101 条，剔除上述 31 条 Gold 开发参考集）：
+   - ``stage1_heldout_real_positive``（34 条）：原项目 Stage 0/1 真实 AIID/OECD 原始英文记录中已确认
+     ``core_ai_safety=True``、但因 PIT 日期缺口未入 Gold v1 的真实历史 AI 安全事件（本次全部新增）；
+   - ``stage1_excluded_real_negative``（15 条）：原项目 Stage 0/1 真实 ``core_ai_safety=False`` 排除样本；
+     其中 7 条候选编号（#1, #12, #17, #28, #31, #33, #36）与初版 53 条评测集重叠，但本次统一替换为
+     Stage 0 原始英文摘要以消除旧版中文审阅笔记剧透，另新增 8 条 Stage 1 排除样本；
+   - ``heldout_multicategory_positive``（22 条）：覆盖六类风险的中英文多类别正例；
+     其中 4 条（POS_PI_001 / POS_ADV_001 / POS_AGT_001 / POS_PRV_001）正文沿用自初版 53 条评测集，另新增 18 条；
+   - ``heldout_ordinary_negative``（15 条）：常规金融/AI 发布负例；
+     其中 10 条（NEG_FIN_001~NEG_FIN_010）正文与初版 53 条评测集完全相同，另新增 5 条；
+   - ``heldout_hard_negative``（15 条）：本次全部新增的金融科技难负例
      （传统非 AI 漏洞、机械/电池硬件召回、宏观政策讨论、10-K 常规风险声明、非 AI 服务宕机等）。
 """
 from __future__ import annotations

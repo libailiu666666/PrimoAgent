@@ -135,3 +135,64 @@ def test_sufficient_sample_impact_and_multi_window_calculation() -> None:
     assert exp_pred["exploratory_only"] is True
     assert exp_pred["available"] is True
     assert 0.0 <= exp_pred["predicted_downside_probability"] <= 1.0
+
+
+def test_immature_5d_and_20d_windows_masked_in_similar_events() -> None:
+    """回归测试 P0-1：验证 2023-05-26/30 TSLA 与 2025-07-16 META 回放中未成熟 5日/20日指标一律置 None。"""
+    events = load_historical_events()
+
+    # 1. 2023-05-26 和 2023-05-30 的 TSLA 回放不得提前返回 2023-06-13 才结束的 20日 CAR/波动/回撤
+    for replay_date in ("2023-05-26", "2023-05-30"):
+        top_sim, _, _ = retrieve_similar_events(
+            events,
+            symbol="TSLA",
+            event_type="safety_critical_ai_failure",
+            severity="medium",
+            event_status="incident",
+            analysis_date=replay_date,
+            window="01",
+            top_k=10,
+        )
+        assert len(top_sim) > 0
+        for sim in top_sim:
+            mp = sim["market_performance"]
+            assert mp["event_end_01"] < replay_date
+            if not mp["event_end_05"] or mp["event_end_05"] >= replay_date:
+                assert mp["window_maturity"]["05"] is False
+                assert mp["car_05"] is None
+                assert mp["vol_change_05"] is None
+                assert mp["vol_change_05_pp"] is None
+                assert mp["mdd_05"] is None
+            if not mp["event_end_020"] or mp["event_end_020"] >= replay_date:
+                assert mp["window_maturity"]["020"] is False
+                assert mp["car_020"] is None
+                assert mp["vol_change_020"] is None
+                assert mp["vol_change_020_pp"] is None
+                assert mp["mdd_020"] is None
+        # 确认其中确实存在 2023-06-13 结束的历史事件且其 20日指标已被掩码置 None
+        jun13 = [s for s in top_sim if s["market_performance"]["event_end_020"] == "2023-06-13"]
+        assert len(jun13) >= 1
+        assert jun13[0]["market_performance"]["car_020"] is None
+        assert jun13[0]["market_performance"]["mdd_020"] is None
+
+    # 2. 2025-07-16 的 META 回放不得提前返回 MCD 事件（2025-07-17 / 2025-08-07 结束）的 5日及 20日指标
+    meta_sim, _, _ = retrieve_similar_events(
+        events,
+        symbol="META",
+        event_type="privacy_data_leakage",
+        severity="medium",
+        event_status="hazard",
+        analysis_date="2025-07-16",
+        window="01",
+        top_k=10,
+    )
+    mcd_hits = [s for s in meta_sim if s["symbol"] == "MCD"]
+    assert len(mcd_hits) == 1
+    mcd_mp = mcd_hits[0]["market_performance"]
+    assert mcd_mp["event_end_01"] < "2025-07-16"
+    assert mcd_mp["car_01"] is not None
+    assert mcd_mp["window_maturity"]["01"] is True
+    assert mcd_mp["window_maturity"]["05"] is False
+    assert mcd_mp["window_maturity"]["020"] is False
+    for k in ("car_05", "vol_change_05", "vol_change_05_pp", "mdd_05", "car_020", "vol_change_020", "vol_change_020_pp", "mdd_020"):
+        assert mcd_mp[k] is None

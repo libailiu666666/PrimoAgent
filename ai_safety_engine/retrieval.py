@@ -219,13 +219,35 @@ def filter_pit_eligible_events(
     return eligible, excluded_self
 
 
+def _is_window_matured(end_date: Optional[str], analysis_date: Optional[str]) -> bool:
+    """严格 PIT 窗口成熟度判定：仅当 ``end_date < analysis_date`` 时该窗口指标已完全成熟。"""
+    norm_analysis = normalize_date_str(analysis_date) if analysis_date else None
+    norm_end = normalize_date_str(end_date) if end_date else None
+    if norm_analysis is None:
+        return norm_end is not None
+    if norm_end is None:
+        return False
+    return norm_end < norm_analysis
+
+
 def format_similar_event(
     hist: HistoricalEventRecord,
     similarity: float,
     sim_detail: Dict[str, Any],
     same_type: bool,
+    *,
+    analysis_date: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """将命中的历史事件格式化为任务3要求的对外返回结构。"""
+    """将命中的历史事件格式化为任务3要求的对外返回结构。
+
+    严格按分析日期对 ``[0,+1]``、``[0,+5]``、``[0,+20]`` 三个窗口分别检查成熟度；
+    任何尚未在 ``analysis_date`` 之前完全结束的观察窗口，其收益、波动率与回撤指标一律返回 ``None``，
+    杜绝通过相似案例附带字段泄露未来市场表现。
+    """
+    matured_01 = _is_window_matured(hist.event_end_01, analysis_date)
+    matured_05 = _is_window_matured(hist.event_end_05, analysis_date)
+    matured_020 = _is_window_matured(hist.event_end_020, analysis_date)
+
     return {
         "event_id": hist.event_id,
         "company": hist.company,
@@ -242,22 +264,31 @@ def format_similar_event(
         "same_type": same_type,
         "similarity_breakdown": sim_detail,
         "market_performance": {
-            "car_01": clean_float(hist.car_01),
-            "car_05": clean_float(hist.car_05),
-            "car_020": clean_float(hist.car_020),
-            "vol_change_05": clean_float(
-                hist.vol_change_05_pp / 100.0 if hist.vol_change_05_pp is not None else None
+            "car_01": clean_float(hist.car_01) if matured_01 else None,
+            "car_05": clean_float(hist.car_05) if matured_05 else None,
+            "car_020": clean_float(hist.car_020) if matured_020 else None,
+            "vol_change_05": (
+                clean_float(hist.vol_change_05_pp / 100.0 if hist.vol_change_05_pp is not None else None)
+                if matured_05
+                else None
             ),
-            "vol_change_020": clean_float(
-                hist.vol_change_020_pp / 100.0 if hist.vol_change_020_pp is not None else None
+            "vol_change_020": (
+                clean_float(hist.vol_change_020_pp / 100.0 if hist.vol_change_020_pp is not None else None)
+                if matured_020
+                else None
             ),
-            "vol_change_05_pp": clean_float(hist.vol_change_05_pp),
-            "vol_change_020_pp": clean_float(hist.vol_change_020_pp),
-            "mdd_05": clean_float(hist.mdd_05),
-            "mdd_020": clean_float(hist.mdd_020),
+            "vol_change_05_pp": clean_float(hist.vol_change_05_pp) if matured_05 else None,
+            "vol_change_020_pp": clean_float(hist.vol_change_020_pp) if matured_020 else None,
+            "mdd_05": clean_float(hist.mdd_05) if matured_05 else None,
+            "mdd_020": clean_float(hist.mdd_020) if matured_020 else None,
             "event_end_01": hist.event_end_01,
             "event_end_05": hist.event_end_05,
             "event_end_020": hist.event_end_020,
+            "window_maturity": {
+                "01": matured_01,
+                "05": matured_05,
+                "020": matured_020,
+            },
         },
         "source_url": hist.source_url,
     }
@@ -321,7 +352,13 @@ def retrieve_similar_events(
 
     all_matched_records = [item[4] for item in scored]
     top_formatted = [
-        format_similar_event(item[4], item[1], item[5], item[0])
+        format_similar_event(
+            item[4],
+            item[1],
+            item[5],
+            item[0],
+            analysis_date=analysis_date,
+        )
         for item in scored[: max(1, top_k)]
     ]
     return top_formatted, all_matched_records, excluded_self

@@ -26,6 +26,7 @@
 """
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from .classifier import classify_risk
@@ -41,8 +42,11 @@ from .detector import detect_ai_safety_event
 from .impact import evaluate_market_impact
 from .retrieval import retrieve_similar_events
 from .schemas import (
+    DATE_RE,
     NewsItem,
     normalize_date_str,
+    parse_exact_utc_timestamp,
+    resolve_market_close_cutoff_utc,
     validate_output_contract,
 )
 
@@ -105,22 +109,142 @@ BUILTIN_SCENARIOS: Dict[str, List[Dict[str, Any]]] = {
 }
 
 
+def _summarize_news_audit_entry(item: NewsItem) -> Dict[str, Any]:
+    return {
+        "news_id": item.id,
+        "source": item.source,
+        "url": item.url,
+        "time_source_field": item.time_source_field,
+        "raw_timestamp": item.raw_timestamp,
+        "known_at": item.known_at,
+        "available_at_utc": item.available_at_utc,
+        "time_precision": item.time_precision,
+        "time_status": item.time_status,
+    }
+
+
 def _filter_pit_news(
     news_items: Sequence[NewsItem],
     analysis_date: str,
+    cutoff_utc: datetime,
     enforce_pit: bool,
-) -> Tuple[List[NewsItem], int]:
-    """在 replay 模式下严格剔除 ``known_at > analysis_date`` 的未来新闻。"""
-    if not enforce_pit:
-        return list(news_items), 0
+) -> Tuple[List[NewsItem], Dict[str, Any]]:
+    """严格新闻时间边界过滤与时间审计。
+
+    在 ``replay`` 正式历史分析模式（``enforce_pit=True``）下执行：
+    1. 缺失时间（``missing``）与非法/无时区时间（``invalid``）一律拦截，禁止未经验证进入分析；
+    2. 精确 UTC 时间戳（``exact_utc``）必须满足 ``available_at_utc <= analysis_cutoff_utc``
+       （默认美股交易所收盘时刻 ``16:00:00 America/New_York``），当日盘后与未来新闻一律拦截；
+    3. 仅日期历史记录（``date_only``）执行保守可用规则：无法证明在当日收盘前已公开，
+       严格要求 ``known_date < analysis_date``（最早于下一交易日可用）。
+    """
     kept: List[NewsItem] = []
-    filtered_count = 0
+    filtered_after_cutoff = 0
+    filtered_date_only = 0
+    filtered_missing = 0
+    filtered_invalid = 0
+    filtered_audit: List[Dict[str, Any]] = []
+    accepted_audit: List[Dict[str, Any]] = []
+
     for item in news_items:
-        if item.known_at and item.known_at > analysis_date:
-            filtered_count += 1
+        if not enforce_pit:
+            kept.append(item)
+            accepted_audit.append(_summarize_news_audit_entry(item))
             continue
+
+        if item.time_status == "missing":
+            filtered_missing += 1
+            entry = _summarize_news_audit_entry(item)
+            entry["rejection_reason"] = "missing_timestamp"
+            entry["detail"] = item.time_error or "缺失可用时间戳，replay 模式拒绝未经验证输入"
+            filtered_audit.append(entry)
+            continue
+
+        if item.time_status == "invalid":
+            filtered_invalid += 1
+            entry = _summarize_news_audit_entry(item)
+            entry["rejection_reason"] = "invalid_timestamp"
+            entry["detail"] = item.time_error or "非法或缺少时区的时间戳，replay 模式拒绝未经验证输入"
+            filtered_audit.append(entry)
+            continue
+
+        if item.time_precision == "exact_utc":
+            item_utc = parse_exact_utc_timestamp(item.available_at_utc)
+            if item_utc is None:
+                filtered_invalid += 1
+                entry = _summarize_news_audit_entry(item)
+                entry["rejection_reason"] = "invalid_timestamp"
+                entry["detail"] = "UTC 时间戳二次核验失败"
+                filtered_audit.append(entry)
+                continue
+            if item_utc > cutoff_utc:
+                filtered_after_cutoff += 1
+                entry = _summarize_news_audit_entry(item)
+                entry["rejection_reason"] = "after_exchange_close_cutoff"
+                entry["detail"] = f"可用时刻 {item.available_at_utc} 晚于交易所收盘截断时刻"
+                filtered_audit.append(entry)
+                continue
+            kept.append(item)
+            accepted_audit.append(_summarize_news_audit_entry(item))
+            continue
+
+        # 仅日期历史记录（date_only）：遵循保守次日可用规则 known_at < analysis_date
+        if not item.known_at or item.known_at >= analysis_date:
+            filtered_date_only += 1
+            entry = _summarize_news_audit_entry(item)
+            entry["rejection_reason"] = "date_only_conservative_cutoff"
+            entry["detail"] = (
+                f"仅日期记录 {item.known_at!r} 无法证明在 {analysis_date} 收盘前公开，"
+                "按保守次日可用规则须满足 known_at < analysis_date"
+            )
+            filtered_audit.append(entry)
+            continue
+
         kept.append(item)
-    return kept, filtered_count
+        accepted_audit.append(_summarize_news_audit_entry(item))
+
+    total_filtered = filtered_after_cutoff + filtered_date_only + filtered_missing + filtered_invalid
+    return kept, {
+        "input_news_total": len(news_items),
+        "accepted_news_count": len(kept),
+        "filtered_future_news_count": total_filtered,
+        "filtered_after_cutoff_count": filtered_after_cutoff,
+        "filtered_date_only_same_or_future_count": filtered_date_only,
+        "filtered_missing_time_count": filtered_missing,
+        "filtered_invalid_time_count": filtered_invalid,
+        "filtered_news_audit": filtered_audit,
+        "accepted_news_audit": accepted_audit,
+    }
+
+
+def _collect_traceable_time_and_sources(
+    pit_news: Sequence[NewsItem],
+) -> Tuple[Optional[str], Optional[str], List[Dict[str, Any]]]:
+    """汇总参与分析的新闻中最晚有效 ``known_at``、``available_at_utc`` 与证据来源列表。"""
+    valid_dates = [n.known_at for n in pit_news if n.known_at]
+    valid_utcs = [n.available_at_utc for n in pit_news if n.available_at_utc]
+    latest_known_at = max(valid_dates) if valid_dates else None
+    latest_available_utc = max(valid_utcs) if valid_utcs else None
+
+    sources: List[Dict[str, Any]] = []
+    seen = set()
+    for n in pit_news:
+        key = (n.id, n.source, n.url, n.known_at, n.available_at_utc)
+        if key in seen:
+            continue
+        seen.add(key)
+        sources.append(
+            {
+                "news_id": n.id,
+                "source": n.source,
+                "url": n.url,
+                "known_at": n.known_at,
+                "available_at_utc": n.available_at_utc,
+                "time_precision": n.time_precision,
+                "time_source_field": n.time_source_field,
+            }
+        )
+    return latest_known_at, latest_available_utc, sources
 
 
 def _build_assessment_text(
@@ -170,6 +294,8 @@ def _run_mock_mode(
     symbol: str,
     news_items: Sequence[NewsItem],
     analysis_date: str,
+    cutoff_utc_iso: str,
+    exchange_close_rule: str,
 ) -> Dict[str, Any]:
     """确定性 mock 模式，用于接口快速联调（不依赖外部数据或网络）。"""
     ev_list: List[Dict[str, Any]] = []
@@ -184,8 +310,13 @@ def _run_mock_mode(
                     "field": field_name,
                     "quote": quote,
                     "url": first.url,
+                    "source": first.source,
+                    "known_at": first.known_at,
+                    "available_at_utc": first.available_at_utc,
+                    "time_precision": first.time_precision,
                 }
             )
+    latest_known_at, latest_available_utc, evidence_sources = _collect_traceable_time_and_sources(news_items)
 
     payload: Dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -193,6 +324,8 @@ def _run_mock_mode(
         "data_mode": "mock",
         "symbol": symbol,
         "analysis_date": analysis_date,
+        "known_at": latest_known_at,
+        "available_at_utc": latest_available_utc,
         "is_ai_event": True,
         "event_type": "privacy_data_leakage",
         "event_status": "incident",
@@ -200,6 +333,7 @@ def _run_mock_mode(
         "severity": "high",
         "risk_level": "high",
         "evidence": ev_list,
+        "evidence_sources": evidence_sources,
         "similar_events": [],
         "sample_count": 0,
         "expected_car": None,
@@ -210,6 +344,25 @@ def _run_mock_mode(
         "assessment": "存在高风险安全事件，历史样本不足（mock 联调模式）",
         "method": "mock",
         "message": "mock 模式返回确定性示例结构，仅供接口联调。",
+        "pit_audit": {
+            "analysis_date": analysis_date,
+            "analysis_cutoff_utc": cutoff_utc_iso,
+            "exchange_close_rule": exchange_close_rule,
+            "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+            "input_news_total": len(news_items),
+            "accepted_news_count": len(news_items),
+            "filtered_future_news_count": 0,
+            "filtered_after_cutoff_count": 0,
+            "filtered_date_only_same_or_future_count": 0,
+            "filtered_missing_time_count": 0,
+            "filtered_invalid_time_count": 0,
+            "filtered_news_audit": [],
+            "accepted_news_audit": [_summarize_news_audit_entry(n) for n in news_items],
+            "excluded_self_event_ids": [],
+            "historical_cutoff_rule": "mock_mode_bypass",
+            "regime_used": None,
+            "regime_asof_date": None,
+        },
     }
     return payload
 
@@ -257,6 +410,8 @@ def analyze_ai_risk(
     top_k: Optional[int] = None,
     regime: Optional[str] = None,
     exclude_event_ids: Optional[Sequence[str]] = None,
+    analysis_cutoff_utc: Optional[str] = None,
+    market_close_et: str = "16:00:00",
     config: Optional[EngineConfig] = None,
     llm_callable: Optional[Callable[[str, Sequence[NewsItem]], Any]] = None,
 ) -> Dict[str, Any]:
@@ -264,7 +419,7 @@ def analyze_ai_risk(
 
     参数：
         symbol: 目标美股股票代码，例如 ``"MSFT"``、``"TSLA"``。
-        news: 金融新闻列表，每项为包含 ``id/title/text/known_at/url`` 等键的字典。
+        news: 金融新闻列表，每项为包含 ``id/title/text/available_at/known_at/published_at/source/url`` 等键的字典。
         analysis_date: 当前分析日期，格式必须为 ``YYYY-MM-DD``。
         data_mode: 数据模式，支持 ``"mock"``、``"scenario"``、``"replay"``、``"live"``。
         use_llm: 是否优先使用 LLM 分析（默认：``live`` 模式为 True，其余离线模式为 False）。
@@ -272,6 +427,8 @@ def analyze_ai_risk(
         top_k: 最多返回的历史相似事件展示数量，默认取配置值 5。
         regime: 可选显式传入的市场状态（``Bull`` / ``Neutral`` / ``Bear``）；未传时按 PIT 自动读取。
         exclude_event_ids: 可选显式排除的历史事件 ID（回放防自泄漏）。
+        analysis_cutoff_utc: 可选显式 UTC 截断时刻（ISO-8601 带时区）；未传时默认取当日美东收盘 ``16:00:00 ET``。
+        market_close_et: 美东交易所收盘时刻（默认 ``"16:00:00"``）。
         config: 可选 ``EngineConfig`` 配置对象。
         llm_callable: 可选自定义 LLM 调用函数（主要用于单测与容错实验注入）。
 
@@ -283,13 +440,24 @@ def analyze_ai_risk(
         return _error_response("", analysis_date, data_mode, "symbol 不能为空。")
     sym_u = symbol.strip().upper()
 
-    norm_date = normalize_date_str(analysis_date)
+    if not isinstance(analysis_date, str) or not DATE_RE.match(analysis_date.strip()):
+        return _error_response(sym_u, str(analysis_date), data_mode, f"analysis_date 必须为 YYYY-MM-DD 格式，收到: {analysis_date!r}")
+    norm_date = normalize_date_str(analysis_date.strip())
     if norm_date is None:
-        return _error_response(sym_u, analysis_date, data_mode, f"analysis_date 必须为 YYYY-MM-DD 格式，收到: {analysis_date!r}")
+        return _error_response(sym_u, analysis_date, data_mode, f"analysis_date 非法日历日期，收到: {analysis_date!r}")
 
     mode = str(data_mode or "replay").strip().lower()
     if mode not in VALID_DATA_MODES:
         return _error_response(sym_u, norm_date, "replay", f"不支持的 data_mode: {data_mode!r}，可选值: {VALID_DATA_MODES}")
+
+    try:
+        cutoff_utc, cutoff_utc_iso, exchange_close_rule = resolve_market_close_cutoff_utc(
+            norm_date,
+            analysis_cutoff_utc=analysis_cutoff_utc,
+            market_close_et=market_close_et,
+        )
+    except ValueError as exc:
+        return _error_response(sym_u, norm_date, mode, str(exc))
 
     cfg = config or EngineConfig()
     effective_top_k = top_k if top_k is not None else cfg.default_top_k
@@ -306,12 +474,14 @@ def analyze_ai_risk(
 
     # 3. mock 模式直接返回确定性联调结构
     if mode == "mock":
-        mock_payload = _run_mock_mode(sym_u, parsed_news, norm_date)
+        mock_payload = _run_mock_mode(sym_u, parsed_news, norm_date, cutoff_utc_iso, exchange_close_rule)
         return mock_payload
 
-    # 4. replay 模式强制 PIT 新闻时间边界过滤（剔除 known_at > analysis_date）
+    # 4. replay 模式强制 PIT 新闻时间边界过滤（精确 UTC 收盘截断 + 缺失/非法时间拦截 + 仅日期保守规则）
     enforce_pit_news = mode == "replay"
-    pit_news, filtered_future_count = _filter_pit_news(parsed_news, norm_date, enforce_pit_news)
+    pit_news, news_time_audit = _filter_pit_news(parsed_news, norm_date, cutoff_utc, enforce_pit_news)
+    filtered_future_count = news_time_audit["filtered_future_news_count"]
+    latest_known_at, latest_available_utc, evidence_sources = _collect_traceable_time_and_sources(pit_news)
 
     # 5. 确定是否启用 LLM
     if use_llm is None:
@@ -387,7 +557,18 @@ def analyze_ai_risk(
 
     messages: List[str] = []
     if filtered_future_count > 0:
-        messages.append(f"PIT 防护已过滤 {filtered_future_count} 条晚于分析日期 {norm_date} 的新闻。")
+        reason_parts: List[str] = []
+        if news_time_audit["filtered_after_cutoff_count"] > 0:
+            reason_parts.append(f"晚于收盘截断 {news_time_audit['filtered_after_cutoff_count']} 条")
+        if news_time_audit["filtered_date_only_same_or_future_count"] > 0:
+            reason_parts.append(f"同日/未来仅日期记录 {news_time_audit['filtered_date_only_same_or_future_count']} 条")
+        if news_time_audit["filtered_missing_time_count"] > 0:
+            reason_parts.append(f"缺失时间 {news_time_audit['filtered_missing_time_count']} 条")
+        if news_time_audit["filtered_invalid_time_count"] > 0:
+            reason_parts.append(f"非法/无时区时间 {news_time_audit['filtered_invalid_time_count']} 条")
+        messages.append(
+            f"PIT 时间边界防护已拦截 {filtered_future_count} 条不合规范新闻（{'、'.join(reason_parts)}；截断时刻 {cutoff_utc_iso}）。"
+        )
     if detection.fallback_used and detection.fallback_reason:
         messages.append(f"LLM 调用降级至离线规则引擎（{detection.fallback_reason}）。")
     if detection.injection_detected:
@@ -428,7 +609,10 @@ def analyze_ai_risk(
         "assessment": assessment,
         "method": detection.method,
         "message": " ".join(messages).strip(),
-        # --- 扩展研究与审计字段（不破坏核心契约，供前端展示与主线审计使用） ---
+        # --- 扩展研究与可追溯时间/来源审计字段（不破坏核心契约，供主线融合与前端审计使用） ---
+        "known_at": latest_known_at,
+        "available_at_utc": latest_available_utc,
+        "evidence_sources": evidence_sources,
         "impact_direction": impact_result["impact_direction"] if impact_result else None,
         "rationale": classification.rationale,
         "risk_factors": classification.factors,
@@ -448,9 +632,12 @@ def analyze_ai_risk(
         },
         "pit_audit": {
             "analysis_date": norm_date,
-            "filtered_future_news_count": filtered_future_count,
+            "analysis_cutoff_utc": cutoff_utc_iso,
+            "exchange_close_rule": exchange_close_rule,
+            "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+            **news_time_audit,
             "excluded_self_event_ids": excluded_self_ids,
-            "historical_cutoff_rule": "known_at < analysis_date AND event_end < analysis_date",
+            "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
             "regime_used": used_regime,
             "regime_asof_date": regime_asof_date,
         },
