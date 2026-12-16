@@ -789,11 +789,37 @@ def _validate_mixed_top_level_time(
     if "available_at" in top_date_vals and top_date_vals["available_at"] == signal_date:
         violations.append(f"mixed 顶层 available_at={signal_date} 不允许为同日纯日期")
 
+    # 3. 顶层 published_at 因果与收盘边界校验（拒绝未来、非法、无时区及晚于可用时间）
+    eff_candidate_ts = max([max_item_utc, *top_exact_ts.values()])
+    if "published_at" in risk_item and risk_item.get("published_at") is not None:
+        raw_pub = risk_item.get("published_at")
+        if not (isinstance(raw_pub, str) and raw_pub.strip() == ""):
+            p_kind, p_ts, p_date, _, p_err = _classify_timestamp_token(
+                raw_pub,
+                field_name="published_at",
+                signal_date=signal_date,
+                feature_as_of=feature_as_of,
+            )
+            if p_kind == "error":
+                violations.append(p_err or "mixed 顶层 published_at 时间戳非法")
+            elif p_kind == "exact_tz" and p_ts is not None:
+                if p_ts > eff_candidate_ts:
+                    violations.append(
+                        f"mixed 顶层时间因果冲突：published_at={p_ts.isoformat()} 晚于实际可用时间 "
+                        f"{eff_candidate_ts.isoformat()}"
+                    )
+            elif p_kind == "date_only" and p_date is not None:
+                avail_max_date = max(_exact_ts_calendar_dates(eff_candidate_ts))
+                if p_date > avail_max_date:
+                    violations.append(
+                        f"mixed 顶层时间因果冲突：published_at={p_date} 晚于实际可用时间 "
+                        f"{eff_candidate_ts.isoformat()}"
+                    )
+
     if violations:
         return False, None, violations
 
-    eff_ts = max([max_item_utc, *top_exact_ts.values()])
-    return True, eff_ts, []
+    return True, eff_candidate_ts, []
 
 
 def _check_semantic_conflicts(
@@ -976,9 +1002,16 @@ def validate_risk_record(
     verified_source_precisions: set[str] = set()
     verified_source_utcs: List[pd.Timestamp] = []
     verified_source_known_dates: List[str] = []
+    verified_sources_by_id: Dict[str, List[Dict[str, Any]]] = {}
     verified_ev_precisions: set[str] = set()
     verified_ev_utcs: List[pd.Timestamp] = []
     verified_ev_known_dates: List[str] = []
+
+    top_tp_norm = (
+        str(risk_item.get("time_precision") or "").strip().lower()
+        if risk_item.get("time_precision") is not None
+        else None
+    )
 
     raw_evidence_sources = risk_item.get("evidence_sources")
     has_nonempty_evidence_sources = isinstance(raw_evidence_sources, list) and len(raw_evidence_sources) > 0
@@ -990,13 +1023,21 @@ def validate_risk_record(
             has_time_violation = True
         else:
             for idx, src_item in enumerate(raw_evidence_sources):
-                if not isinstance(src_item, dict):
-                    msg = f"{signal_date}: evidence_sources[{idx}] 非字典对象"
+                if not isinstance(src_item, dict) or len(src_item) == 0:
+                    msg = f"{signal_date}: evidence_sources[{idx}] 为空对象或非字典"
                     violations.append(msg)
                     time_violations.append(msg)
                     has_time_violation = True
                     continue
                 src_has_id = _has_traceable_source_id(src_item)
+                if not src_has_id:
+                    msg = (
+                        f"{signal_date}: evidence_sources[{idx}] 缺少可追溯来源标识"
+                        "（需至少包含 news_id / id / url / source / event_id 之一）"
+                    )
+                    violations.append(msg)
+                    time_violations.append(msg)
+                    has_time_violation = True
                 src_grp = validate_time_fields_group(
                     src_item,
                     prefix=f"evidence_sources[{idx}].",
@@ -1010,19 +1051,26 @@ def validate_risk_record(
                         full_m = f"{signal_date}: {m}"
                         violations.append(full_m)
                         time_violations.append(full_m)
-                else:
-                    if src_grp["effective_ts"] is not None:
-                        valid_timestamps.append(src_grp["effective_ts"])
-                        verified_source_utcs.append(src_grp["effective_ts"])
+                elif src_grp["present_count"] == 0 or src_grp["effective_ts"] is None:
+                    has_time_violation = True
+                    msg = f"{signal_date}: evidence_sources[{idx}] 缺少有效时间证明（known_at / available_at / available_at_utc）"
+                    violations.append(msg)
+                    time_violations.append(msg)
+                elif src_has_id:
+                    valid_timestamps.append(src_grp["effective_ts"])
+                    verified_source_utcs.append(src_grp["effective_ts"])
                     if src_grp["inferred_precision"]:
                         verified_source_precisions.add(src_grp["inferred_precision"])
                     if src_grp["known_date_summary"]:
                         verified_source_known_dates.append(src_grp["known_date_summary"])
-                    if src_has_id and src_grp["has_exact_utc"]:
+                    src_nid = str(src_item.get("news_id") or src_item.get("id") or "").strip()
+                    if src_nid:
+                        verified_sources_by_id.setdefault(src_nid, []).append(src_item)
+                    if src_grp["has_exact_utc"]:
                         verified_exact_source_found = True
-                        if src_grp["effective_ts"] is not None:
-                            verified_exact_source_dates.update(_exact_ts_calendar_dates(src_grp["effective_ts"]))
+                        verified_exact_source_dates.update(_exact_ts_calendar_dates(src_grp["effective_ts"]))
 
+    require_ev_time_or_unique_source = top_tp_norm == "mixed" or raw_evidence_sources is not None
     raw_evidence = risk_item.get("evidence")
     if isinstance(raw_evidence, list) and len(raw_evidence) > 0:
         for idx, ev in enumerate(raw_evidence):
@@ -1043,6 +1091,37 @@ def validate_risk_record(
                     violations.append(full_m)
                     time_violations.append(full_m)
             else:
+                ev_has_own_time = ev_grp["present_count"] > 0 and ev_grp["effective_ts"] is not None
+                if require_ev_time_or_unique_source and not ev_has_own_time:
+                    # 证据缺少独立时间字段时，仅允许通过明确、唯一、一致的 news_id 关联到已验证 evidence_sources
+                    ev_nid = str(ev.get("news_id") or ev.get("id") or "").strip()
+                    matched_srcs = verified_sources_by_id.get(ev_nid, []) if ev_nid else []
+                    if len(matched_srcs) != 1:
+                        has_time_violation = True
+                        msg = (
+                            f"{signal_date}: evidence[{idx}] 缺少独立时间证明且无法通过 news_id={ev_nid!r} "
+                            "唯一关联到已验证 evidence_sources（禁止无关证据借用其他来源时间证明）"
+                        )
+                        violations.append(msg)
+                        time_violations.append(msg)
+                        continue
+                    matched_src = matched_srcs[0]
+                    ev_src_name = str(ev.get("source") or "").strip().lower()
+                    ms_src_name = str(matched_src.get("source") or "").strip().lower()
+                    ev_url = str(ev.get("url") or "").strip()
+                    ms_url = str(matched_src.get("url") or "").strip()
+                    if (ev_src_name and ms_src_name and ev_src_name != ms_src_name) or (
+                        ev_url and ms_url and ev_url != ms_url
+                    ):
+                        has_time_violation = True
+                        msg = (
+                            f"{signal_date}: evidence[{idx}] 与关联 evidence_sources(news_id={ev_nid!r}) "
+                            "的 source/url 不一致，禁止借用该来源时间证明"
+                        )
+                        violations.append(msg)
+                        time_violations.append(msg)
+                        continue
+
                 if ev_grp["effective_ts"] is not None:
                     valid_timestamps.append(ev_grp["effective_ts"])
                     verified_ev_utcs.append(ev_grp["effective_ts"])
@@ -1056,7 +1135,6 @@ def validate_risk_record(
                         verified_exact_source_dates.update(_exact_ts_calendar_dates(ev_grp["effective_ts"]))
 
     # 3. 独立校验顶层全部时间字段（区分 P0-1 合法零新闻 missing、P0-2 合法 mixed 与常规 exact_utc/date_only）
-    top_tp_norm = str(risk_item.get("time_precision") or "").strip().lower() if risk_item.get("time_precision") is not None else None
 
     if top_tp_norm == "missing" and _is_valid_zero_news_missing_abstention(
         risk_item,

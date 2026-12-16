@@ -185,11 +185,12 @@ def _normalize_risk_response(
         "exploratory_prediction": raw.get("exploratory_prediction"),
         "source": raw.get("source") or source_tag,
     }
-    # 完整保留成员 A 返回的原始时间、精度与证据来源追溯字段，禁止丢弃或覆盖
+    # 完整保留成员 A 返回的原始时间、发布时间、精度与证据来源追溯字段，禁止丢弃或覆盖
     for time_trace_key in (
         "known_at",
         "available_at",
         "available_at_utc",
+        "published_at",
         "time_precision",
         "evidence_sources",
     ):
