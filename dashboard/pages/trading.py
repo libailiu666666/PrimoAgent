@@ -66,6 +66,9 @@ symbol_used, used_day = result["symbol"], result["analysis_date"]
 if (symbol, chosen_day.isoformat(), mode) != (symbol_used, used_day, result.get("data_mode")) and not selected:
     st.caption(f"当前展示 {symbol_used} · {used_day} 的上一次结果。点击「开始分析」更新。")
 ui.result_message(result)
+warnings = result.get("warnings") or []
+for warning in [warnings] if isinstance(warnings, str) else warnings:
+    st.warning(warning)
 market, marks = api.chart_data(symbol_used, used_day, result)
 on_day = market.loc[market["date"] == used_day] if not market.empty else market
 day = on_day.iloc[-1] if not on_day.empty else {}
@@ -85,9 +88,14 @@ with plot_col, st.container(border=True, key="trading-price-panel"):
 with summary_col, st.container(border=True, key="trading-recommendation"):
     st.subheader("交易建议")
     st.caption(result.get("source", "—"))
-    pair = all(result.get(key) is not None for key in ("base_signal", "final_signal", "base_position", "final_position")) and bool(result.get("position_unit"))
-    enabled = st.toggle("启用 AI 安全风控", value=True, disabled=not pair, key=f'ai_toggle_{result["decision_id"]}')
-    signal = (result.get("final_signal") if enabled else result.get("base_signal")) if pair else (result.get("legacy_signal") or result.get("final_signal"))
+    pair = api.has_decision_pair(result)
+    decision_id = result["decision_id"]
+    enabled = st.toggle("启用 AI 安全风控", value=pair and ui.decision_preference(decision_id),
+                        disabled=not pair, key=f"ai_toggle_{decision_id}")
+    if pair:
+        ui.save_decision_preference(decision_id, enabled)
+    current = api.selected_decision(result, enabled)
+    signal = current["signal"]
     signal_class = signal if signal in api.SIGNALS else "unknown"
     st.markdown(
         f'<div class="decision-meta"><div class="signal signal-{signal_class}">{escape(signal or "—")} '
@@ -95,11 +103,11 @@ with summary_col, st.container(border=True, key="trading-recommendation"):
         unsafe_allow_html=True,
     )
     st.caption(f"置信度 {ui.value(result.get('confidence'), '{:.0%}')}")
+    unit = result.get("position_unit")
+    if unit:
+        st.caption(api.POSITION_UNITS.get(unit, unit))
     if pair:
-        unit = {"available_cash_pct": "占可用现金比例", "portfolio_pct": "占组合比例"}.get(result["position_unit"])
-        st.caption(unit or result["position_unit"])
-        current = result["final_position"] if enabled else result["base_position"]
-        st.metric("当前交易比例", ui.value(current, "{:g}%"))
+        st.metric("当前交易比例", ui.value(current["position"], "{:g}%"))
         rows = []
         for label, key, color in (("原始交易", "original_position", "#839fc9"),
                                   ("传统风控后", "base_position", "#3974cd"),
@@ -118,24 +126,28 @@ with summary_col, st.container(border=True, key="trading-recommendation"):
             st.caption(f'{result["base_signal"]} → {result["final_signal"]}')
     elif result.get("legacy_position") is not None:
         st.caption(f'历史记录比例 {result["legacy_position"]:g} · 单位未提供')
-    reason = result.get("reason") or "暂无决策说明。"
-    st.write(reason if enabled or not pair else "当前使用传统风控结果。")
+    reason = current["reason"] or "暂无决策说明。"
+    for item in reason if isinstance(reason, list) else [reason]:
+        st.write(item)
     if st.button("查看决策审计", width="stretch"):
-        st.session_state["audit_selection"] = result["decision_id"]
-        st.switch_page("pages/audit.py")
+        ui.open_audit(decision_id)
 
 st.subheader("七个智能体的分析结果")
 st.caption("历史、规则、模拟和数据不足状态随记录显示。")
-agents = {api.ALIASES.get(key, key): val for key, val in (result.get("agent_results") or {}).items()}
+agents = api.normalized_agents(result)
 left, right = st.columns(2)
 for i, (key, label) in enumerate(api.AGENTS.items()):
     entry = agents.get(key) or {}
     state = entry.get("状态") or {
         "pending": "等待分析", "running": "分析中", "ok": "分析完成", "completed": "分析完成",
         "error": "分析失败", "failed": "分析失败", "no_data": "数据不足",
+        **api.RESULT_STATUSES,
     }.get(entry.get("status"), "分析完成" if entry else "数据不足")
     with (left if i % 2 == 0 else right).expander(f"{label}　·　{state}"):
         if entry:
-            ui.details({k: v for k, v in entry.items() if k not in {"状态", "status"}})
+            ui.agent_details(entry)
         else:
             st.caption("这条记录暂无该阶段输出。")
+if "scenario_preset" in agents:
+    with st.expander("预设场景参数"):
+        ui.agent_details(agents["scenario_preset"])

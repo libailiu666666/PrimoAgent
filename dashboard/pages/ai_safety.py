@@ -56,6 +56,11 @@ if result:
     ui.result_message(result)
     summary = st.columns(4)
     event = {True: "已识别", False: "未识别", None: "待核实"}.get(result.get("is_ai_event"), "待核实")
+    if result.get("status") in {"abstained", "unavailable"}:
+        event = api.RESULT_STATUSES[result["status"]]
+    method = result.get("execution_mode") or result.get("method")
+    if method:
+        st.caption(f"分析方式 · {api.EXECUTION_MODES.get(method, method)}")
     summary[0].metric("AI 安全事件", event)
     severity = ui.risk_label(result.get("severity"))
     summary[1].metric("事件严重程度", severity)

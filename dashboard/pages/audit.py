@@ -16,17 +16,24 @@ with tab:
             st.switch_page("pages/trading.py")
     else:
         rows = list(reversed(session.values()))
+        views = {row["decision_id"]: api.selected_decision(row, ui.decision_preference(row["decision_id"]))
+                 for row in rows}
         frame = pd.DataFrame([{"决策编号": row["decision_id"], "分析日": row["analysis_date"], "标的": row["symbol"],
                                "记录时间 (UTC)": row.get("requested_at"),
                                "原始决策": row.get("original_signal"),
-                               "最终决策": row.get("final_signal") or row.get("legacy_signal"),
+                               "当前方案": views[row["decision_id"]]["label"],
+                               "当前建议": views[row["decision_id"]]["signal"],
+                               "当前比例": views[row["decision_id"]]["position"],
                                "AI 风险": ui.risk_label(row.get("risk_level")),
-                               "AI 干预": {True: "是", False: "否"}.get(row.get("risk_adjusted"), "未记录"),
+                               "当前方案应用 AI 调整": {True: "是", False: "否"}.get(
+                                   views[row["decision_id"]]["ai_adjusted"], "未记录"),
                                "来源": row.get("source")} for row in rows])
-        chosen = st.dataframe(frame, hide_index=True, on_select="rerun", selection_mode="single-row", key="audit_table")
+        chosen = st.dataframe(frame, hide_index=True, on_select="rerun", selection_mode="single-row",
+                              key=f'audit_table_{st.session_state.get("audit_generation", 0)}')
         active = chosen.selection.rows[0] if chosen.selection.rows else 0
         fallback = session.get(selected_id, rows[0])
         result = rows[active] if chosen.selection.rows and active < len(rows) else fallback
+        current = views[result["decision_id"]]
         st.subheader(f'{result["symbol"]} · {result["analysis_date"]}')
         st.caption(f'{result["decision_id"]}　|　{result.get("source", "—")}')
         st.graphviz_chart("""
@@ -36,21 +43,28 @@ with tab:
             "AI 安全识别" -> "市场影响" -> "综合风控";
         }
         """)
-        agents = result.get("agent_results") or {}
+        agents = api.normalized_agents(result)
         for key, label in api.AGENTS.items():
-            item = agents.get(key) or next((agents[k] for k, v in api.ALIASES.items() if v == key and k in agents), {})
+            item = agents.get(key)
             with st.expander(label):
                 if item:
-                    ui.details(item)
+                    ui.agent_details(item)
                 else:
                     st.caption("此阶段暂无可追溯记录。")
         with st.expander("最终决策与执行", expanded=True):
-            ui.details({"原始交易": result.get("original_signal"), "传统风控后": result.get("base_signal"),
-                        "最终建议": result.get("final_signal") or result.get("legacy_signal"),
-                        "风控原因": result.get("reason"), "来源": result.get("source"),
+            unit = result.get("position_unit")
+            ui.details({"当前方案": current["label"], "当前建议": current["signal"], "当前比例": current["position"],
+                        "比例单位": api.POSITION_UNITS.get(unit, unit),
+                        "当前方案应用 AI 调整": {True: "是", False: "否"}.get(current["ai_adjusted"], "未记录"),
+                        "当前方案原因": current["reason"], "来源": result.get("source"),
                         "决策分析日期": result.get("analysis_date"),
                         "记录时间 (UTC)": result.get("requested_at"),
-                        "执行记录": result.get("execution") or "此分析暂无成交记录"})
+                        "后端成交记录": result.get("execution") or "此分析暂无成交记录"})
+        with st.expander("原始分析 · 两种风控方案"):
+            ui.details({"原始交易": result.get("original_signal"), "原始比例": result.get("original_position"),
+                        "传统风控后": result.get("base_signal"), "传统风控后比例": result.get("base_position"),
+                        "AI 风控后": result.get("final_signal"), "AI 风控后比例": result.get("final_position"),
+                        "AI 风控方案依据": result.get("reason")})
 
 with research:
     records = api.passports()

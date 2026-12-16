@@ -16,6 +16,9 @@ ALIASES = {
     "data_collection_results": "collection", "technical_analysis_results": "technical",
     "news_intelligence_results": "news", "portfolio_manager_results": "portfolio",
     "risk_manager_results": "risk_manager", "ai_safety": "safety", "market_impact": "impact",
+    "data_collection_agent": "collection", "technical_analysis_agent": "technical",
+    "news_intelligence_agent": "news", "portfolio_manager_agent": "portfolio",
+    "risk_manager_agent": "risk_manager",
 }
 EVENT_TYPES = {
     "privacy_data_leakage": "数据安全与隐私风险",
@@ -27,6 +30,18 @@ EVENT_TYPES = {
 }
 RISK = {"none": "无风险信号", "low": "低", "medium": "中", "high": "高", "critical": "极高", "unknown": "未知"}
 SIGNALS = {"BUY": "买入", "SELL": "卖出", "HOLD": "观望"}
+POSITION_UNITS = {"available_cash_pct": "占可用现金比例", "portfolio_pct": "占组合比例",
+                  "held_position_pct": "卖出占当前持仓的比例"}
+RISK_MULTIPLIERS = {"none": 1.0, "low": 1.0, "medium": 0.7, "high": 0.3, "critical": 0.0}
+RESULT_STATUSES = {
+    "abstained": "主动弃权", "degraded": "降级完成", "unavailable": "暂不可用",
+    "no_data": "数据不足", "insufficient_data": "数据不足", "no_match": "无匹配数据",
+}
+EXECUTION_MODES = {
+    "offline_rule": "离线规则", "rule_offline": "离线规则", "historical_record": "历史落盘回放",
+    "deterministic_real": "确定性计算", "pit_local_store": "本地时点数据",
+    "mock_fixture": "开发样例", "preset_scenario": "预设模拟情景", "bypassed": "跳过",
+}
 PRIORITY = local.PRIORITY
 COMPANIES = local.COMPANIES
 
@@ -55,17 +70,21 @@ def live_available():
 
 def live_call(name, **kwargs):
     try:
-        result = getattr(import_module("integration.service"), name)(**kwargs)
+        service = getattr(import_module("integration.service"), name)
     except (ImportError, AttributeError) as exc:
         raise DashboardError("当前版本缺少对应的 Python 联调接口。可切换到本地交付数据。") from exc
+    try:
+        result = service(**kwargs)
     except Exception as exc:
         raise DashboardError(f"分析服务调用失败（{type(exc).__name__}），请重试。") from exc
     if not isinstance(result, dict) or str(result.get("schema_version")) != "1.0":
         raise DashboardError("分析服务返回了无法识别的数据版本。")
-    if result.get("status") not in {"ok", "no_data", "insufficient_data", "no_match"}:
+    if result.get("status") not in {"ok", *RESULT_STATUSES}:
         raise DashboardError(result.get("message") or "分析服务未能完成请求。")
     result = dict(result)
-    result["source"] = {"mock": "开发样例", "scenario": "模拟情景"}.get(result.get("data_mode"), "后端接口")
+    mode = result.get("data_mode") or kwargs.get("data_mode")
+    result["data_mode"] = mode
+    result["source"] = {"mock": "开发样例", "scenario": "模拟情景", "replay": "真实历史回放"}.get(mode, "后端接口")
     return result
 
 
@@ -79,18 +98,101 @@ def available_dates(symbol):
     return frame["date"].tolist() if "date" in frame else []
 
 
+def dated_frame(records, required=()):
+    frame = pd.DataFrame.from_records(records)
+    if not {"date", *required}.issubset(frame.columns):
+        return pd.DataFrame()
+    days = frame["date"].astype("string").str.slice(0, 10)
+    frame["date"] = pd.to_datetime(days, format="%Y-%m-%d", errors="coerce").dt.strftime("%Y-%m-%d")
+    return frame.dropna(subset=["date", *required]).sort_values("date", kind="stable").drop_duplicates("date", keep="last")
+
+
 def chart_data(symbol, day, result=None):
-    if result and result.get("market_data"):
-        frame = pd.DataFrame(result["market_data"])
-        if {"date", "close"}.issubset(frame.columns):
-            frame["date"] = frame["date"].astype(str).str[:10]
-            return frame.loc[frame["date"] <= day].sort_values("date"), pd.DataFrame()
-    frame = market(symbol)
-    price = frame.loc[frame["date"] <= day] if not frame.empty else frame
+    payload = (result or {}).get("market_data")
+    price = pd.DataFrame()
+    if isinstance(payload, dict) and payload:
+        price = dated_frame([{"date": day, **payload}], ("close",))
+    elif isinstance(payload, list):
+        price = dated_frame([row for row in payload if isinstance(row, dict)], ("close",))
+    if not price.empty:
+        price = price.loc[price["date"] <= day]
+    if price.empty or isinstance(payload, dict):
+        history = market(symbol)
+        if not history.empty:
+            history = history.loc[history["date"] <= day]
+        if price.empty:
+            price = history
+        elif not history.empty:
+            # Combine on raw OHLCV. Do not mix raw back-end prices with the adjusted series.
+            columns = ["date", "open", "high", "low", "close", "volume"]
+            current = price.reindex(columns=columns).set_index("date")
+            prior = history.reindex(columns=columns).set_index("date")
+            price = local.add_indicators(current.combine_first(prior).reset_index())
     marks = local.signals(symbol)
     if not marks.empty:
         marks = marks.loc[marks["date"] <= day]
     return price, marks
+
+
+def normalized_agents(result):
+    agents = {ALIASES.get(key, key): value for key, value in (result.get("agent_results") or {}).items()
+              if isinstance(value, dict) and value}
+    risk = result.get("risk") or {}
+    safety = risk.get("ai_safety") or {}
+    if safety:
+        context = {"status": safety.get("status"), "execution_mode": safety.get("execution_mode") or safety.get("method"),
+                   "data_source": safety.get("data_source") or safety.get("source"),
+                   "is_real_llm": safety.get("is_real_llm")}
+        agents.setdefault("safety", {**context, "result": {key: safety[key] for key in
+                          ("is_ai_event", "event_type", "risk_level", "assessment", "evidence", "credibility") if key in safety},
+                          "reasoning": safety.get("rationale") or safety.get("reason") or safety.get("message")})
+        impact = safety.get("market_impact") or risk.get("market_impact") or {}
+        if not impact:
+            impact = {key: safety[key] for key in ("sample_count", "expected_car", "downside_probability",
+                      "volatility_change", "max_drawdown", "impact_direction", "window_metrics",
+                      "exploratory_prediction") if safety.get(key) is not None}
+        if impact:
+            impact_context = {key: value for key, value in impact.items() if key in
+                              {"status", "execution_mode", "data_source", "is_real_llm"}}
+            agents.setdefault("impact", {"status": context["status"], "data_source": context["data_source"],
+                                         **impact_context, "result": impact,
+                                         "reasoning": impact.get("reasoning") or safety.get("assessment")})
+    return agents
+
+
+def has_decision_pair(result):
+    required = ("base_signal", "final_signal", "base_position", "final_position", "position_unit")
+    return result.get("status", "ok") in {"ok", "degraded"} and all(result.get(key) is not None for key in required)
+
+
+def selected_decision(result, enabled):
+    """Project a saved analysis into the scheme currently selected by the user."""
+    if result.get("status") in {"abstained", "unavailable", "insufficient_data", "no_match", "no_data"}:
+        return {"label": RESULT_STATUSES[result["status"]], "signal": result.get("legacy_signal"),
+                "position": result.get("legacy_position"), "ai_adjusted": None, "reason": result.get("reason")}
+    if not has_decision_pair(result):
+        return {"label": "历史或单一结果", "signal": result.get("legacy_signal") or result.get("final_signal"),
+                "position": result.get("legacy_position", result.get("final_position")), "ai_adjusted": None,
+                "reason": result.get("reason")}
+    base = (result["base_signal"], result["base_position"])
+    final = (result["final_signal"], result["final_position"])
+    signal, position = final if enabled else base
+    adjusted = result.get("ai_risk_adjusted")
+    if adjusted is None:
+        adjusted = final != base
+    return {"label": "启用 AI 安全风控" if enabled else "仅传统风控", "signal": signal, "position": position,
+            "ai_adjusted": bool(enabled and adjusted),
+            "reason": result.get("reason") if enabled else "当前使用传统风控结果。"}
+
+
+def scenario_position(signal, position, risk_level):
+    multiplier = RISK_MULTIPLIERS.get(risk_level)
+    if multiplier is None:
+        return signal, position, "AI 安全风险未知，保留基础决策，需复核风险证据。"
+    if signal != "BUY" or position <= 0:
+        return signal, position, "卖出、止损与观望按基础决策执行。"
+    final_position = round(position * multiplier, 8)
+    return (signal if final_position else "HOLD"), final_position, None
 
 
 def get_trading_decision(symbol, analysis_date, enable_ai_safety=True, data_mode="scenario", *, source="local"):
@@ -139,11 +241,16 @@ def get_trading_decision(symbol, analysis_date, enable_ai_safety=True, data_mode
     if data_mode == "scenario" and (case or (symbol, analysis_date) == ("META", "2025-05-28")):
         demo = local.read_json(local.ROOT / "mock_data/trading.json")
         result.update({k: v for k, v in demo.items() if k not in {"symbol", "analysis_date", "decision_id"}})
-        if case:
-            reduction = 18 if archived["risk_level"] == "high" else 36
-            result.update(risk_level=archived["risk_level"], final_position=reduction,
-                          reason=f"将案例风险用于假设交易，模拟新增买入比例从 60% 降至 {reduction}%。")
-        else:
+        risk_level = archived.get("risk_level", "unknown") if case else result["risk_level"]
+        base_signal, base_position = result["base_signal"], result["base_position"]
+        final_signal, final_position, warning = scenario_position(base_signal, base_position, risk_level)
+        adjusted = (final_signal, final_position) != (base_signal, base_position)
+        result.update(risk_level=risk_level, final_signal=final_signal, final_position=final_position,
+                      risk_adjusted=adjusted, ai_risk_adjusted=adjusted,
+                      reason=(f"模拟新增买入比例从 {base_position:g}% 降至 {final_position:g}%。"
+                              if adjusted else "模拟情景保留基础交易决策。"),
+                      warnings=[warning] if warning else [])
+        if not case:
             agents["safety"] = {"状态": "模拟情景", "等级": "高", "依据": "答辩示例假设"}
         agents["portfolio"] = {"状态": "模拟情景", "原始信号": "BUY", "原始比例": "60%"}
         agents["risk_manager"] = {"状态": "模拟情景", "原因": result["reason"]}
@@ -196,27 +303,61 @@ def get_risk_analysis(symbol, news, analysis_date, data_mode="replay", *, source
     }
 
 
-def get_backtest(symbol, start_date, end_date, data_mode="replay", *, cost_bps=10, case=None, source="local"):
+def normalize_backtest(result):
+    protocol = result.get("protocol") or {}
+    strategies = result.get("strategies") or {}
+    arms = result.get("series") or []
+    if strategies:
+        arms = [{"id": arm_id, **strategies[key]} for key, arm_id in
+                (("strategy_a", "A"), ("strategy_b", "B"), ("strategy_c", "C"))
+                if isinstance(strategies.get(key), dict)]
+    series = []
+    metric_fields = {"cumulative_return": "total_return", "max_drawdown": "max_drawdown",
+                     "sharpe_ratio": "sharpe", "trade_count": "n_trades", "ai_safety_interventions": "interventions",
+                     "buy_notional_reduction": "buy_notional_reduction"}
+    for arm in arms:
+        metrics = arm.get("metrics") or {}
+        raw_points = arm.get("equity_curve", arm.get("points")) or []
+        points = dated_frame(raw_points)
+        if "nav" not in points and "equity" in points:
+            cash = protocol.get("initial_cash") or metrics.get("initial_cash") or points["equity"].iloc[0]
+            if cash > 0:
+                points["nav"] = points["equity"] / cash
+        if "nav" in points:
+            nav = points["nav"]
+            drawdown = nav / nav.cummax().where(nav.cummax() > 0) - 1
+            points["drawdown"] = points["drawdown"].fillna(drawdown) if "drawdown" in points else drawdown
+        fills = []
+        for trade in arm.get("trades", arm.get("fills")) or []:
+            execution_date = trade.get("execution_date") or trade.get("date")
+            price = trade.get("execution_price", trade.get("price"))
+            direction = str(trade.get("side") or trade.get("direction") or "").upper()
+            if execution_date and price is not None and direction in {"BUY", "SELL"}:
+                fills.append({**trade, "date": str(execution_date)[:10], "price": price, "direction": direction})
+        arm_id = arm["id"]
+        label = arm.get("label") or f"{arm_id} · {backtesting.ARM_LABELS.get(arm_id, arm_id)}"
+        normalized_metrics = {target: metrics[field] for field, target in metric_fields.items() if field in metrics}
+        series.append({**arm, **normalized_metrics, "points": points, "fills": fills, "label": label})
+    costs = {}
+    for field in ("commission", "slippage"):
+        rate = protocol.get(f"{field}_rate", result.get(f"{field}_rate"))
+        costs[f"{field}_bps"] = float(rate) * 10000 if rate is not None else result.get(f"{field}_bps")
+    return {**result, **costs, "series": series}
+
+
+def get_backtest(symbol, start_date, end_date, data_mode="replay", *, commission_bps=10, slippage_bps=0,
+                 cost_bps=None, case=None, source="local"):
     if start_date >= end_date:
         raise DashboardError("结束日期必须晚于开始日期。")
+    if cost_bps is not None:
+        commission_bps = cost_bps
     if source == "live":
-        from inspect import signature
-
-        try:
-            service = import_module("integration.service").get_backtest
-        except (ImportError, AttributeError) as exc:
-            raise DashboardError("当前版本缺少回测联调接口。") from exc
-        extra = {"cost_bps": cost_bps} if "cost_bps" in signature(service).parameters else {}
         result = live_call("get_backtest", symbol=symbol, start_date=start_date,
-                           end_date=end_date, data_mode=data_mode, **extra)
-        for arm in result.get("series", []):
-            arm["points"] = pd.DataFrame(arm.get("points", []))
-            if "drawdown" not in arm["points"] and "nav" in arm["points"]:
-                nav = arm["points"]["nav"]
-                arm["points"]["drawdown"] = nav / nav.cummax() - 1
-        return result
+                           end_date=end_date, data_mode=data_mode,
+                           commission_rate=commission_bps / 10000, slippage_rate=slippage_bps / 10000)
+        return normalize_backtest(result)
     if data_mode == "scenario":
-        return backtesting.simulate(symbol, start_date, end_date, cost_bps, case)
+        return backtesting.simulate(symbol, start_date, end_date, commission_bps, case, slippage_bps=slippage_bps)
     if symbol == "PORTFOLIO":
         return backtesting.frozen(start_date, end_date)
     return {"status": "no_data", "series": [], "matched_events": 0, "source": "真实历史 · 单股",

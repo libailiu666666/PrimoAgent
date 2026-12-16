@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 import pandas as pd
 import streamlit as st
 
-from dashboard.services.api import RISK
+from dashboard.services import api
 
 
 def styles():
@@ -27,11 +27,11 @@ def value(raw, pattern="{}"):
 
 
 def risk_label(level):
-    return RISK.get(level, level or "未知")
+    return api.RISK.get(level, level or "未知")
 
 
 def risk_badge(level):
-    tone = level if level in RISK else "unknown"
+    tone = level if level in api.RISK else "unknown"
     return f'<span class="risk-badge risk-{tone}">{escape(risk_label(level))}</span>'
 
 
@@ -45,8 +45,26 @@ def source():
 
 
 def result_message(result):
-    if result.get("message"):
-        st.info(result["message"])
+    status = api.RESULT_STATUSES.get(result.get("status"))
+    message = result.get("message")
+    if status:
+        st.info(f"{status} · {message}" if message else status)
+    elif message:
+        st.info(message)
+
+
+def decision_preference(decision_id):
+    return st.session_state.get("decision_preferences", {}).get(decision_id, True)
+
+
+def save_decision_preference(decision_id, enabled):
+    st.session_state.setdefault("decision_preferences", {})[decision_id] = enabled
+
+
+def open_audit(decision_id):
+    st.session_state["audit_selection"] = decision_id
+    st.session_state["audit_generation"] = st.session_state.get("audit_generation", 0) + 1
+    st.switch_page("pages/audit.py")
 
 
 def record(result):
@@ -71,3 +89,12 @@ def details(values):
                 st.json(raw, expanded=False)
         else:
             st.text(f"{key}　{raw}")
+
+
+def agent_details(entry):
+    mode = entry.get("execution_mode")
+    fields = {"执行模式": api.EXECUTION_MODES.get(mode, mode), "数据来源": entry.get("data_source"),
+              "分析结果": entry.get("result"), "判断依据": entry.get("reasoning"),
+              "LLM 标记": {True: "该产物来自 LLM", False: "该产物来自非 LLM 路径"}.get(entry.get("is_real_llm"))}
+    metadata = {"status", "状态", "execution_mode", "data_source", "result", "reasoning", "is_real_llm"}
+    details({**fields, **{key: val for key, val in entry.items() if key not in metadata}})

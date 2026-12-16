@@ -43,6 +43,10 @@ def market(symbol):
         frame = signals(symbol).reindex(columns=["date", "close"]).dropna()
     if frame.empty:
         return frame
+    return add_indicators(frame)
+
+
+def add_indicators(frame):
     frame = frame.sort_values("date").drop_duplicates("date").reset_index(drop=True)
     close = frame["adjClose"] if "adjClose" in frame else frame["close"]
     frame["sma20"] = close.rolling(20).mean()

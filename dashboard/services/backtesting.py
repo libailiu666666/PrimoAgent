@@ -48,15 +48,16 @@ def frozen(start, end):
             "n_trades": trade_count, "interventions": None, "size_change": None, **metrics(frame),
         })
     return {
-        "status": "ok" if results else "no_data", "series": results, "cost_bps": archive.get("cost_bps", 10),
+        "status": "ok" if results else "no_data", "series": results,
+        "commission_bps": archive.get("cost_bps") if archive else None, "slippage_bps": 0 if archive else None,
         "matched_events": None, "source": "真实历史 · P5B 组合回测",
         "message": "交付数据覆盖原始组合和传统风控组合。当前区间没有真实 AI 风控策略 C。",
     }
 
 
-def simulate(symbol, start, end, cost_bps, case):
+def simulate(symbol, start, end, commission_bps, case, *, slippage_bps=0):
     """Buy fixed allocations, then reduce only C at the eligible session open."""
-    empty = {"status": "no_data", "series": [], "cost_bps": cost_bps, "matched_events": 0,
+    empty = {"status": "no_data", "series": [], "commission_bps": commission_bps, "slippage_bps": slippage_bps, "matched_events": 0,
              "source": "模拟压力测试"}
     eligible = case.get("input_request", {}).get("analysis_date") if case else None
     prices = local.market(symbol)
@@ -78,11 +79,12 @@ def simulate(symbol, start, end, cost_bps, case):
                 equity = cash + quantity * row.adjOpen
                 target = weight if i == 0 else weight * SCENARIO_CUT
                 updated = equity * target / row.adjOpen
-                change = (updated - quantity) * row.adjOpen
-                cash -= change + abs(change) * cost_bps / 10000
+                direction = "BUY" if updated > quantity else "SELL"
+                fill_price = row.adjOpen * (1 + (1 if direction == "BUY" else -1) * slippage_bps / 10000)
+                change = (updated - quantity) * fill_price
+                cash -= change + abs(change) * commission_bps / 10000
                 quantity = updated
-                fills.append({"date": row.date, "price": row.adjOpen,
-                              "direction": "BUY" if change > 0 else "SELL"})
+                fills.append({"date": row.date, "price": fill_price, "direction": direction})
             nav.append({"date": row.date, "nav": cash + quantity * row.adjClose})
         frame = pd.DataFrame(nav)
         frame["drawdown"] = frame["nav"] / frame["nav"].cummax() - 1
