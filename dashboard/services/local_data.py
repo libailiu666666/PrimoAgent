@@ -43,12 +43,24 @@ def market(symbol):
         frame = signals(symbol).reindex(columns=["date", "close"]).dropna()
     if frame.empty:
         return frame
-    return add_indicators(frame)
+    return frame.sort_values("date").drop_duplicates("date").reset_index(drop=True)
 
 
-def add_indicators(frame):
-    frame = frame.sort_values("date").drop_duplicates("date").reset_index(drop=True)
-    close = frame["adjClose"] if "adjClose" in frame else frame["close"]
+def add_indicators(frame, *, as_of):
+    """Keep raw prices and calculate studies on the share basis known by as_of."""
+    frame = frame.loc[frame["date"] <= as_of].sort_values("date", kind="stable")
+    frame = frame.drop_duplicates("date", keep="last").reset_index(drop=True)
+    factors = pd.Series(float("nan"), index=frame.index, dtype=float)
+    for field in ("split_factor", "splitFactor"):
+        if field in frame:
+            candidate = pd.to_numeric(frame[field], errors="coerce")
+            factors = factors.fillna(candidate.where(candidate.gt(0) & candidate.lt(float("inf"))))
+    # The split day already trades in the new share units. Adjust only earlier rows.
+    split_after = factors.fillna(1.0).iloc[::-1].cumprod().iloc[::-1].shift(-1, fill_value=1.0)
+    for field in ("open", "high", "low", "close"):
+        if field in frame:
+            frame[f"pit_{field}"] = pd.to_numeric(frame[field], errors="coerce") / split_after
+    close = frame["pit_close"]
     frame["sma20"] = close.rolling(20).mean()
     frame["sma50"] = close.rolling(50).mean()
     frame["macd"] = close.ewm(span=12, adjust=False).mean() - close.ewm(span=26, adjust=False).mean()

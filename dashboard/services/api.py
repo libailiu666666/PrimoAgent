@@ -123,15 +123,27 @@ def chart_data(symbol, day, result=None):
         if price.empty:
             price = history
         elif not history.empty:
-            # Combine on raw OHLCV. Do not mix raw back-end prices with the adjusted series.
-            columns = ["date", "open", "high", "low", "close", "volume"]
-            current = price.reindex(columns=columns).set_index("date")
-            prior = history.reindex(columns=columns).set_index("date")
-            price = local.add_indicators(current.combine_first(prior).reset_index())
+            # Keep split metadata from both sources when attaching the back-end bar.
+            current = price.set_index("date")
+            prior = history.set_index("date")
+            price = current.combine_first(prior).reset_index()
+    if not price.empty:
+        price = local.add_indicators(price, as_of=day)
     marks = local.signals(symbol)
     if not marks.empty:
         marks = marks.loc[marks["date"] <= day]
     return price, marks
+
+
+def market_regime(result):
+    labels = {"bull": "偏多", "bear": "偏空", "neutral": "中性"}
+    traditional = (result.get("risk") or {}).get("traditional_risk") or {}
+    metrics = traditional.get("risk_metrics") or {}
+    for fields in (metrics, result):
+        regime = str(fields.get("regime") or "").strip().casefold()
+        if regime in labels:
+            return labels[regime], pd.to_numeric(fields.get("regime_score"), errors="coerce")
+    return "暂无记录", None
 
 
 def normalized_agents(result):
@@ -217,7 +229,7 @@ def get_trading_decision(symbol, analysis_date, enable_ai_safety=True, data_mode
                                 "成交量": day.get("volume"),
                                 "来源": "Tiingo 交付行情" if "open" in day else "旧版日分析 CSV"}
         agents["technical"] = {"状态": "本地计算", "RSI": day.get("rsi"), "MACD": day.get("macd"),
-                               "20 日趋势": ("收盘高于均线" if day.get("adjClose", day["close"]) > day["sma20"]
+                               "20 日趋势": ("收盘高于均线" if day["pit_close"] > day["sma20"]
                                             else "收盘低于或等于均线") if "sma20" in day else None}
     if old:
         agents["news"] = {"状态": "历史记录", "情绪编码": old.get("sentiment"),

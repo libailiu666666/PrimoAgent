@@ -73,13 +73,15 @@ market, marks = api.chart_data(symbol_used, used_day, result)
 on_day = market.loc[market["date"] == used_day] if not market.empty else market
 day = on_day.iloc[-1] if not on_day.empty else {}
 company = api.COMPANIES.get(symbol_used, symbol_used)
-market_state = {"Bull": "偏多", "Bear": "偏空", "Neutral": "中性"}.get(result.get("regime"), "暂无记录")
+market_state, regime_score = api.market_regime(result)
 st.markdown(f"**{company} · {symbol_used}**　{used_day}")
 stats = st.columns(4)
 stats[0].metric("分析日收盘 / USD", ui.value(day.get("close"), "${:,.2f}"))
 stats[1].metric("日涨跌幅", ui.value(day.get("daily_change"), "{:+.2%}"))
 stats[2].metric("成交量", ui.value(day.get("volume"), "{:,.0f}"))
 stats[3].metric("市场状态", market_state)
+if (score_text := ui.value(regime_score, "{:.4f}")) != "—":
+    stats[3].caption(f"状态评分 {score_text}")
 
 plot_col, summary_col = st.columns([2.2, 1], gap="medium")
 with plot_col, st.container(border=True, key="trading-price-panel"):

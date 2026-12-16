@@ -74,6 +74,52 @@ def test_market_data_accepts_daily_bar_history_and_empty_without_lookahead(monke
     assert prices["close"].tolist() == [12]
 
 
+def test_nvda_split_day_uses_raw_prices_and_only_known_split_factors(monkeypatch):
+    cutoff = "2024-06-10"
+    # The first two closes are from the NVDA handoff. The last row is a synthetic future split.
+    history = pd.DataFrame([
+        {"date": "2024-06-06", "open": 1240.48, "high": 1255.87, "low": 1183.20, "close": 1209.98, "splitFactor": 1.0},
+        {"date": "2024-06-07", "open": 1197.70, "high": 1216.9171, "low": 1180.22, "close": 1208.88, "splitFactor": 1.0},
+        {"date": "2024-07-01", "open": 60, "high": 62, "low": 59, "close": 61, "splitFactor": 2.0},
+    ])
+    # A vendor's current adjustment basis can already reflect later actions.
+    history["adjClose"] = history["close"] / 20
+    monkeypatch.setattr(api, "market", lambda _: history)
+    monkeypatch.setattr(api.local, "signals", lambda _: pd.DataFrame())
+    live_bar = {"date": cutoff, "open": 120.37, "high": 123.10, "low": 117.01, "close": 121.79,
+                "split_factor": 10.0, "adj_close": 60.895}
+    after, _ = api.chart_data("NVDA", cutoff, {"market_data": live_bar})
+    assert after["date"].tolist() == ["2024-06-06", "2024-06-07", cutoff]
+    assert after["close"].tolist() == [1209.98, 1208.88, 121.79]
+    assert after["pit_close"].tolist() == pytest.approx([120.998, 120.888, 121.79])
+    assert after.iloc[1][["pit_open", "pit_high", "pit_low"]].tolist() == pytest.approx([119.77, 121.69171, 118.022])
+    day = after.iloc[-1]
+    assert day["daily_change"] == pytest.approx(121.79 / 120.888 - 1)
+    assert f'{day["daily_change"]:+.2%}' == "+0.75%"
+    expected = pd.Series([120.998, 120.888, 121.79])
+    macd = expected.ewm(span=12, adjust=False).mean() - expected.ewm(span=26, adjust=False).mean()
+    assert after["macd"].tolist() == pytest.approx(macd.tolist())
+
+    # Replaying before the split day must still use the old share basis.
+    local_nvda = pd.concat([history, pd.DataFrame([{**live_bar, "splitFactor": 10.0}])], ignore_index=True)
+    monkeypatch.setattr(api, "market", lambda _: local_nvda.drop(columns="split_factor"))
+    before, _ = api.chart_data("NVDA", "2024-06-07")
+    assert before["pit_close"].tolist() == [1209.98, 1208.88]
+    local_after, _ = api.chart_data("NVDA", cutoff)
+    assert local_after["pit_close"].tolist() == pytest.approx(after["pit_close"].tolist())
+
+
+def test_nvda_live_market_regime_and_offline_fallback():
+    result = {"symbol": "NVDA", "analysis_date": "2024-06-10", "regime": "Neutral",
+              "risk": {"traditional_risk": {"risk_metrics": {"regime": "bull", "regime_score": 0.9229}}}}
+    assert api.market_regime(result) == ("偏多", 0.9229)
+    result["risk"]["traditional_risk"]["risk_metrics"]["regime"] = " BULL "
+    assert api.market_regime(result) == ("偏多", 0.9229)
+    label, score = api.market_regime({"regime": "Bear", "risk": {"traditional_risk": {}}})
+    assert label == "偏空" and pd.isna(score)
+    assert api.market_regime({}) == ("暂无记录", None)
+
+
 def test_three_strategy_backtest_normalization():
     arm = {
         "metrics": {"cumulative_return": .04, "max_drawdown": -.05, "sharpe_ratio": 1.2,

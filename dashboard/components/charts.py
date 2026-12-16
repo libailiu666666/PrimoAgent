@@ -27,8 +27,8 @@ def price_chart(frame, marks):
         st.info("当前没有可绘制的行情。")
         return
     f = frame.tail(95)
-    adjusted = all(k in f for k in ("adjOpen", "adjHigh", "adjLow", "adjClose"))
-    o, h, l, c = ("adjOpen", "adjHigh", "adjLow", "adjClose") if adjusted else ("open", "high", "low", "close")
+    adjusted = "pit_close" in f
+    o, h, l, c = ("pit_open", "pit_high", "pit_low", "pit_close") if adjusted else ("open", "high", "low", "close")
     studies = [(name, col) for name, col in (("成交量", "volume"), ("MACD", "macd"), ("RSI", "rsi"))
                if col in f and f[col].notna().any()]
     fig = make_subplots(rows=1 + len(studies), cols=1, shared_xaxes=True, vertical_spacing=.045,
@@ -63,7 +63,7 @@ def price_chart(frame, marks):
     fig.update_xaxes(rangeslider_visible=False, rangebreaks=[dict(bounds=["sat", "mon"])])
     display(fig, height=475 if studies else 340, key="trading_chart")
     if adjusted:
-        st.caption("K 线与指标采用复权行情，顶部价格为原始收盘。买卖点来自旧版历史信号。")
+        st.caption("价格图与技术指标按截至分析日已发生的拆股统一股本口径。顶部价格为原始收盘，买卖点来自旧版历史信号。")
 
 
 def performance(series, field, event_date=None):
