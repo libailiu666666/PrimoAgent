@@ -115,7 +115,10 @@ def test_invalid_inputs_return_contract_compliant_error() -> None:
 def test_three_experiments_end_to_end(tmp_path: Path) -> None:
     exp1 = run_experiment_1_detection()
     assert exp1["metrics"]["failed_count"] == 0
-    assert exp1["metrics"]["f1_score"] >= 0.9
+    assert exp1["sample_summary"]["total_cases"] >= 100
+    assert exp1["heldout_metrics"]["total_cases"] >= 60
+    assert exp1["metrics"]["precision"] >= 0.95
+    assert exp1["metrics"]["f1_score"] >= 0.75
 
     exp2 = run_experiment_2_market_impact()
     assert exp2["total_events"] == 31

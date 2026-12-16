@@ -34,6 +34,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, roc_auc_score
 
 from .analyzer import analyze_ai_risk
+from .benchmark_cases import (
+    HELDOUT_MULTICATEGORY_POSITIVES,
+    HELDOUT_ORDINARY_AND_HARD_NEGATIVES,
+    build_stage1_heldout_real_cases,
+)
 from .config import ENGINE_ROOT, EngineConfig
 from .data_loader import (
     load_candidate_reviews,
@@ -290,12 +295,18 @@ def run_experiment_1_detection(
             }
         )
 
-    # 2. 常规金融/AI 产品发布负例 + 独立合成泛化正例
-    cases.extend(ORDINARY_NEGATIVE_BENCHMARK)
+    # 2. 独立多类别中英文正例（22 条）+ 独立常规与难负例（30 条）
+    cases.extend(HELDOUT_MULTICATEGORY_POSITIVES)
+    cases.extend(HELDOUT_ORDINARY_AND_HARD_NEGATIVES)
 
-    # 3. Stage 1 真实排除负例
-    stage1_neg = _build_stage1_excluded_negatives(cfg.data_dir)
-    cases.extend(stage1_neg)
+    # 3. Stage 1 真实独立历史正例（Core=True 未入 Gold）+ Stage 1 真实排除难负例（干净无剧透英文原文）
+    stage1_real = build_stage1_heldout_real_cases(cfg.data_dir)
+    if stage1_real["positives"] or stage1_real["negatives"]:
+        cases.extend(stage1_real["positives"])
+        cases.extend(stage1_real["negatives"])
+    else:
+        # 兜底：若当前环境未提供 audit/20261004_stage0 目录，仍保留基础排除负例
+        cases.extend(_build_stage1_excluded_negatives(cfg.data_dir))
 
     def _run_one(c: Dict[str, Any]) -> Tuple[Dict[str, Any], float]:
         t_start = time.perf_counter()
@@ -417,6 +428,26 @@ def run_experiment_1_detection(
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
     fpr = fp / (fp + tn) if (fp + tn) else 0.0
 
+    # 单独计算严格独立盲测集指标（剔除 31 条 gold_v1_dev_reference 开发参考集）
+    ho_records = [r for r in per_case_records if r["source_split"] != "gold_v1_dev_reference"]
+    ho_tp = sum(1 for r in ho_records if r["truth_is_ai_event"] and r["pred_is_ai_event"])
+    ho_tn = sum(1 for r in ho_records if (not r["truth_is_ai_event"]) and (not r["pred_is_ai_event"]))
+    ho_fp = sum(1 for r in ho_records if (not r["truth_is_ai_event"]) and r["pred_is_ai_event"])
+    ho_fn = sum(1 for r in ho_records if r["truth_is_ai_event"] and (not r["pred_is_ai_event"]))
+    ho_total = ho_tp + ho_tn + ho_fp + ho_fn
+    ho_acc = (ho_tp + ho_tn) / ho_total if ho_total else 0.0
+    ho_prec = ho_tp / (ho_tp + ho_fp) if (ho_tp + ho_fp) else 0.0
+    ho_rec = ho_tp / (ho_tp + ho_fn) if (ho_tp + ho_fn) else 0.0
+    ho_f1 = (2 * ho_prec * ho_rec / (ho_prec + ho_rec)) if (ho_prec + ho_rec) else 0.0
+    ho_fpr = ho_fp / (ho_fp + ho_tn) if (ho_fp + ho_tn) else 0.0
+    ho_abstained = sum(1 for r in ho_records if r["status"] == "abstained")
+    ho_type_cases = [r for r in ho_records if r.get("truth_type")]
+    ho_type_acc = (
+        sum(1 for r in ho_type_cases if r["pred_type"] == r["truth_type"]) / len(ho_type_cases)
+        if ho_type_cases
+        else None
+    )
+
     result: Dict[str, Any] = {
         "experiment": "Experiment 1: AI Safety Event Detection",
         "method": f"llm_live ({cfg.llm.model})" if use_llm else "rule_offline",
@@ -424,6 +455,9 @@ def run_experiment_1_detection(
             "total_cases": total,
             "positive_cases": tp + fn,
             "negative_cases": tn + fp,
+            "heldout_total_cases": ho_total,
+            "heldout_positive_cases": ho_tp + ho_fn,
+            "heldout_negative_cases": ho_tn + ho_fp,
             "by_source_split": dict(split_stats),
         },
         "metrics": {
@@ -440,9 +474,20 @@ def run_experiment_1_detection(
             "severity_exact_match_rate": clean_float(sev_correct / sev_total, 4) if sev_total else None,
             "avg_latency_ms": clean_float(mean(latencies_ms), 1) if latencies_ms else None,
         },
+        "heldout_metrics": {
+            "total_cases": ho_total,
+            "accuracy": clean_float(ho_acc, 4),
+            "precision": clean_float(ho_prec, 4),
+            "recall": clean_float(ho_rec, 4),
+            "f1_score": clean_float(ho_f1, 4),
+            "false_positive_rate": clean_float(ho_fpr, 4),
+            "abstained_count": ho_abstained,
+            "confusion_matrix": {"tp": ho_tp, "fp": ho_fp, "tn": ho_tn, "fn": ho_fn},
+            "event_type_accuracy": clean_float(ho_type_acc, 4) if ho_type_acc is not None else None,
+        },
         "limitations": [
-            "31 条 Gold 正例同时用于规则词典设计与基准核验，已单独标注为 gold_v1_dev_reference，不宜将开发集召回率直接外推为开放互联网泛化性能。",
-            "外部新增正例与常规金融负例规模仍较小，后续在更大规模独立人工双标注测试集上验证是必要扩展方向。",
+            "31 条 Gold 正例同时用于规则词典设计与基准核验，已单独标注为 gold_v1_dev_reference，并在 1.3 节单独报告剔除该 31 条后的严格独立盲测集指标。",
+            "独立盲测集包含原项目 Stage 0/1 真实历史未见样本（AIID/OECD 无剧透原始英文文本）与均衡构造的多类别中英文难样本，但尚未经过双人独立标注仲裁（Cohen's Kappa），后续可进一步引入双盲人工复核。",
         ],
         "cases": per_case_records,
     }
@@ -1085,7 +1130,11 @@ def _render_markdown_report(all_results: Dict[str, Any]) -> str:
         "## 一、实验一：AI安全事件识别实验",
         "",
         "### 1.1 样本构成与来源标注",
-        f"- 总样本数：**{exp1['sample_summary']['total_cases']}**（正例 {exp1['sample_summary']['positive_cases']} 条，负例 {exp1['sample_summary']['negative_cases']} 条）",
+        (
+            f"- 总样本数：**{exp1['sample_summary']['total_cases']}**（正例 {exp1['sample_summary']['positive_cases']} 条，"
+            f"负例 {exp1['sample_summary']['negative_cases']} 条；其中**严格独立盲测集 {exp1['sample_summary']['heldout_total_cases']} 条**："
+            f"正例 {exp1['sample_summary']['heldout_positive_cases']} 条，负例 {exp1['sample_summary']['heldout_negative_cases']} 条）"
+        ),
     ]
     for sp, st in exp1["sample_summary"]["by_source_split"].items():
         if exp1_llm:
@@ -1097,14 +1146,18 @@ def _render_markdown_report(all_results: Dict[str, Any]) -> str:
         else:
             lines.append(f"  - `{sp}`：{st['n']} 条（判定正确 {st['correct']} 条，弃权 {st['abstained']} 条）")
 
+    hm1 = exp1["heldout_metrics"]
+    hcm1 = hm1["confusion_matrix"]
     if exp1_llm:
         ml = exp1_llm["metrics"]
         cml = ml["confusion_matrix"]
         la = exp1_llm["llm_audit"]
+        hml = exp1_llm["heldout_metrics"]
+        hcml = hml["confusion_matrix"]
         lines.extend(
             [
                 "",
-                f"### 1.2 核心评价指标对比（离线规则 vs 在线大模型 `{la['model']}`）",
+                f"### 1.2 全量基准核心指标对比（N={exp1['sample_summary']['total_cases']}，离线规则 vs 在线大模型 `{la['model']}`）",
                 "",
                 "| 指标 | 离线规则 (`rule_offline`) | 在线大模型 (`live` + 护栏) |",
                 "| --- | --- | --- |",
@@ -1120,26 +1173,39 @@ def _render_markdown_report(all_results: Dict[str, Any]) -> str:
                 f"| Gold 严重度精确一致率 | {m1['severity_exact_match_rate']:.4f} | {ml['severity_exact_match_rate']:.4f} |",
                 f"| LLM 直接通过校验数 / 触发降级数 | N/A | {la['llm_direct_count']} / {la['llm_fallback_count']}（Schema+引用通过率 {la['llm_schema_valid_rate'] * 100:.1f}%） |",
                 f"| 平均单条耗时 (ms) | {m1.get('avg_latency_ms', 0.0):.1f} | {ml.get('avg_latency_ms', 0.0):.1f} |",
+                "",
+                f"### 1.3 严格独立盲测集指标对比（剔除 31 条开发参考集，N={hm1['total_cases']}）",
+                "",
+                "| 独立盲测指标 | 离线规则 (`rule_offline`) | 在线大模型 (`live` + 护栏) |",
+                "| --- | --- | --- |",
+                f"| Accuracy | {hm1['accuracy']:.4f} | {hml['accuracy']:.4f} |",
+                f"| Precision | {hm1['precision']:.4f} | {hml['precision']:.4f} |",
+                f"| Recall | {hm1['recall']:.4f} | {hml['recall']:.4f} |",
+                f"| F1-score | {hm1['f1_score']:.4f} | {hml['f1_score']:.4f} |",
+                f"| 误报率 (FPR) | {hm1['false_positive_rate']:.4f} | {hml['false_positive_rate']:.4f} |",
+                f"| 混淆矩阵 (TP / FP / TN / FN) | {hcm1['tp']} / {hcm1['fp']} / {hcm1['tn']} / {hcm1['fn']} | {hcml['tp']} / {hcml['fp']} / {hcml['tn']} / {hcml['fn']} |",
+                f"| 弃权数量 | {hm1['abstained_count']} | {hml['abstained_count']} |",
+                f"| 独立正例事件类型准确率 | {hm1['event_type_accuracy']:.4f} | {hml['event_type_accuracy']:.4f} |",
             ]
         )
     else:
         lines.extend(
             [
                 "",
-                "### 1.2 核心评价指标",
+                f"### 1.2 全量基准核心指标（N={exp1['sample_summary']['total_cases']}）",
                 "",
-                "| 指标 | 数值 |",
-                "| --- | --- |",
-                f"| Accuracy | {m1['accuracy']:.4f} |",
-                f"| Precision | {m1['precision']:.4f} |",
-                f"| Recall | {m1['recall']:.4f} |",
-                f"| F1-score | {m1['f1_score']:.4f} |",
-                f"| 误报率 (FPR) | {m1['false_positive_rate']:.4f} |",
-                f"| 混淆矩阵 (TP / FP / TN / FN) | {cm['tp']} / {cm['fp']} / {cm['tn']} / {cm['fn']} |",
-                f"| 弃权数量 / 失败数量 | {m1['abstained_count']} / {m1['failed_count']} |",
-                f"| 正例事件类型准确率 | {m1['event_type_accuracy']:.4f} |",
-                f"| 正例事件状态（incident/hazard）准确率 | {m1['event_status_accuracy']:.4f} |",
-                f"| Gold 严重度精确一致率 | {m1['severity_exact_match_rate']:.4f} |",
+                "| 指标 | 全量基准 | 严格独立盲测集 (N={}) |".format(hm1["total_cases"]),
+                "| --- | --- | --- |",
+                f"| Accuracy | {m1['accuracy']:.4f} | {hm1['accuracy']:.4f} |",
+                f"| Precision | {m1['precision']:.4f} | {hm1['precision']:.4f} |",
+                f"| Recall | {m1['recall']:.4f} | {hm1['recall']:.4f} |",
+                f"| F1-score | {m1['f1_score']:.4f} | {hm1['f1_score']:.4f} |",
+                f"| 误报率 (FPR) | {m1['false_positive_rate']:.4f} | {hm1['false_positive_rate']:.4f} |",
+                f"| 混淆矩阵 (TP / FP / TN / FN) | {cm['tp']} / {cm['fp']} / {cm['tn']} / {cm['fn']} | {hcm1['tp']} / {hcm1['fp']} / {hcm1['tn']} / {hcm1['fn']} |",
+                f"| 弃权数量 / 失败数量 | {m1['abstained_count']} / {m1['failed_count']} | {hm1['abstained_count']} / 0 |",
+                f"| 正例事件类型准确率 | {m1['event_type_accuracy']:.4f} | {hm1['event_type_accuracy']:.4f} |",
+                f"| 正例事件状态（incident/hazard）准确率 | {m1['event_status_accuracy']:.4f} | N/A |",
+                f"| Gold 严重度精确一致率 | {m1['severity_exact_match_rate']:.4f} | N/A |",
             ]
         )
 
@@ -1347,15 +1413,23 @@ if __name__ == "__main__":
 
     summary = run_all_experiments(include_live_llm=args.live_llm, max_workers=max(1, args.workers))
     m1 = summary["experiment_1_detection"]["metrics"]
+    hm1 = summary["experiment_1_detection"]["heldout_metrics"]
     e2 = summary["experiment_2_market_impact"]
     e3 = summary["experiment_3_safety_reliability"]
-    print(f"[实验一·离线] Acc={m1['accuracy']}, P={m1['precision']}, R={m1['recall']}, F1={m1['f1_score']}, FPR={m1['false_positive_rate']}")
+    print(
+        f"[实验一·离线] All(N={summary['experiment_1_detection']['sample_summary']['total_cases']}): "
+        f"Acc={m1['accuracy']}, P={m1['precision']}, R={m1['recall']}, F1={m1['f1_score']}, FPR={m1['false_positive_rate']} | "
+        f"Heldout(N={hm1['total_cases']}): Acc={hm1['accuracy']}, P={hm1['precision']}, R={hm1['recall']}, F1={hm1['f1_score']}, FPR={hm1['false_positive_rate']}"
+    )
     if "experiment_1_detection_live_llm" in summary:
         ml = summary["experiment_1_detection_live_llm"]["metrics"]
+        hml = summary["experiment_1_detection_live_llm"]["heldout_metrics"]
         la = summary["experiment_1_detection_live_llm"]["llm_audit"]
         print(
-            f"[实验一·在线LLM({la['model']})] Acc={ml['accuracy']}, P={ml['precision']}, R={ml['recall']}, "
-            f"F1={ml['f1_score']}, FPR={ml['false_positive_rate']}, direct={la['llm_direct_count']}, fallback={la['llm_fallback_count']}"
+            f"[实验一·在线LLM({la['model']})] All: Acc={ml['accuracy']}, P={ml['precision']}, R={ml['recall']}, "
+            f"F1={ml['f1_score']}, FPR={ml['false_positive_rate']} | "
+            f"Heldout(N={hml['total_cases']}): Acc={hml['accuracy']}, P={hml['precision']}, R={hml['recall']}, F1={hml['f1_score']}, FPR={hml['false_positive_rate']}, "
+            f"direct={la['llm_direct_count']}, fallback={la['llm_fallback_count']}"
         )
     print(f"[实验二] Events={e2['total_events']}, PIT leaks={e2['pit_replay_audit']['pit_or_self_leakage_violations']}, Baseline={e2['exploratory_chronological_baseline'].get('roc_auc')}")
     print(f"[实验三·离线] Passed={e3['passed_cases']}/{e3['total_cases']} ({e3['pass_rate'] * 100:.1f}%)")
