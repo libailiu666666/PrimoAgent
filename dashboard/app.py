@@ -1,0 +1,34 @@
+from pathlib import Path
+import sys
+
+import streamlit as st
+
+REPOSITORY = Path(__file__).resolve().parents[1]
+if str(REPOSITORY) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY))
+
+from dashboard.components import ui
+from dashboard.services import api
+
+st.set_page_config(page_title="PrimoAgent", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
+ui.styles()
+
+pages = [
+    st.Page("pages/trading.py", title="智能交易决策", icon=":material/candlestick_chart:", default=True),
+    st.Page("pages/ai_safety.py", title="AI 安全风险中心", icon=":material/shield:"),
+    st.Page("pages/backtest.py", title="策略回测分析", icon=":material/monitoring:"),
+    st.Page("pages/audit.py", title="决策审计", icon=":material/fact_check:"),
+]
+page = st.navigation(pages, position="hidden")
+with st.sidebar:
+    st.markdown('<div class="brand"><span>PA</span><div><b>PrimoAgent</b><small>金融研究工作台</small></div></div>',
+                unsafe_allow_html=True)
+    st.markdown('<div class="nav-caption">工作区</div>', unsafe_allow_html=True)
+    for entry in pages:
+        st.page_link(entry)
+    st.divider()
+    choices = ["local", "live"] if api.live_available() else ["local"]
+    st.selectbox("数据连接", choices, format_func={"local": "本地交付数据", "live": "联调接口"}.get, key="data_source")
+    st.caption("多智能体金融决策与 AI 安全风险分析系统")
+    st.caption("研究和答辩演示 · 美股日频")
+page.run()
