@@ -472,6 +472,50 @@ def _invoke_replay_member_a(
         )
 
     enriched = {k: v for k, v in raw.items() if k != "_runtime_audit"}
+
+    # P1：对照成员 A 返回的 pit_audit 接受数、过滤数与过滤原因，保持双方审计语义完全一致
+    ma_pit = enriched.get("pit_audit") if isinstance(enriched.get("pit_audit"), dict) else {}
+    ma_accepted = ma_pit.get("accepted_news_count")
+    ma_filtered = ma_pit.get("filtered_future_news_count")
+    ma_filtered_audit = ma_pit.get("filtered_news_audit") if isinstance(ma_pit.get("filtered_news_audit"), list) else []
+    ma_filtered_reasons: List[str] = []
+    for entry in ma_filtered_audit:
+        if isinstance(entry, dict):
+            nid = entry.get("news_id") or "unknown"
+            reason = entry.get("detail") or entry.get("rejection_reason") or "成员 A 时间过滤拦截"
+            ma_filtered_reasons.append(f"{nid}: {reason}")
+        else:
+            ma_filtered_reasons.append(str(entry))
+
+    reconciled_reasons = list(audit_summary["reasons"])
+    sub_filter_nonzero = any(
+        isinstance(ma_pit.get(k), int) and ma_pit.get(k) > 0
+        for k in (
+            "filtered_future_news_count",
+            "filtered_after_cutoff_count",
+            "filtered_date_only_same_or_future_count",
+            "filtered_missing_time_count",
+            "filtered_invalid_time_count",
+        )
+    )
+    if sub_filter_nonzero or ma_filtered_reasons:
+        input_news_pit_ok = False
+        reconciled_reasons.append(
+            f"成员 A PIT 审计拦截了时间违规新闻（filtered_future_news_count={ma_filtered}）"
+            + (f": {'; '.join(ma_filtered_reasons)}" if ma_filtered_reasons else "")
+        )
+    if isinstance(ma_accepted, int) and ma_accepted != len(verified_news):
+        input_news_pit_ok = False
+        reconciled_reasons.append(
+            f"交易层与成员 A 输入新闻接受数不一致（verified_news_count={len(verified_news)}, "
+            f"member_a.accepted_news_count={ma_accepted}）"
+        )
+
+    audit_summary["all_verified"] = bool(input_news_pit_ok)
+    audit_summary["reasons"] = reconciled_reasons
+    audit_summary["member_a_accepted_news_count"] = ma_accepted
+    audit_summary["member_a_filtered_news_count"] = ma_filtered
+    audit_summary["member_a_filtered_reasons"] = ma_filtered_reasons
     enriched["input_news_timing_audit"] = audit_summary
 
     normalized = _normalize_risk_response(
@@ -481,7 +525,7 @@ def _invoke_replay_member_a(
         data_mode=str(enriched.get("data_mode") or "replay"),
         source_tag="member_a_ai_safety_engine",
     )
-    return normalized, bool(using_real_installed_member_a), input_news_pit_ok
+    return normalized, bool(using_real_installed_member_a), bool(input_news_pit_ok)
 
 
 def call_trusted_member_a_replay(
