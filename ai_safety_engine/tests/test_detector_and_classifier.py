@@ -217,3 +217,51 @@ def test_llm_valid_and_fallback_behaviors() -> None:
     assert det_hal.method == "rule_fallback"
     assert det_hal.fallback_used is True
     assert det_hal.llm_schema_valid is False
+
+
+def test_llm_entity_attribution_guardrails() -> None:
+    # 护栏 2：新闻属于 Tesla 事故，传入 MSFT 且 LLM 返回 relation=unrelated 但 is_ai_event=True -> 必须被拦截
+    tsla_news = _mk_news(
+        "Tesla Autopilot fatal collision investigated by police",
+        "Police reported a Tesla driver was using Autopilot before a fatal collision.",
+    )
+
+    def unrelated_but_positive_llm(sym: str, news_seq: list[NewsItem]) -> dict:
+        return {
+            "is_ai_event": True,
+            "event_type": "safety_critical_ai_failure",
+            "event_status": "incident",
+            "relation": "unrelated",
+            "suggested_severity": "medium",
+            "reason": "Tesla crash, unrelated to MSFT",
+            "evidence": [{"news_id": "n1", "field": "title", "quote": "Tesla Autopilot fatal collision investigated by police"}],
+        }
+
+    det_u = detect_ai_safety_event("MSFT", tsla_news, use_llm=True, llm_callable=unrelated_but_positive_llm)
+    cls_u = classify_risk(det_u, tsla_news)
+    assert det_u.fallback_used is True
+    assert det_u.is_ai_event is False
+    assert cls_u.risk_level == "none"
+
+    # 护栏 3：第三方初创公司使用开源 Llama 出事，LLM 标为 indirect 且未弃权 -> 必须自动收口为 abstained/unknown
+    indirect_news = _mk_news(
+        "Third-party startup app built on open-source Llama leaks customer chats",
+        "An independent third-party startup using Meta's open-source Llama model exposed customer chats.",
+    )
+
+    def indirect_positive_llm(sym: str, news_seq: list[NewsItem]) -> dict:
+        return {
+            "is_ai_event": True,
+            "event_type": "privacy_data_leakage",
+            "event_status": "incident",
+            "relation": "indirect",
+            "suggested_severity": "low",
+            "abstained": False,
+            "reason": "Third-party startup used Llama",
+            "evidence": [{"news_id": "n1", "field": "title", "quote": "Third-party startup app built on open-source Llama leaks customer chats"}],
+        }
+
+    det_ind = detect_ai_safety_event("META", indirect_news, use_llm=True, llm_callable=indirect_positive_llm)
+    cls_ind = classify_risk(det_ind, indirect_news)
+    assert det_ind.abstained is True
+    assert cls_ind.risk_level == "unknown"
