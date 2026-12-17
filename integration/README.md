@@ -1,4 +1,4 @@
-# PrimoAgent 统一业务接口与交付说明（`feature/trading`）
+# Parallax 统一业务接口与交付说明（`feature/trading`）
 
 - 负责人分支：`feature/trading`
 - 负责目录：`trading_engine/`、`integration/`

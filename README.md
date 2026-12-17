@@ -1,8 +1,24 @@
-# PrimoAgent：多智能体 AI 股票分析系统
+# Parallax
+
+**Multi-Agent Financial Risk Intelligence**
+
+融合 AI 安全风险评估的多智能体金融决策系统
+
+从一笔交易计划出发，查看新闻证据、比较风控前后的交易比例，并通过历史组合与决策档案追溯结果。
+
+**[网页使用指南](dashboard/使用指南.md)** · [工作台部署](dashboard/README.md) · [AI 安全分析](ai_safety_engine/README.md) · [交易接口](integration/README.md)
+
+## 使用工作台
+
+- 拿到团队完整交付包后，解压并双击 `Start.cmd`。点击左侧「使用指南」查看 META 模拟订单示例。没有 Python 环境时可用浏览器打开完整包中的 `Offline.html`。
+- 从本仓库启动时，先按 [工作台部署](dashboard/README.md) 安装依赖和导入授权数据，然后在仓库根目录运行 `python -m streamlit run dashboard/app.py`。源代码仓库不包含内部交付包、行情缓存或新闻库，仅克隆代码会缺少部分演示内容。联调接口还需要交易与 AI 安全模块的依赖和数据。
+- 真实历史组合比较原始策略 A 与传统风控 B。策略 C 的压力测试展示假设干预，不能证明 AI 风控的长期收益。历史回放使用当时可用资料，不会下真实订单。
+
+以下为基础研究流程与命令行使用说明。历史版本标识、环境变量和原始档案名保留以便复现。
 
 ## 概述
 
-PrimoAgent 是一个基于 **LangGraph** 的多智能体 AI 股票分析系统，由 5 个专业化 Agent 组成流水线，整合技术分析、NLP 新闻分析和风险管理，每日输出交易信号（BUY/SELL/HOLD）及置信度。回测引擎支持多基准对比和真实交易成本模拟。
+基础研究流程是一个基于 **LangGraph** 的多智能体 AI 股票分析系统，由 5 个专业化 Agent 组成流水线，整合技术分析、NLP 新闻分析和风险管理，每日输出交易信号（BUY/SELL/HOLD）及置信度。回测引擎支持多基准对比和真实交易成本模拟。
 
 ## 核心架构
 
@@ -57,7 +73,7 @@ src/
     risk_manager_agent.py        # Agent 5：风险管理
   backtesting/
     engine.py                    # Backtrader Cerebro 配置
-    strategies.py                # PrimoAgent / BuyAndHold 策略
+    strategies.py                # 多智能体 / BuyAndHold 策略
     data.py                      # 数据加载 + SPY 基准 + 等权组合
     plotting.py                  # 图表生成
     reporting.py                 # Markdown 报告
@@ -166,7 +182,7 @@ python backtest.py
 
 | 策略 | 累计收益 | 年化波动 | 最大回撤 | Sharpe | 交易次数 |
 |------|---------|---------|---------|--------|---------|
-| PrimoAgent | +3.83% | 14.10% | 2.84% | 2.98 | 9 |
+| 多智能体策略 | +3.83% | 14.10% | 2.84% | 2.98 | 9 |
 | Buy & Hold | +18.82% | 35.57% | 6.66% | 5.69 | 1 |
 
 > TSLA 在此期间从 $343 反弹至 $411（+20%）。自适应风控通过 60 天滚动回撤替代全局峰值回撤，在反弹中逐步放宽限制（Neutral → Bull），相比改造前（+0.46% / 4 笔交易）收益提升 8 倍、交易次数翻倍，同时最大回撤控制在 2.84%。
