@@ -1,0 +1,9 @@
+{
+  "status":"ok","schema_version":"1.0","decision_id":"DEMO-META-20250528",
+  "symbol":"META","analysis_date":"2025-05-28","data_mode":"scenario",
+  "source":"模拟干预","original_signal":"BUY","base_signal":"BUY","final_signal":"BUY",
+  "original_position":60,"base_position":60,"final_position":18,
+  "confidence":0.8,"risk_level":"high","position_unit":"available_cash_pct",
+  "risk_adjusted":true,
+  "reason":"情景假设出现高风险 AI 安全信号，模拟将新增买入额降至传统风控后规模的 30%。"
+}

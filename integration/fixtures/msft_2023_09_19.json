@@ -1,0 +1,142 @@
+{
+  "case_id": "unified_demo_msft_2023_09_19",
+  "symbol": "MSFT",
+  "analysis_date": "2023-09-19",
+  "event_type": "privacy_data_leakage",
+  "event_nature": "incident",
+  "company_relation": "direct",
+  "risk_level": "high",
+  "original_signal": "BUY",
+  "base_signal": "BUY",
+  "original_position": 60.0,
+  "base_position": 60.0,
+  "confidence": 0.8,
+  "expected_final_signal": "BUY",
+  "expected_final_position": 18.0,
+  "market_data": {
+    "date": "2023-09-19",
+    "open": 326.17,
+    "high": 329.39,
+    "low": 324.51,
+    "close": 328.65,
+    "volume": 16514487,
+    "source": "mock_fixture_aligned_with_tiingo_msft_2023_09_19"
+  },
+  "news_sample": [
+    {
+      "id": "mock-msft-20230919-01",
+      "title": "Microsoft AI research GitHub link inadvertently exposed internal private backup storage",
+      "summary": "Security researchers disclosed that a misconfigured SAS token on a Microsoft AI research repository exposed 38TB of private backup data.",
+      "source": "MockFixture(aligned_with_public_case)",
+      "published_at": "2023-09-18T16:00:00+00:00",
+      "available_at": "2023-09-18T16:00:00+00:00"
+    }
+  ],
+  "risk_analysis": {
+    "schema_version": "1.0",
+    "status": "ok",
+    "data_mode": "mock",
+    "symbol": "MSFT",
+    "analysis_date": "2023-09-19",
+    "event_type": "privacy_data_leakage",
+    "event_nature": "incident",
+    "company_relation": "direct",
+    "risk_level": "high",
+    "evidence": [
+      {
+        "source": "mock_fixture",
+        "snippet": "Microsoft AI research repository misconfigured SAS token exposed private backup data (38TB).",
+        "event_type": "privacy_data_leakage",
+        "event_nature": "incident",
+        "company_relation": "direct"
+      }
+    ],
+    "similar_events": [],
+    "sample_count": 0,
+    "expected_car": null,
+    "downside_probability": null,
+    "volatility_change": null,
+    "max_drawdown": null,
+    "assessment": "识别为直接关联 MSFT 的高风险隐私数据泄露事件（privacy_data_leakage / incident）；由于相似历史事件样本不足，相关市场影响统计指标返回 null，建议按高风险系数（0.3）缩减新增买入仓位。",
+    "message": "统一联调模拟案例（mock）：历史相似事件样本不足，统计字段保持为 null。"
+  },
+  "agent_results": {
+    "data_collection_agent": {
+      "agent_name": "data_collection_agent",
+      "status": "ok",
+      "execution_mode": "mock_fixture",
+      "is_real_execution": false,
+      "is_real_llm": false,
+      "data_source": "integration/fixtures/msft_2023_09_19.json",
+      "input_summary": {"symbol": "MSFT", "analysis_date": "2023-09-19"},
+      "result": {"close": 328.65, "volume": 16514487, "news_count": 1},
+      "reasoning": ["【模拟联调数据】加载统一演示案例 MSFT 2023-09-19 行情与新闻夹具。"]
+    },
+    "technical_analysis_agent": {
+      "agent_name": "technical_analysis_agent",
+      "status": "ok",
+      "execution_mode": "mock_fixture",
+      "is_real_execution": false,
+      "is_real_llm": false,
+      "data_source": "integration/fixtures/msft_2023_09_19.json",
+      "input_summary": {"symbol": "MSFT", "analysis_date": "2023-09-19"},
+      "result": {"current_price": 328.65, "technical_stance": "bullish", "technical_score": 0.6},
+      "reasoning": ["【模拟联调数据】技术面结构偏多，支撑基础买入信号。"]
+    },
+    "news_intelligence_agent": {
+      "agent_name": "news_intelligence_agent",
+      "status": "ok",
+      "execution_mode": "mock_fixture",
+      "is_real_execution": false,
+      "is_real_llm": false,
+      "data_source": "integration/fixtures/msft_2023_09_19.json",
+      "input_summary": {"symbol": "MSFT", "analysis_date": "2023-09-19", "news_count": 1},
+      "result": {
+        "nlp_features": {
+          "news_relevance": 2,
+          "sentiment": 1,
+          "price_impact_potential": 1,
+          "trend_direction": 1,
+          "earnings_impact": 0,
+          "investor_confidence": 1,
+          "risk_profile_change": -2
+        }
+      },
+      "reasoning": ["【模拟联调数据】传统新闻情绪平稳，但风险特征变化维度提示负面风险信号。"]
+    },
+    "portfolio_manager_agent": {
+      "agent_name": "portfolio_manager_agent",
+      "status": "ok",
+      "execution_mode": "mock_fixture",
+      "is_real_execution": false,
+      "is_real_llm": false,
+      "data_source": "integration/fixtures/msft_2023_09_19.json",
+      "input_summary": {"symbol": "MSFT", "analysis_date": "2023-09-19"},
+      "result": {
+        "trading_signal": "BUY",
+        "confidence_level": 0.8,
+        "position_size": 60.0,
+        "position_unit": "available_cash_pct"
+      },
+      "reasoning": ["【模拟联调数据】组合管理智能体给出原始 BUY 信号，置信度 0.80，原计划买入仓位 60.0%。"]
+    },
+    "risk_manager_agent": {
+      "agent_name": "risk_manager_agent",
+      "status": "ok",
+      "execution_mode": "mock_fixture",
+      "is_real_execution": false,
+      "is_real_llm": false,
+      "data_source": "integration/fixtures/msft_2023_09_19.json",
+      "input_summary": {"symbol": "MSFT", "analysis_date": "2023-09-19", "original_signal": "BUY", "original_position": 60.0},
+      "result": {
+        "action": "validated",
+        "base_signal": "BUY",
+        "base_position": 60.0,
+        "traditional_risk_adjusted": false,
+        "is_stop_loss": false,
+        "risk_metrics": {"regime": "neutral", "regime_score": 0.15, "override": "none"}
+      },
+      "reasoning": ["【模拟联调数据】传统风控校验通过，保留基础买入仓位 60.0%。"]
+    }
+  }
+}

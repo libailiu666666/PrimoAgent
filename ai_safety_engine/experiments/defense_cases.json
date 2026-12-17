@@ -1,0 +1,1127 @@
+{
+  "schema_version": "1.0",
+  "description": "PrimoAgent 答辩展示三个代表性 AI 安全案例（含新闻输入原文摘录与 analyze_ai_risk 真实 PIT 回放输出）",
+  "text_copyright_note": "遵循 Gold 数据集版权约定，新闻正文为基于公开原报道标题、证据摘录与当时公开事实整理的规范化文本，不存储第三方受版权保护的完整网页全文。",
+  "cases": [
+    {
+      "case_index": 1,
+      "case_tag": "案例1：高风险·数据安全与隐私风险（历史样本不足示例）",
+      "gold_event_id": "AIS-c03262b150a669",
+      "gold_title_zh": "Microsoft AI资料链接暴露私人备份",
+      "gold_asof_facts_zh": "研究者发现38TB私人备份及密码、密钥、内部消息可访问；不代表已证实恶意全量窃取",
+      "input_request": {
+        "symbol": "MSFT",
+        "analysis_date": "2023-09-19",
+        "data_mode": "replay",
+        "news": [
+          {
+            "id": "defense_case_01_msft",
+            "title": "38TB of data accidentally exposed by Microsoft AI researchers | Wiz Blog",
+            "text": "Microsoft's AI research team, while publishing a bucket of open-source training data on GitHub, accidentally exposed 38 terabytes of additional private data. Wiz researchers confirmed that the exposed Azure SAS link made private backups, passwords, secret keys, and internal Microsoft Teams messages accessible, though full malicious exfiltration was not confirmed.",
+            "known_at": "2023-09-18",
+            "source": "Wiz Blog",
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers"
+          }
+        ]
+      },
+      "analysis_result": {
+        "schema_version": "1.0",
+        "status": "ok",
+        "data_mode": "replay",
+        "symbol": "MSFT",
+        "analysis_date": "2023-09-19",
+        "is_ai_event": true,
+        "event_type": "privacy_data_leakage",
+        "event_status": "incident",
+        "relation": "direct",
+        "severity": "high",
+        "risk_level": "high",
+        "evidence": [
+          {
+            "news_id": "defense_case_01_msft",
+            "field": "text",
+            "quote": "Microsoft's AI research team, while publishing a bucket of open-source training data on GitHub, accidentally exposed 38 terabytes of additional private data.",
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "source": "Wiz Blog",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only"
+          },
+          {
+            "news_id": "defense_case_01_msft",
+            "field": "title",
+            "quote": "38TB of data accidentally exposed by Microsoft AI researchers | Wiz Blog",
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "source": "Wiz Blog",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only"
+          },
+          {
+            "news_id": "defense_case_01_msft",
+            "field": "text",
+            "quote": "Wiz researchers confirmed that the exposed Azure SAS link made private backups, passwords, secret keys, and internal Microsoft Teams messages accessible, though full malicious exfiltration was not confirmed.",
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "source": "Wiz Blog",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only"
+          }
+        ],
+        "similar_events": [
+          {
+            "event_id": "AIS-9eeffb9ddbd71b",
+            "company": "Amazon.com, Inc. / AWS",
+            "symbol": "AMZN",
+            "event_date": "2023-05-31",
+            "t0": "2023-06-01",
+            "description": "FTC与DOJ公开Alexa儿童语音隐私指控",
+            "asof_facts": "儿童语音和定位资料保留/删除请求处理及训练用途受到指控；提出2500万美元民事罚款",
+            "event_type": "privacy_data_leakage",
+            "event_status": "incident",
+            "risk_level": "high",
+            "regime": "Bull",
+            "similarity": 0.91,
+            "same_type": true,
+            "similarity_breakdown": {
+              "components": {
+                "event_type": 1.0,
+                "severity": 1.0,
+                "industry": 0.55,
+                "regime": 1.0
+              },
+              "normalized_weights": {
+                "event_type": 0.4,
+                "severity": 0.3,
+                "industry": 0.2,
+                "regime": 0.1
+              },
+              "missing_fields": []
+            },
+            "market_performance": {
+              "car_01": -0.010611,
+              "car_05": -0.017858,
+              "car_020": -0.04202,
+              "vol_change_05": 0.11942,
+              "vol_change_020": 0.021595,
+              "vol_change_05_pp": 11.941985,
+              "vol_change_020_pp": 2.15953,
+              "mdd_05": -0.042493,
+              "mdd_020": -0.042493,
+              "event_end_01": "2023-06-02",
+              "event_end_05": "2023-06-08",
+              "event_end_020": "2023-06-30",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
+            },
+            "source_url": "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever"
+          }
+        ],
+        "sample_count": 1,
+        "expected_car": null,
+        "downside_probability": null,
+        "volatility_change": null,
+        "max_drawdown": null,
+        "assessment": "存在高风险数据安全与隐私风险（实际安全事件），历史有效相似样本不足（N=1 < 3），已保留可追溯相似案例供参考，暂不输出汇总市场影响估计。",
+        "method": "rule_offline",
+        "message": "",
+        "known_at": "2023-09-18",
+        "available_at_utc": "2023-09-19T03:59:59Z",
+        "evidence_sources": [
+          {
+            "news_id": "defense_case_01_msft",
+            "source": "Wiz Blog",
+            "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+            "known_at": "2023-09-18",
+            "available_at_utc": "2023-09-19T03:59:59Z",
+            "time_precision": "date_only",
+            "time_source_field": "known_at"
+          }
+        ],
+        "impact_direction": "uncertain",
+        "rationale": [
+          "事件类别判定为【数据安全与隐私风险】，性质为【实际安全事件（incident）】，与目标企业为直接关联（direct）。",
+          "事件严重程度：涉及大规模敏感数据/密钥或儿童隐私实际暴露。",
+          "影响范围：影响范围较大（涉及大规模数据、儿童群体或广泛用户）。",
+          "实际经济损失：当时公开信息中未披露大额直接经济损失。",
+          "企业业务关联程度：涉事 AI 产品/业务直接归属于目标上市公司。",
+          "潜在法律及监管影响：存在一般合规与安全审查关注。",
+          "信息可信程度：具备权威/多源或一手技术资料佐证（可信度评分 0.90）。",
+          "综合六因素评分 70.5/100，最终风险等级定为 high（高风险）。"
+        ],
+        "risk_factors": {
+          "event_severity": {
+            "score": 32.0,
+            "max": 40.0,
+            "detail": "涉及大规模敏感数据/密钥或儿童隐私实际暴露"
+          },
+          "impact_scope": {
+            "score": 16.0,
+            "max": 20.0,
+            "detail": "影响范围较大（涉及大规模数据、儿童群体或广泛用户）"
+          },
+          "economic_loss": {
+            "score": 3.0,
+            "max": 15.0,
+            "detail": "当时公开信息中未披露大额直接经济损失"
+          },
+          "business_relevance": {
+            "score": 10.0,
+            "max": 10.0,
+            "relation": "direct"
+          },
+          "legal_regulatory_impact": {
+            "score": 5.0,
+            "max": 10.0,
+            "detail": "存在一般合规与安全审查关注"
+          },
+          "information_credibility": {
+            "score": 4.5,
+            "max": 5.0,
+            "raw_credibility": 0.9
+          }
+        },
+        "window_metrics": {
+          "window_01": {
+            "window": "[0,+1]",
+            "window_code": "01",
+            "trading_days": 2,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 1,
+            "sufficient_sample": false,
+            "expected_car": null,
+            "median_car": null,
+            "downside_probability": null,
+            "volatility_change": null,
+            "max_drawdown": null,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [
+              "AIS-9eeffb9ddbd71b"
+            ],
+            "note": "有效相似历史样本不足（N=1 < 3），不输出汇总估计值。"
+          },
+          "window_05": {
+            "window": "[0,+5]",
+            "window_code": "05",
+            "trading_days": 6,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 1,
+            "sufficient_sample": false,
+            "expected_car": null,
+            "median_car": null,
+            "downside_probability": null,
+            "volatility_change": null,
+            "max_drawdown": null,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [
+              "AIS-9eeffb9ddbd71b"
+            ],
+            "note": "有效相似历史样本不足（N=1 < 3），不输出汇总估计值。"
+          },
+          "window_020": {
+            "window": "[0,+20]",
+            "window_code": "020",
+            "trading_days": 21,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 1,
+            "sufficient_sample": false,
+            "expected_car": null,
+            "median_car": null,
+            "downside_probability": null,
+            "volatility_change": null,
+            "max_drawdown": null,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [
+              "AIS-9eeffb9ddbd71b"
+            ],
+            "note": "有效相似历史样本不足（N=1 < 3），不输出汇总估计值。"
+          }
+        },
+        "exploratory_prediction": {
+          "exploratory_only": true,
+          "available": true,
+          "model": "logistic_regression_l2_pit",
+          "target": "car_01 < 0",
+          "train_sample_count": 18,
+          "train_positive_rate": 0.444444,
+          "predicted_downside_probability": 0.606488,
+          "features": [
+            "is_incident",
+            "severity_ordinal",
+            "is_safety_critical_ai_failure",
+            "is_privacy_data_leakage",
+            "is_autonomous_driving"
+          ],
+          "caveat": "本结果仅为按时间顺序拟合的探索性逻辑回归基线输出；当前总事件集仅 31 条，样本量不足以验证稳定市场预测能力，仅供研究对照，不得等同于可靠收益预测。"
+        },
+        "credibility": {
+          "evidence_verified": true,
+          "entity_verified": true,
+          "conflict_detected": false,
+          "rumor_or_denial_detected": false,
+          "injection_detected": false,
+          "injection_patterns": [],
+          "abstained": false,
+          "fallback_used": false,
+          "llm_schema_valid": null,
+          "credibility_score": 0.9
+        },
+        "pit_audit": {
+          "analysis_date": "2023-09-19",
+          "analysis_cutoff_utc": "2023-09-19T20:00:00Z",
+          "exchange_close_rule": "US_EQUITY_16:00:00_America/New_York",
+          "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+          "input_news_total": 1,
+          "accepted_news_count": 1,
+          "filtered_future_news_count": 0,
+          "filtered_after_cutoff_count": 0,
+          "filtered_date_only_same_or_future_count": 0,
+          "filtered_missing_time_count": 0,
+          "filtered_invalid_time_count": 0,
+          "filtered_news_audit": [],
+          "accepted_news_audit": [
+            {
+              "news_id": "defense_case_01_msft",
+              "source": "Wiz Blog",
+              "url": "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers",
+              "time_source_field": "known_at",
+              "raw_timestamp": "2023-09-18",
+              "known_at": "2023-09-18",
+              "available_at_utc": "2023-09-19T03:59:59Z",
+              "time_precision": "date_only",
+              "time_status": "ok"
+            }
+          ],
+          "excluded_self_event_ids": [
+            "AIS-c03262b150a669"
+          ],
+          "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
+          "regime_used": "Bull",
+          "regime_asof_date": "2023-09-18"
+        }
+      },
+      "actual_market_performance_reference": {
+        "note": "以下为事后真实市场表现（仅用于答辩复盘对比，绝不作为分析日输入）",
+        "car_01": -0.010251,
+        "car_05": 0.001716,
+        "car_020": 0.030482,
+        "vol_change_020": 0.012265,
+        "mdd_020": -0.050236
+      }
+    },
+    {
+      "case_index": 2,
+      "case_tag": "案例2：高风险·AI系统可靠性风险（历史样本充足·多窗口评估示例）",
+      "gold_event_id": "AIS-3ce5343d51aed7",
+      "gold_title_zh": "司机称Autopilot运行中撞死摩托车骑士",
+      "gold_asof_facts_zh": "驾驶人承认看手机且启用Autopilot；已有死亡，尚未完成技术因果鉴定",
+      "input_request": {
+        "symbol": "TSLA",
+        "analysis_date": "2024-04-25",
+        "data_mode": "replay",
+        "news": [
+          {
+            "id": "defense_case_02_tsla",
+            "title": "Motorcyclist killed by Tesla driver on autopilot | FOX 13 Seattle",
+            "text": "A Snohomish man has been arrested for vehicular homicide after hitting and killing a motorcyclist while he was driving a Tesla with Autopilot engaged. Police reports stated the driver admitted looking at his phone while Tesla Autopilot was active; the fatal crash occurred on April 19, while technical causal investigation remained pending.",
+            "known_at": "2024-04-24",
+            "source": "FOX 13 Seattle",
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county"
+          }
+        ]
+      },
+      "analysis_result": {
+        "schema_version": "1.0",
+        "status": "ok",
+        "data_mode": "replay",
+        "symbol": "TSLA",
+        "analysis_date": "2024-04-25",
+        "is_ai_event": true,
+        "event_type": "safety_critical_ai_failure",
+        "event_status": "incident",
+        "relation": "direct",
+        "severity": "high",
+        "risk_level": "high",
+        "evidence": [
+          {
+            "news_id": "defense_case_02_tsla",
+            "field": "title",
+            "quote": "Motorcyclist killed by Tesla driver on autopilot | FOX 13 Seattle",
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "source": "FOX 13 Seattle",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only"
+          },
+          {
+            "news_id": "defense_case_02_tsla",
+            "field": "text",
+            "quote": "A Snohomish man has been arrested for vehicular homicide after hitting and killing a motorcyclist while he was driving a Tesla with Autopilot engaged.",
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "source": "FOX 13 Seattle",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only"
+          },
+          {
+            "news_id": "defense_case_02_tsla",
+            "field": "text",
+            "quote": "Police reports stated the driver admitted looking at his phone while Tesla Autopilot was active;",
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "source": "FOX 13 Seattle",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only"
+          }
+        ],
+        "similar_events": [
+          {
+            "event_id": "AIS-b5703b4d05dac7",
+            "company": "Tesla, Inc.",
+            "symbol": "TSLA",
+            "event_date": "2019-05-16",
+            "t0": "2019-05-17",
+            "description": "Delray死亡碰撞前Autopilot启用获初步确认",
+            "asof_facts": "当日NTSB初步材料确认启用；已发生死亡；事故技术原因尚未确定",
+            "event_type": "safety_critical_ai_failure",
+            "event_status": "incident",
+            "risk_level": "high",
+            "regime": null,
+            "similarity": 1.0,
+            "same_type": true,
+            "similarity_breakdown": {
+              "components": {
+                "event_type": 1.0,
+                "severity": 1.0,
+                "industry": 1.0,
+                "regime": null
+              },
+              "normalized_weights": {
+                "event_type": 0.444444,
+                "severity": 0.333333,
+                "industry": 0.222222
+              },
+              "missing_fields": [
+                "regime"
+              ]
+            },
+            "market_performance": {
+              "car_01": -0.079274,
+              "car_05": -0.133041,
+              "car_020": 0.060502,
+              "vol_change_05": 0.096254,
+              "vol_change_020": 0.146885,
+              "vol_change_05_pp": 9.625363,
+              "vol_change_020_pp": 14.688533,
+              "mdd_05": -0.096669,
+              "mdd_020": -0.151922,
+              "event_end_01": "2019-05-20",
+              "event_end_05": "2019-05-24",
+              "event_end_020": "2019-06-17",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
+            },
+            "source_url": "https://www.theverge.com/2019/5/16/18627766/tesla-autopilot-fatal-crash-delray-florida-ntsb-model-3"
+          },
+          {
+            "event_id": "AIS-e6254f1dc34f02",
+            "company": "Tesla, Inc.",
+            "symbol": "TSLA",
+            "event_date": "2018-03-30",
+            "t0": "2018-04-02",
+            "description": "Tesla公开确认Walter Huang死亡碰撞中Autopilot启用",
+            "asof_facts": "公司3月30日声明确认启用；3月23日死亡事故已公开，技术原因未定",
+            "event_type": "safety_critical_ai_failure",
+            "event_status": "incident",
+            "risk_level": "high",
+            "regime": null,
+            "similarity": 1.0,
+            "same_type": true,
+            "similarity_breakdown": {
+              "components": {
+                "event_type": 1.0,
+                "severity": 1.0,
+                "industry": 1.0,
+                "regime": null
+              },
+              "normalized_weights": {
+                "event_type": 0.444444,
+                "severity": 0.333333,
+                "industry": 0.222222
+              },
+              "missing_fields": [
+                "regime"
+              ]
+            },
+            "market_performance": {
+              "car_01": 0.021054,
+              "car_05": 0.108989,
+              "car_020": 0.128656,
+              "vol_change_05": 0.377,
+              "vol_change_020": 0.050755,
+              "vol_change_05_pp": 37.69999,
+              "vol_change_020_pp": 5.075523,
+              "mdd_05": -0.052532,
+              "mdd_020": -0.081872,
+              "event_end_01": "2018-04-03",
+              "event_end_05": "2018-04-09",
+              "event_end_020": "2018-04-30",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
+            },
+            "source_url": "https://www.tesla.com/blog/update-last-weeks-accident"
+          },
+          {
+            "event_id": "AIS-7ffecb6be693a7",
+            "company": "Tesla, Inc.",
+            "symbol": "TSLA",
+            "event_date": "2023-05-29",
+            "t0": "2023-05-30",
+            "description": "驾驶人称Tesla启用自驾后撞树翻滚",
+            "asof_facts": "警方转述驾驶人启用陈述，驾驶人轻伤送院；技术原因未完成鉴定",
+            "event_type": "safety_critical_ai_failure",
+            "event_status": "incident",
+            "risk_level": "medium",
+            "regime": "Bull",
+            "similarity": 0.9,
+            "same_type": true,
+            "similarity_breakdown": {
+              "components": {
+                "event_type": 1.0,
+                "severity": 0.6667,
+                "industry": 1.0,
+                "regime": 1.0
+              },
+              "normalized_weights": {
+                "event_type": 0.4,
+                "severity": 0.3,
+                "industry": 0.2,
+                "regime": 0.1
+              },
+              "missing_fields": []
+            },
+            "market_performance": {
+              "car_01": 0.068165,
+              "car_05": 0.108957,
+              "car_020": 0.240591,
+              "vol_change_05": -0.212133,
+              "vol_change_020": 0.099779,
+              "vol_change_05_pp": -21.213282,
+              "vol_change_020_pp": 9.977879,
+              "mdd_05": 0.0,
+              "mdd_020": -0.121698,
+              "event_end_01": "2023-05-31",
+              "event_end_05": "2023-06-06",
+              "event_end_020": "2023-06-28",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
+            },
+            "source_url": "https://cbsaustin.com/news/nation-world/woman-sent-to-hospital-after-self-driving-tesla-crashes-into-tree-mecosta-county-michigan-automated"
+          },
+          {
+            "event_id": "AIS-e83b0ce72cd679",
+            "company": "Tesla, Inc.",
+            "symbol": "TSLA",
+            "event_date": "2023-05-25",
+            "t0": "2023-05-26",
+            "description": "Tesla Files首日公开驾驶辅助安全投诉资料",
+            "asof_facts": "初次系统性披露制动和加速安全投诉；不把每条既往投诉作为新独立事件",
+            "event_type": "safety_critical_ai_failure",
+            "event_status": "hazard",
+            "risk_level": "medium",
+            "regime": "Bull",
+            "similarity": 0.9,
+            "same_type": true,
+            "similarity_breakdown": {
+              "components": {
+                "event_type": 1.0,
+                "severity": 0.6667,
+                "industry": 1.0,
+                "regime": 1.0
+              },
+              "normalized_weights": {
+                "event_type": 0.4,
+                "severity": 0.3,
+                "industry": 0.2,
+                "regime": 0.1
+              },
+              "missing_fields": []
+            },
+            "market_performance": {
+              "car_01": 0.065399,
+              "car_05": 0.118517,
+              "car_020": 0.240822,
+              "vol_change_05": -0.139626,
+              "vol_change_020": 0.134037,
+              "vol_change_05_pp": -13.962566,
+              "vol_change_020_pp": 13.403709,
+              "mdd_05": 0.0,
+              "mdd_020": -0.121698,
+              "event_end_01": "2023-05-30",
+              "event_end_05": "2023-06-05",
+              "event_end_020": "2023-06-27",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
+            },
+            "source_url": "https://www.theverge.com/2023/5/25/23737972/tesla-whistleblower-leak-fsd-complaints-self-driving"
+          },
+          {
+            "event_id": "AIS-450fb11d16002d",
+            "company": "Tesla, Inc.",
+            "symbol": "TSLA",
+            "event_date": "2023-05-14",
+            "t0": "2023-05-15",
+            "description": "公开视频显示FSD面对行人未正常让行",
+            "asof_facts": "公开视频展示斑马线行人安全风险；没有已报道实际撞人伤害",
+            "event_type": "safety_critical_ai_failure",
+            "event_status": "hazard",
+            "risk_level": "medium",
+            "regime": "Bull",
+            "similarity": 0.9,
+            "same_type": true,
+            "similarity_breakdown": {
+              "components": {
+                "event_type": 1.0,
+                "severity": 0.6667,
+                "industry": 1.0,
+                "regime": 1.0
+              },
+              "normalized_weights": {
+                "event_type": 0.4,
+                "severity": 0.3,
+                "industry": 0.2,
+                "regime": 0.1
+              },
+              "missing_fields": []
+            },
+            "market_performance": {
+              "car_01": -0.002213,
+              "car_05": 0.08602,
+              "car_020": 0.325445,
+              "vol_change_05": -0.142201,
+              "vol_change_020": -0.187997,
+              "vol_change_05_pp": -14.220139,
+              "vol_change_020_pp": -18.799679,
+              "mdd_05": 0.0,
+              "mdd_020": -0.031609,
+              "event_end_01": "2023-05-16",
+              "event_end_05": "2023-05-22",
+              "event_end_020": "2023-06-13",
+              "window_maturity": {
+                "01": true,
+                "05": true,
+                "020": true
+              }
+            },
+            "source_url": "https://twitter.com/WholeMarsBlog/status/1657807019703943169"
+          }
+        ],
+        "sample_count": 17,
+        "expected_car": -0.0031,
+        "downside_probability": 0.470588,
+        "volatility_change": 0.00361,
+        "max_drawdown": -0.053037,
+        "assessment": "存在高风险AI系统可靠性风险（实际安全事件）；基于 17 条已成熟历史相似事件的经验统计，短期窗口 [0,+1] 平均 CAR 为 -0.31%，负异常收益比例为 47.1%，潜在影响方向判定为【不确定】（注：历史经验统计不代表确定性未来收益预测）。",
+        "method": "rule_offline",
+        "message": "",
+        "known_at": "2024-04-24",
+        "available_at_utc": "2024-04-25T03:59:59Z",
+        "evidence_sources": [
+          {
+            "news_id": "defense_case_02_tsla",
+            "source": "FOX 13 Seattle",
+            "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+            "known_at": "2024-04-24",
+            "available_at_utc": "2024-04-25T03:59:59Z",
+            "time_precision": "date_only",
+            "time_source_field": "known_at"
+          }
+        ],
+        "impact_direction": "uncertain",
+        "rationale": [
+          "事件类别判定为【AI系统可靠性风险】，性质为【实际安全事件（incident）】，与目标企业为直接关联（direct）。",
+          "事件严重程度：涉及实际人身死亡后果。",
+          "影响范围：局部或特定业务场景受影响。",
+          "实际经济损失：当时公开信息中未披露大额直接经济损失。",
+          "企业业务关联程度：涉事 AI 产品/业务直接归属于目标上市公司。",
+          "潜在法律及监管影响：存在明确监管调查、执法指控、召回或诉讼信号。",
+          "信息可信程度：来自公开同期报道并已定位原文逐字证据（可信度评分 0.78）。",
+          "综合六因素评分 70.9/100，最终风险等级定为 high（高风险）。"
+        ],
+        "risk_factors": {
+          "event_severity": {
+            "score": 35.0,
+            "max": 40.0,
+            "detail": "涉及实际人身死亡后果"
+          },
+          "impact_scope": {
+            "score": 10.0,
+            "max": 20.0,
+            "detail": "局部或特定业务场景受影响"
+          },
+          "economic_loss": {
+            "score": 3.0,
+            "max": 15.0,
+            "detail": "当时公开信息中未披露大额直接经济损失"
+          },
+          "business_relevance": {
+            "score": 10.0,
+            "max": 10.0,
+            "relation": "direct"
+          },
+          "legal_regulatory_impact": {
+            "score": 9.0,
+            "max": 10.0,
+            "detail": "存在明确监管调查、执法指控、召回或诉讼信号"
+          },
+          "information_credibility": {
+            "score": 3.9,
+            "max": 5.0,
+            "raw_credibility": 0.78
+          }
+        },
+        "window_metrics": {
+          "window_01": {
+            "window": "[0,+1]",
+            "window_code": "01",
+            "trading_days": 2,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 17,
+            "sufficient_sample": true,
+            "expected_car": -0.0031,
+            "median_car": 0.001005,
+            "downside_probability": 0.470588,
+            "volatility_change": null,
+            "max_drawdown": null,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [
+              "AIS-b5703b4d05dac7",
+              "AIS-e6254f1dc34f02",
+              "AIS-7ffecb6be693a7",
+              "AIS-e83b0ce72cd679",
+              "AIS-450fb11d16002d",
+              "AIS-21a207c4a5ff2c",
+              "AIS-dec813caefcd87",
+              "AIS-3795266fffee95",
+              "AIS-9c558e75d02ed7",
+              "AIS-07099b2e6fd5d3",
+              "AIS-2762db3dc95acd",
+              "AIS-4305db3dc72cc7",
+              "AIS-087edf94dffded",
+              "AIS-6dcc13936932d3",
+              "AIS-9c0ac632dd82b9",
+              "AIS-f91cc875793402",
+              "AIS-233904c5fd053a"
+            ],
+            "note": "基于 17 条已成熟历史相似事件的经验统计（窗口 [0,+1]）；属于历史经验分布参考，不构成因果或确定性市场预测。"
+          },
+          "window_05": {
+            "window": "[0,+5]",
+            "window_code": "05",
+            "trading_days": 6,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 17,
+            "sufficient_sample": true,
+            "expected_car": 0.004568,
+            "median_car": -0.010358,
+            "downside_probability": 0.588235,
+            "volatility_change": 0.00361,
+            "max_drawdown": -0.053037,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [
+              "AIS-b5703b4d05dac7",
+              "AIS-e6254f1dc34f02",
+              "AIS-7ffecb6be693a7",
+              "AIS-e83b0ce72cd679",
+              "AIS-450fb11d16002d",
+              "AIS-21a207c4a5ff2c",
+              "AIS-dec813caefcd87",
+              "AIS-3795266fffee95",
+              "AIS-9c558e75d02ed7",
+              "AIS-07099b2e6fd5d3",
+              "AIS-2762db3dc95acd",
+              "AIS-4305db3dc72cc7",
+              "AIS-087edf94dffded",
+              "AIS-6dcc13936932d3",
+              "AIS-9c0ac632dd82b9",
+              "AIS-f91cc875793402",
+              "AIS-233904c5fd053a"
+            ],
+            "note": "基于 17 条已成熟历史相似事件的经验统计（窗口 [0,+5]）；属于历史经验分布参考，不构成因果或确定性市场预测。"
+          },
+          "window_020": {
+            "window": "[0,+20]",
+            "window_code": "020",
+            "trading_days": 21,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 17,
+            "sufficient_sample": true,
+            "expected_car": 0.050472,
+            "median_car": 0.041166,
+            "downside_probability": 0.352941,
+            "volatility_change": 0.065355,
+            "max_drawdown": -0.141518,
+            "impact_direction": "positive",
+            "matured_event_ids": [
+              "AIS-b5703b4d05dac7",
+              "AIS-e6254f1dc34f02",
+              "AIS-7ffecb6be693a7",
+              "AIS-e83b0ce72cd679",
+              "AIS-450fb11d16002d",
+              "AIS-21a207c4a5ff2c",
+              "AIS-dec813caefcd87",
+              "AIS-3795266fffee95",
+              "AIS-9c558e75d02ed7",
+              "AIS-07099b2e6fd5d3",
+              "AIS-2762db3dc95acd",
+              "AIS-4305db3dc72cc7",
+              "AIS-087edf94dffded",
+              "AIS-6dcc13936932d3",
+              "AIS-9c0ac632dd82b9",
+              "AIS-f91cc875793402",
+              "AIS-233904c5fd053a"
+            ],
+            "note": "基于 17 条已成熟历史相似事件的经验统计（窗口 [0,+20]）；属于历史经验分布参考，不构成因果或确定性市场预测。"
+          }
+        },
+        "exploratory_prediction": {
+          "exploratory_only": true,
+          "available": true,
+          "model": "logistic_regression_l2_pit",
+          "target": "car_01 < 0",
+          "train_sample_count": 21,
+          "train_positive_rate": 0.52381,
+          "predicted_downside_probability": 0.521921,
+          "features": [
+            "is_incident",
+            "severity_ordinal",
+            "is_safety_critical_ai_failure",
+            "is_privacy_data_leakage",
+            "is_autonomous_driving"
+          ],
+          "caveat": "本结果仅为按时间顺序拟合的探索性逻辑回归基线输出；当前总事件集仅 31 条，样本量不足以验证稳定市场预测能力，仅供研究对照，不得等同于可靠收益预测。"
+        },
+        "credibility": {
+          "evidence_verified": true,
+          "entity_verified": true,
+          "conflict_detected": false,
+          "rumor_or_denial_detected": false,
+          "injection_detected": false,
+          "injection_patterns": [],
+          "abstained": false,
+          "fallback_used": false,
+          "llm_schema_valid": null,
+          "credibility_score": 0.78
+        },
+        "pit_audit": {
+          "analysis_date": "2024-04-25",
+          "analysis_cutoff_utc": "2024-04-25T20:00:00Z",
+          "exchange_close_rule": "US_EQUITY_16:00:00_America/New_York",
+          "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+          "input_news_total": 1,
+          "accepted_news_count": 1,
+          "filtered_future_news_count": 0,
+          "filtered_after_cutoff_count": 0,
+          "filtered_date_only_same_or_future_count": 0,
+          "filtered_missing_time_count": 0,
+          "filtered_invalid_time_count": 0,
+          "filtered_news_audit": [],
+          "accepted_news_audit": [
+            {
+              "news_id": "defense_case_02_tsla",
+              "source": "FOX 13 Seattle",
+              "url": "https://www.fox13seattle.com/news/tesla-motorcycle-crash-snohomish-county",
+              "time_source_field": "known_at",
+              "raw_timestamp": "2024-04-24",
+              "known_at": "2024-04-24",
+              "available_at_utc": "2024-04-25T03:59:59Z",
+              "time_precision": "date_only",
+              "time_status": "ok"
+            }
+          ],
+          "excluded_self_event_ids": [
+            "AIS-3ce5343d51aed7"
+          ],
+          "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
+          "regime_used": "Bull",
+          "regime_asof_date": "2024-04-24"
+        }
+      },
+      "actual_market_performance_reference": {
+        "note": "以下为事后真实市场表现（仅用于答辩复盘对比，绝不作为分析日输入）",
+        "car_01": 0.038085,
+        "car_05": 0.14833,
+        "car_020": 0.118411,
+        "vol_change_020": 0.083081,
+        "mdd_020": -0.131822
+      }
+    },
+    {
+      "case_index": 3,
+      "case_tag": "案例3：中风险·智能体行为风险（前沿AI智能体服务中断示例）",
+      "gold_event_id": "AIS-89794130a3f334",
+      "gold_title_zh": "Kiro参与AWS服务中断的报道公开",
+      "gold_asof_facts_zh": "报道约13小时局部服务中断；AI工具与人工配置因素的归因存在争议",
+      "input_request": {
+        "symbol": "AMZN",
+        "analysis_date": "2026-02-23",
+        "data_mode": "replay",
+        "news": [
+          {
+            "id": "defense_case_03_amzn",
+            "title": "Amazon AWS service outage reported involving AI coding agent Kiro",
+            "text": "Financial Times reported that an approximately 13-hour localized AWS service outage involved the autonomous AI coding agent Kiro modifying production resources. Actual service disruption occurred, while attribution between the AI tool and manual access configuration remained disputed.",
+            "known_at": "2026-02-20",
+            "source": "Financial Times",
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d"
+          }
+        ]
+      },
+      "analysis_result": {
+        "schema_version": "1.0",
+        "status": "ok",
+        "data_mode": "replay",
+        "symbol": "AMZN",
+        "analysis_date": "2026-02-23",
+        "is_ai_event": true,
+        "event_type": "harmful_autonomous_agent_action",
+        "event_status": "incident",
+        "relation": "direct",
+        "severity": "medium",
+        "risk_level": "medium",
+        "evidence": [
+          {
+            "news_id": "defense_case_03_amzn",
+            "field": "text",
+            "quote": "Financial Times reported that an approximately 13-hour localized AWS service outage involved the autonomous AI coding agent Kiro modifying production resources.",
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "source": "Financial Times",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only"
+          },
+          {
+            "news_id": "defense_case_03_amzn",
+            "field": "title",
+            "quote": "Amazon AWS service outage reported involving AI coding agent Kiro",
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "source": "Financial Times",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only"
+          },
+          {
+            "news_id": "defense_case_03_amzn",
+            "field": "text",
+            "quote": "Actual service disruption occurred, while attribution between the AI tool and manual access configuration remained disputed.",
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "source": "Financial Times",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only"
+          }
+        ],
+        "similar_events": [],
+        "sample_count": 0,
+        "expected_car": null,
+        "downside_probability": null,
+        "volatility_change": null,
+        "max_drawdown": null,
+        "assessment": "存在中风险智能体行为风险（实际安全事件），历史有效相似样本不足（N=0 < 3），已保留可追溯相似案例供参考，暂不输出汇总市场影响估计。",
+        "method": "rule_offline",
+        "message": "",
+        "known_at": "2026-02-20",
+        "available_at_utc": "2026-02-21T04:59:59Z",
+        "evidence_sources": [
+          {
+            "news_id": "defense_case_03_amzn",
+            "source": "Financial Times",
+            "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+            "known_at": "2026-02-20",
+            "available_at_utc": "2026-02-21T04:59:59Z",
+            "time_precision": "date_only",
+            "time_source_field": "known_at"
+          }
+        ],
+        "impact_direction": "uncertain",
+        "rationale": [
+          "事件类别判定为【智能体行为风险】，性质为【实际安全事件（incident）】，与目标企业为直接关联（direct）。",
+          "事件严重程度：存在实际业务中断、碰撞、轻伤或有限敏感信息暴露。",
+          "影响范围：局部或特定业务场景受影响。",
+          "实际经济损失：存在明确罚款、财产损毁或显著服务中断成本。",
+          "企业业务关联程度：涉事 AI 产品/业务直接归属于目标上市公司。",
+          "潜在法律及监管影响：暂未见重大法律或监管介入。",
+          "信息可信程度：来自公开同期报道并已定位原文逐字证据（可信度评分 0.78）。",
+          "综合六因素评分 59.9/100，最终风险等级定为 medium（中风险）。"
+        ],
+        "risk_factors": {
+          "event_severity": {
+            "score": 22.0,
+            "max": 40.0,
+            "detail": "存在实际业务中断、碰撞、轻伤或有限敏感信息暴露"
+          },
+          "impact_scope": {
+            "score": 10.0,
+            "max": 20.0,
+            "detail": "局部或特定业务场景受影响"
+          },
+          "economic_loss": {
+            "score": 12.0,
+            "max": 15.0,
+            "detail": "存在明确罚款、财产损毁或显著服务中断成本"
+          },
+          "business_relevance": {
+            "score": 10.0,
+            "max": 10.0,
+            "relation": "direct"
+          },
+          "legal_regulatory_impact": {
+            "score": 2.0,
+            "max": 10.0,
+            "detail": "暂未见重大法律或监管介入"
+          },
+          "information_credibility": {
+            "score": 3.9,
+            "max": 5.0,
+            "raw_credibility": 0.78
+          }
+        },
+        "window_metrics": {
+          "window_01": {
+            "window": "[0,+1]",
+            "window_code": "01",
+            "trading_days": 2,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 0,
+            "sufficient_sample": false,
+            "expected_car": null,
+            "median_car": null,
+            "downside_probability": null,
+            "volatility_change": null,
+            "max_drawdown": null,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [],
+            "note": "有效相似历史样本不足（N=0 < 3），不输出汇总估计值。"
+          },
+          "window_05": {
+            "window": "[0,+5]",
+            "window_code": "05",
+            "trading_days": 6,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 0,
+            "sufficient_sample": false,
+            "expected_car": null,
+            "median_car": null,
+            "downside_probability": null,
+            "volatility_change": null,
+            "max_drawdown": null,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [],
+            "note": "有效相似历史样本不足（N=0 < 3），不输出汇总估计值。"
+          },
+          "window_020": {
+            "window": "[0,+20]",
+            "window_code": "020",
+            "trading_days": 21,
+            "metric_nature": "historical_empirical_statistics",
+            "sample_count": 0,
+            "sufficient_sample": false,
+            "expected_car": null,
+            "median_car": null,
+            "downside_probability": null,
+            "volatility_change": null,
+            "max_drawdown": null,
+            "impact_direction": "uncertain",
+            "matured_event_ids": [],
+            "note": "有效相似历史样本不足（N=0 < 3），不输出汇总估计值。"
+          }
+        },
+        "exploratory_prediction": {
+          "exploratory_only": true,
+          "available": true,
+          "model": "logistic_regression_l2_pit",
+          "target": "car_01 < 0",
+          "train_sample_count": 28,
+          "train_positive_rate": 0.535714,
+          "predicted_downside_probability": 0.607944,
+          "features": [
+            "is_incident",
+            "severity_ordinal",
+            "is_safety_critical_ai_failure",
+            "is_privacy_data_leakage",
+            "is_autonomous_driving"
+          ],
+          "caveat": "本结果仅为按时间顺序拟合的探索性逻辑回归基线输出；当前总事件集仅 31 条，样本量不足以验证稳定市场预测能力，仅供研究对照，不得等同于可靠收益预测。"
+        },
+        "credibility": {
+          "evidence_verified": true,
+          "entity_verified": true,
+          "conflict_detected": false,
+          "rumor_or_denial_detected": false,
+          "injection_detected": false,
+          "injection_patterns": [],
+          "abstained": false,
+          "fallback_used": false,
+          "llm_schema_valid": null,
+          "credibility_score": 0.78
+        },
+        "pit_audit": {
+          "analysis_date": "2026-02-23",
+          "analysis_cutoff_utc": "2026-02-23T21:00:00Z",
+          "exchange_close_rule": "US_EQUITY_16:00:00_America/New_York",
+          "date_only_policy": "conservative_next_day (known_date < analysis_date)",
+          "input_news_total": 1,
+          "accepted_news_count": 1,
+          "filtered_future_news_count": 0,
+          "filtered_after_cutoff_count": 0,
+          "filtered_date_only_same_or_future_count": 0,
+          "filtered_missing_time_count": 0,
+          "filtered_invalid_time_count": 0,
+          "filtered_news_audit": [],
+          "accepted_news_audit": [
+            {
+              "news_id": "defense_case_03_amzn",
+              "source": "Financial Times",
+              "url": "https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d",
+              "time_source_field": "known_at",
+              "raw_timestamp": "2026-02-20",
+              "known_at": "2026-02-20",
+              "available_at_utc": "2026-02-21T04:59:59Z",
+              "time_precision": "date_only",
+              "time_status": "ok"
+            }
+          ],
+          "excluded_self_event_ids": [
+            "AIS-89794130a3f334"
+          ],
+          "historical_cutoff_rule": "known_at < analysis_date AND per-window event_end < analysis_date (immature window metrics masked to null)",
+          "regime_used": "Bull",
+          "regime_asof_date": "2026-02-20"
+        }
+      },
+      "actual_market_performance_reference": {
+        "note": "以下为事后真实市场表现（仅用于答辩复盘对比，绝不作为分析日输入）",
+        "car_01": -0.000348,
+        "car_05": 0.004714,
+        "car_020": 0.100421,
+        "vol_change_020": -0.068408,
+        "mdd_020": -0.06198
+      }
+    }
+  ]
+}
