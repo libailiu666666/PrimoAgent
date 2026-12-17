@@ -19,8 +19,9 @@
 [data-testid="stSidebar"] hr {border-color:#31445e;}
 [data-testid="stSidebar"] [data-baseweb="select"] > div {background:#192d48; border-color:#3a506c; color:#edf4ff;}
 [data-testid="stSidebar"] [data-baseweb="select"] svg {fill:#c6d7ef;}
-.brand {display:flex;gap:12px;align-items:center;padding:.3rem .2rem .96rem;color:#f4f8ff;}
-.brand span {display:grid;place-items:center;width:41px;height:41px;border-radius:11px;background:#3475e4;color:white;font-weight:750;letter-spacing:.04em;}
+.st-key-brand {padding:.3rem .2rem .96rem;}
+.st-key-brand img {border-radius:10px;}
+.brand {color:#f4f8ff;}
 .brand b {display:block;font-size:1.12rem;}
 .brand small {display:block;color:#a9bdd9;font-size:.73rem;margin-top:.15rem;}
 .nav-caption {color:#a0b5d2;font-size:.75rem;letter-spacing:.13em;margin:.35rem 0 .15rem .2rem;}
