@@ -1,4 +1,4 @@
-# PrimoAgent
+# FinSentinel
 
 多智能体协同的金融决策研究与可信评测系统（大创结题交付包）。
 
@@ -13,7 +13,7 @@
 无需 API Key、无需付费模型、不依赖原始大数据，一条命令：
 
 ```bash
-python primoagent.py demo
+python finsentinel.py demo
 ```
 
 该命令读取冻结样例（样例 Decision Passport、回放案例、P3/P5B 结果、精选图表、冻结 LLM 结果），在终端打印五个功能域摘要，并生成静态展示页 `demo/index.html`（浏览器直接打开，无需服务器）。
@@ -21,11 +21,11 @@ python primoagent.py demo
 其他入口命令：
 
 ```bash
-python primoagent.py results     # 功能域 E：打印冻结研究成果（正负结果）
-python primoagent.py news        # 功能域 C：新闻风险感知（聚合历史成绩展示，明确标注）
-python primoagent.py passport    # 功能域 D：展示样例 Decision Passport
-python primoagent.py research    # 功能域 A/B/D：确定性统一研究入口（附加入口，需完整冻结输入 + 额外依赖）
-python primoagent.py verify      # 辅助文件存在性检查（非安全扫描、非物理哈希验证）
+python finsentinel.py results     # 功能域 E：打印冻结研究成果（正负结果）
+python finsentinel.py news        # 功能域 C：新闻风险感知（聚合历史成绩展示，明确标注）
+python finsentinel.py passport    # 功能域 D：展示样例 Decision Passport
+python finsentinel.py research    # 功能域 A/B/D：确定性统一研究入口（附加入口，需完整冻结输入 + 额外依赖）
+python finsentinel.py verify      # 辅助文件存在性检查（非安全扫描、非物理哈希验证）
 ```
 
 ## 二、五个功能域
@@ -104,4 +104,4 @@ pip install pyarrow        # 仅完整复现确定性主线时需要
 
 ## 八、交付说明
 
-本交付包为独立目录（不覆盖主仓库），包含源码、测试、公开报告（经白名单复核）、冻结产物小文件与离线演示数据；**排除** `.env`、私有参考答案/逐样本评分/安全判据、原始大数据（1.7GB）、大体积可复现产物与缓存。物理完整性由 `manifest.json` 与 `SHA256SUMS.txt` 保证；`python primoagent.py verify` 仅做辅助文件存在性检查，**不**做敏感内容扫描或物理哈希验证。
+本交付包为独立目录（不覆盖主仓库），包含源码、测试、公开报告（经白名单复核）、冻结产物小文件与离线演示数据；**排除** `.env`、私有参考答案/逐样本评分/安全判据、原始大数据（1.7GB）、大体积可复现产物与缓存。物理完整性由 `manifest.json` 与 `SHA256SUMS.txt` 保证；`python finsentinel.py verify` 仅做辅助文件存在性检查，**不**做敏感内容扫描或物理哈希验证。

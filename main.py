@@ -52,9 +52,9 @@ def prompt_symbol_and_dates() -> Tuple[List[str], str, str]:
     Returns:
         (symbols_list, start_date, end_date)
     """
-    env_sym = os.getenv("PRIMO_SYMBOL")
-    env_start = os.getenv("PRIMO_START_DATE")
-    env_end = os.getenv("PRIMO_END_DATE")
+    env_sym = (os.getenv("FINSENTINEL_SYMBOL") or os.getenv("PRIMO_SYMBOL"))
+    env_start = (os.getenv("FINSENTINEL_START_DATE") or os.getenv("PRIMO_START_DATE"))
+    env_end = (os.getenv("FINSENTINEL_END_DATE") or os.getenv("PRIMO_END_DATE"))
     if env_sym and env_start and env_end:
         try:
             datetime.strptime(env_start, "%Y-%m-%d")
@@ -96,7 +96,7 @@ def prompt_symbol_and_dates() -> Tuple[List[str], str, str]:
 async def main():
     """Main execution with interactive symbol and date input."""
     try:
-        print("PrimoAgent - AI Financial Analysis Platform")
+        print("FinSentinel - AI Financial Analysis Platform")
         print("=" * 60)
         
         # Interactive input

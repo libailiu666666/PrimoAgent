@@ -578,7 +578,7 @@ git commit -m "feat: add regime and regime_score columns to CSV output"
 - [ ] **Step 1: Run TSLA analysis with new regime detection**
 
 ```bash
-source venv/Scripts/activate && PRIMO_SYMBOL=TSLA PRIMO_START_DATE=2026-04-08 PRIMO_END_DATE=2026-05-08 python main.py
+source venv/Scripts/activate && FINSENTINEL_SYMBOL=TSLA FINSENTINEL_START_DATE=2026-04-08 FINSENTINEL_END_DATE=2026-05-08 python main.py
 ```
 
 Expected: Analysis completes with regime info in risk manager output. Regime transitions should appear in the log (e.g., "regime: bear → neutral → bull" as recovery progresses).
@@ -596,7 +596,7 @@ source venv/Scripts/activate && python -c "
 import sys
 from pathlib import Path
 import pandas as pd
-from src.backtesting import run_backtest, PrimoAgentStrategy, BuyAndHoldStrategy
+from src.backtesting import run_backtest, FinSentinelStrategy, BuyAndHoldStrategy
 from src.backtesting.data import load_stock_data
 from src.backtesting.plotting import plot_single_stock
 
@@ -605,25 +605,25 @@ output_dir = 'output/backtests'
 symbol = 'TSLA'
 
 ohlc_data, signals_df = load_stock_data(symbol, data_dir)
-primo_results, primo_cerebro = run_backtest(ohlc_data, PrimoAgentStrategy, 'PrimoAgent', signals_df=signals_df, printlog=True)
+primo_results, primo_cerebro = run_backtest(ohlc_data, FinSentinelStrategy, 'FinSentinel', signals_df=signals_df, printlog=True)
 buyhold_results, buyhold_cerebro = run_backtest(ohlc_data, BuyAndHoldStrategy, 'Buy & Hold')
 
 print()
-print(f\"{'Metric':<22} {'PrimoAgent':>12} {'Buy & Hold':>12}\")
+print(f\"{'Metric':<22} {'FinSentinel':>12} {'Buy & Hold':>12}\")
 print('-' * 50)
 for m in ['Cumulative Return [%]', 'Annual Volatility [%]', 'Max Drawdown [%]', 'Sharpe Ratio', 'Total Trades']:
     pv, bv = primo_results[m], buyhold_results[m]
     print(f'{m:<22} {pv:>12.2f} {bv:>12.2f}')
 
 rel = primo_results['Cumulative Return [%]'] - buyhold_results['Cumulative Return [%]']
-print(f\"\\nPrimoAgent vs Buy & Hold: {rel:+.2f}%\")
+print(f\"\\nFinSentinel vs Buy & Hold: {rel:+.2f}%\")
 
 chart_path = plot_single_stock(symbol, primo_cerebro, buyhold_cerebro, str(output_dir))
 print(f'Chart: {chart_path}')
 "
 ```
 
-Expected: PrimoAgent should have more than 4 trades (previous result) because the regime should allow BUY signals during the recovery. Cumulative return should be positive and closer to Buy & Hold than the previous +0.46% vs +18.82%.
+Expected: FinSentinel should have more than 4 trades (previous result) because the regime should allow BUY signals during the recovery. Cumulative return should be positive and closer to Buy & Hold than the previous +0.46% vs +18.82%.
 
 - [ ] **Step 4: Verify regime transitions make sense**
 

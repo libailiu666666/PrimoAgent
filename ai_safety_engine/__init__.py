@@ -1,4 +1,4 @@
-"""PrimoAgent AI 安全风险识别与金融市场影响评估引擎。
+"""FinSentinel AI 安全风险识别与金融市场影响评估引擎。
 
 对外统一暴露 ``analyze_ai_risk`` 接口，以及核心配置与评测工具。
 """

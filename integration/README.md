@@ -1,4 +1,4 @@
-# Parallax 统一业务接口与交付说明（`feature/trading`）
+# FinSentinel 统一业务接口与交付说明（`feature/trading`）
 
 - 负责人分支：`feature/trading`
 - 负责目录：`trading_engine/`、`integration/`
@@ -169,7 +169,7 @@ python -m pytest trading_engine/tests integration/tests --import-mode=importlib 
 
 # 2. 挂载成员 A（通过 git archive 提取到临时目录）后的真实联合测试
 $env:PYTHONPATH = "<TEMP_DIR_WITH_ai_safety_engine>;."
-$env:PRIMO_AI_SAFETY_DATA_DIR = "$PWD\data\ai_safety"
+$env:FINSENTINEL_AI_SAFETY_DATA_DIR = "$PWD\data\ai_safety"
 python -m pytest trading_engine/tests integration/tests --import-mode=importlib -v -p no:cacheprovider
 ```
 

@@ -75,7 +75,7 @@ def test_scenario_mode_builtin_fallback_without_news() -> None:
 
 
 def test_live_mode_graceful_fallback_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    for k in ("DEEPSEEK_API_KEY", "OPENAI_API_KEY", "PRIMO_AI_SAFETY_API_KEY"):
+    for k in ("DEEPSEEK_API_KEY", "OPENAI_API_KEY", "FINSENTINEL_AI_SAFETY_API_KEY", "PRIMO_AI_SAFETY_API_KEY"):
         monkeypatch.delenv(k, raising=False)
 
     res = analyze_ai_risk(

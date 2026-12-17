@@ -18,7 +18,7 @@ import pytest
 
 bt = pytest.importorskip("backtrader")
 
-from src.backtesting.strategies import PrimoAgentStrategy
+from src.backtesting.strategies import FinSentinelStrategy
 from src.config import config
 
 
@@ -56,7 +56,7 @@ def test_buy_peak_seeded_from_executed_price_not_close():
         }
     )
 
-    class _Probe(PrimoAgentStrategy):
+    class _Probe(FinSentinelStrategy):
         def notify_order(self, order):
             super().notify_order(order)
             if order.status == order.Completed and order.isbuy():
@@ -109,7 +109,7 @@ def _run_switches(enable_trailing_stop, enable_take_profit):
     cerebro.broker.setcash(100000)
     cerebro.broker.set_coc(False)
     cerebro.addstrategy(
-        PrimoAgentStrategy,
+        FinSentinelStrategy,
         signals_df=signals,
         printlog=False,
         enable_trailing_stop=enable_trailing_stop,

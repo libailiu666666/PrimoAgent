@@ -9,7 +9,7 @@ import pytest
 
 bt = pytest.importorskip("backtrader")
 
-from src.backtesting.strategies import PrimoAgentStrategy
+from src.backtesting.strategies import FinSentinelStrategy
 from src.data.contracts import validate_causal_order
 
 
@@ -35,7 +35,7 @@ def _run():
     cerebro = bt.Cerebro()
     cerebro.broker.setcash(100000)
     cerebro.broker.set_coc(False)  # explicit: no cheat-on-close
-    cerebro.addstrategy(PrimoAgentStrategy, signals_df=signals, printlog=False)
+    cerebro.addstrategy(FinSentinelStrategy, signals_df=signals, printlog=False)
     cerebro.adddata(
         bt.feeds.PandasData(
             dataname=ohlc.set_index("Date"),

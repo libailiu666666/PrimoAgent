@@ -1,6 +1,6 @@
 """SEC EDGAR tool: point-in-time fundamentals with filing dates.
 
-The single most important PIT data source for PrimoAgent:
+The single most important PIT data source for FinSentinel:
 - companyfacts: every reported XBRL fact (quarterly/annual) carries a `filed`
   date, so a backtest on date T can be restricted to facts with
   `filed <= T` instead of using Finnhub's "latest financials" snapshot.
@@ -27,7 +27,7 @@ DATA_DIR = str(SEC_DATA_DIR)
 RAW_DIR = os.path.join(DATA_DIR, "raw")
 
 _HEADERS = {
-    "User-Agent": os.getenv("SEC_USER_AGENT", "PrimoAgent-Research/0.1 (educational student project)"),
+    "User-Agent": os.getenv("SEC_USER_AGENT", "FinSentinel-Research/0.1 (educational student project)"),
     "Accept-Encoding": "gzip, deflate",
 }
 

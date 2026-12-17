@@ -5,8 +5,8 @@
 | 功能 | 入口命令 | 可演示 | 说明 |
 |---|---|---|---|
 | 确定性统一研究入口 | `python -m scripts.experiments.run_research_entry [--bases … --modes … --folds … --cost-grid …]` | 可（需完整冻结输入） | 只运行 15 条已验证组合，历史模式强制断网，签发 Decision Passport |
-| 统一展示入口 | `python primoagent.py <demo|results|news|passport|research|verify>` | 可（离线） | 五功能域 A-E |
-| 离线演示 | `python primoagent.py demo` | 可（离线） | 读冻结样例，生成静态展示页 |
+| 统一展示入口 | `python finsentinel.py <demo|results|news|passport|research|verify>` | 可（离线） | 五功能域 A-E |
+| 离线演示 | `python finsentinel.py demo` | 可（离线） | 读冻结样例，生成静态展示页 |
 | 回测引擎 | `python backtest.py`（或 `run_backtest_quick.py`） | 可 | Backtrader + 多基准对比 |
 | 旧 5-agent 分析流水线 | `python main.py` | 部分 | 依赖 Tiingo/Finnhub/DeepSeek API 与实时网络，非研究主线 |
 | LLM 新闻四臂实验 | `python scripts/experiments/run_p7b5b_formal.py` | 需密钥+付费+授权 | 严格主指标 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48 |

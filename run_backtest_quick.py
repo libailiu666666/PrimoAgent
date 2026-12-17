@@ -1,6 +1,6 @@
 """非交互式批量回测 - 使用可用 CSV 数据"""
 from pathlib import Path
-from src.backtesting import run_backtest, PrimoAgentStrategy, BuyAndHoldStrategy
+from src.backtesting import run_backtest, FinSentinelStrategy, BuyAndHoldStrategy
 from src.backtesting.data import load_stock_data, list_available_stocks, load_spy_data, compute_equal_weight_benchmark
 from src.backtesting.plotting import plot_single_stock, plot_returns_bar_chart
 from src.backtesting.reporting import generate_markdown_report
@@ -32,7 +32,7 @@ for symbol in available:
         all_ohlc[symbol] = ohlc_data.copy()
 
         primo_results, primo_cerebro = run_backtest(
-            ohlc_data, PrimoAgentStrategy, f"{symbol} PrimoAgent",
+            ohlc_data, FinSentinelStrategy, f"{symbol} FinSentinel",
             signals_df=signals_df, printlog=False,
             trailing_stop_pct=config.risk_stop_loss_pct,
             take_profit_pct=config.risk_take_profit_pct,
@@ -47,7 +47,7 @@ for symbol in available:
         primo_ret = primo_results["Cumulative Return [%]"]
         bh_ret = buyhold_results["Cumulative Return [%]"]
         rel = primo_ret - bh_ret
-        print(f"  PrimoAgent: {primo_ret:+.2f}% | Buy&Hold: {bh_ret:+.2f}% | Diff: {rel:+.2f}%")
+        print(f"  FinSentinel: {primo_ret:+.2f}% | Buy&Hold: {bh_ret:+.2f}% | Diff: {rel:+.2f}%")
     except Exception as e:
         print(f"  Error: {e}")
 
@@ -96,5 +96,5 @@ avg_primo = sum(r["primo"]["Cumulative Return [%]"] for r in all_results.values(
 avg_bh = sum(r["buyhold"]["Cumulative Return [%]"] for r in all_results.values()) / total
 
 print(f"\n{'='*60}")
-print(f"COMPLETE: {total} stocks, PrimoAgent wins {wins}/{total} ({wins/total*100:.1f}%)")
-print(f"Avg PrimoAgent: {avg_primo:+.2f}% | Buy&Hold: {avg_bh:+.2f}% | Diff: {avg_primo - avg_bh:+.2f}%")
+print(f"COMPLETE: {total} stocks, FinSentinel wins {wins}/{total} ({wins/total*100:.1f}%)")
+print(f"Avg FinSentinel: {avg_primo:+.2f}% | Buy&Hold: {avg_bh:+.2f}% | Diff: {avg_primo - avg_bh:+.2f}%")

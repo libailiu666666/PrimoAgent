@@ -10,7 +10,7 @@ if str(REPOSITORY) not in sys.path:
 from dashboard.components import ui
 from dashboard.services import api
 
-st.set_page_config(page_title="Parallax · Multi-Agent Financial Risk Intelligence", page_icon="📈", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="FinSentinel · Multi-Agent Financial Risk Intelligence", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
 ui.styles()
 
 pages = [
@@ -22,7 +22,7 @@ pages = [
 ]
 page = st.navigation(pages, position="hidden")
 with st.sidebar:
-    st.markdown('<div class="brand"><span>PX</span><div><b>Parallax</b><small>Risk Intelligence</small></div></div>',
+    st.markdown('<div class="brand"><span>FS</span><div><b>FinSentinel</b><small>Risk Intelligence</small></div></div>',
                 unsafe_allow_html=True)
     st.markdown('<div class="nav-caption">工作区</div>', unsafe_allow_html=True)
     for entry in pages:

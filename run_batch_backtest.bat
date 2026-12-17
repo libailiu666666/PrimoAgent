@@ -1,6 +1,6 @@
 @echo off
 REM ============================================
-REM PrimoAgent 批量回测脚本
+REM FinSentinel 批量回测脚本
 REM 3只股票 × 40天 → 自动回测
 REM ============================================
 setlocal
@@ -10,7 +10,7 @@ set START=2026-03-02
 set END=2026-04-30
 
 echo ================================================
-echo  PrimoAgent 批量回测
+echo  FinSentinel 批量回测
 echo  股票: AAPL MSFT GOOGL
 echo  周期: %START% ~ %END%
 echo  开始时间: %date% %time%
@@ -21,9 +21,9 @@ for %%S in (AAPL MSFT GOOGL) do (
     echo ========================================
     echo  正在分析: %%S
     echo ========================================
-    set PRIMO_SYMBOL=%%S
-    set PRIMO_START_DATE=%START%
-    set PRIMO_END_DATE=%END%
+    set FINSENTINEL_SYMBOL=%%S
+    set FINSENTINEL_START_DATE=%START%
+    set FINSENTINEL_END_DATE=%END%
     %VENV% -u main.py
     if errorlevel 1 (
         echo [FAIL] %%S 分析失败

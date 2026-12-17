@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "PrimoAgent 答辩展示三个代表性 AI 安全案例（含新闻输入原文摘录与 analyze_ai_risk 真实 PIT 回放输出）",
+  "description": "FinSentinel 答辩展示三个代表性 AI 安全案例（含新闻输入原文摘录与 analyze_ai_risk 真实 PIT 回放输出）",
   "text_copyright_note": "遵循 Gold 数据集版权约定，新闻正文为基于公开原报道标题、证据摘录与当时公开事实整理的规范化文本，不存储第三方受版权保护的完整网页全文。",
   "cases": [
     {

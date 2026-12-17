@@ -7,7 +7,7 @@ import pandas as pd
 
 from src.backtesting import (
     run_backtest,
-    PrimoAgentStrategy,
+    FinSentinelStrategy,
     BuyAndHoldStrategy,
 )
 from src.backtesting.data import load_stock_data, load_all_data, list_available_stocks, load_spy_data, compute_equal_weight_benchmark
@@ -184,11 +184,11 @@ def run_single_interactive(data_dir: Path, output_dir: Path) -> int:
                 "Strategy": "S&P 500",
             }
 
-    print(f"\nPRIMOAGENT SINGLE STOCK BACKTEST - {symbol}")
+    print(f"\nFinSentinel SINGLE STOCK BACKTEST - {symbol}")
     print("=" * 60)
 
     primo_results, primo_cerebro = run_backtest(
-        ohlc_data, PrimoAgentStrategy, "PrimoAgent", signals_df=signals_df, printlog=printlog, trailing_stop_pct=config.risk_stop_loss_pct, take_profit_pct=config.risk_take_profit_pct
+        ohlc_data, FinSentinelStrategy, "FinSentinel", signals_df=signals_df, printlog=printlog, trailing_stop_pct=config.risk_stop_loss_pct, take_profit_pct=config.risk_take_profit_pct
     )
     buyhold_results, buyhold_cerebro = run_backtest(
         ohlc_data, BuyAndHoldStrategy, "Buy & Hold"
@@ -197,9 +197,9 @@ def run_single_interactive(data_dir: Path, output_dir: Path) -> int:
     print("\nPerformance comparison")
     print("-" * 65)
     if spy_metrics:
-        print(f"{'Metric':<22} {'PrimoAgent':>12} {'Buy & Hold':>12} {'S&P 500':>12}")
+        print(f"{'Metric':<22} {'FinSentinel':>12} {'Buy & Hold':>12} {'S&P 500':>12}")
     else:
-        print(f"{'Metric':<22} {'PrimoAgent':>12} {'Buy & Hold':>12} {'Difference':>12}")
+        print(f"{'Metric':<22} {'FinSentinel':>12} {'Buy & Hold':>12} {'Difference':>12}")
     metrics = [
         "Cumulative Return [%]",
         "Annual Volatility [%]",
@@ -225,9 +225,9 @@ def run_single_interactive(data_dir: Path, output_dir: Path) -> int:
         rel_spy = primo_results["Cumulative Return [%]"] - spy_metrics["Cumulative Return [%]"]
         vs_spy = f" | vs S&P 500: {rel_spy:+.2f}%"
     if rel > 0:
-        print(f"\nPrimoAgent OUTPERFORMED Buy & Hold by {rel:+.2f}%!{vs_spy}")
+        print(f"\nFinSentinel OUTPERFORMED Buy & Hold by {rel:+.2f}%!{vs_spy}")
     else:
-        print(f"\nPrimoAgent underperformed Buy & Hold by {abs(rel):.2f}%{vs_spy}")
+        print(f"\nFinSentinel underperformed Buy & Hold by {abs(rel):.2f}%{vs_spy}")
 
     chart_path = plot_single_stock(
         symbol, primo_cerebro, buyhold_cerebro, str(output_dir),
@@ -250,7 +250,7 @@ def run_multi_interactive(data_dir: Path, output_dir: Path) -> int:
 
     printlog = yes_no("Enable detailed strategy logs?", default=False)
 
-    print("\nPRIMOAGENT MULTI-STOCK BACKTEST")
+    print("\nFinSentinel MULTI-STOCK BACKTEST")
     print("=" * 50)
     print(f"Selected: {', '.join(symbols)}")
 
@@ -270,7 +270,7 @@ def run_multi_interactive(data_dir: Path, output_dir: Path) -> int:
         try:
             all_ohlc[symbol] = ohlc_data.copy()
             primo_results, primo_cerebro = run_backtest(
-                ohlc_data, PrimoAgentStrategy, f"{symbol} PrimoAgent", signals_df=signals_df, printlog=printlog, trailing_stop_pct=config.risk_stop_loss_pct, take_profit_pct=config.risk_take_profit_pct
+                ohlc_data, FinSentinelStrategy, f"{symbol} FinSentinel", signals_df=signals_df, printlog=printlog, trailing_stop_pct=config.risk_stop_loss_pct, take_profit_pct=config.risk_take_profit_pct
             )
             buyhold_results, buyhold_cerebro = run_backtest(
                 ohlc_data, BuyAndHoldStrategy, f"{symbol} Buy & Hold"
@@ -285,9 +285,9 @@ def run_multi_interactive(data_dir: Path, output_dir: Path) -> int:
             buyhold_return = buyhold_results["Cumulative Return [%]"]
             rel = primo_return - buyhold_return
             if rel > 0:
-                print(f"{symbol}: PrimoAgent +{rel:.2f}% ( {primo_return:.2f}% vs {buyhold_return:.2f}% )")
+                print(f"{symbol}: FinSentinel +{rel:.2f}% ( {primo_return:.2f}% vs {buyhold_return:.2f}% )")
             else:
-                print(f"{symbol}: PrimoAgent -{abs(rel):.2f}% ( {primo_return:.2f}% vs {buyhold_return:.2f}% )")
+                print(f"{symbol}: FinSentinel -{abs(rel):.2f}% ( {primo_return:.2f}% vs {buyhold_return:.2f}% )")
         except Exception as e:
             print(f"Error for {symbol}: {e}")
 
@@ -349,23 +349,23 @@ def run_multi_interactive(data_dir: Path, output_dir: Path) -> int:
     print("\nCOMPLETE")
     print("=" * 50)
     print(f"Stocks: {total}")
-    print(f"PrimoAgent wins vs Buy & Hold: {wins}/{total} ({wins/total*100:.1f}%)")
-    print(f"Avg PrimoAgent: {avg_primo:.2f}% | Buy & Hold: {avg_bh:.2f}% | Relative: {avg_primo - avg_bh:+.2f}%")
+    print(f"FinSentinel wins vs Buy & Hold: {wins}/{total} ({wins/total*100:.1f}%)")
+    print(f"Avg FinSentinel: {avg_primo:.2f}% | Buy & Hold: {avg_bh:.2f}% | Relative: {avg_primo - avg_bh:+.2f}%")
     if spy_metrics:
         spy_ret = spy_metrics["Cumulative Return [%]"]
         wins_spy = sum(1 for r in all_results.values() if r["primo"]["Cumulative Return [%]"] > spy_ret)
-        print(f"PrimoAgent wins vs S&P 500: {wins_spy}/{total} ({wins_spy/total*100:.1f}%)")
+        print(f"FinSentinel wins vs S&P 500: {wins_spy}/{total} ({wins_spy/total*100:.1f}%)")
         print(f"Alpha vs S&P 500: {avg_primo - spy_ret:+.2f}%")
     if ew_metrics:
         ew_ret = ew_metrics["Cumulative Return [%]"]
         wins_ew = sum(1 for r in all_results.values() if r["primo"]["Cumulative Return [%]"] > ew_ret)
-        print(f"PrimoAgent wins vs Equal Weight: {wins_ew}/{total} ({wins_ew/total*100:.1f}%)")
+        print(f"FinSentinel wins vs Equal Weight: {wins_ew}/{total} ({wins_ew/total*100:.1f}%)")
     print(f"Outputs: {output_dir.resolve()}")
     return 0
 
 
 def main() -> int:
-    print("PrimoAgent Backtest (interactive mode)")
+    print("FinSentinel Backtest (interactive mode)")
     data_dir, output_dir = pick_paths()
 
     mode = choose_mode()

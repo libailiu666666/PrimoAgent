@@ -67,7 +67,7 @@ def test_figures_present():
 
 
 def test_entry_point_present():
-    assert (ROOT / "primoagent.py").exists(), "统一入口 primoagent.py 缺失"
+    assert (ROOT / "finsentinel.py").exists(), "统一入口 finsentinel.py 缺失"
     assert (ROOT / "demo" / "run_demo.py").exists(), "demo 运行器缺失"
     assert (ROOT / "README.md").exists(), "README 缺失"
     assert (ROOT / "src").exists(), "src/ 缺失"

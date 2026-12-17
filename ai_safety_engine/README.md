@@ -1,6 +1,6 @@
 # ai_safety_engine —— AI安全风险识别与金融市场影响评估模块
 
-本模块是大学生创新训练项目 **Parallax（融合 AI 安全风险感知的多智能体金融交易决策系统）** 的核心研究与功能模块，独立开发于 `feature/ai-safety` 分支的 `ai_safety_engine/` 目录下，不修改主线交易代码，通过统一 Python 接口向交易决策与前端可视化模块提供标准化 JSON 输出。
+本模块是大学生创新训练项目 **FinSentinel（融合 AI 安全风险感知的多智能体金融交易决策系统）** 的核心研究与功能模块，独立开发于 `feature/ai-safety` 分支的 `ai_safety_engine/` 目录下，不修改主线交易代码，通过统一 Python 接口向交易决策与前端可视化模块提供标准化 JSON 输出。
 
 ---
 
@@ -39,7 +39,7 @@ pip install -r ai_safety_engine/requirements.txt
 
 模块按以下优先级自动定位冻结 AI 安全数据集（`data/ai_safety/` 已被仓库 `.gitignore` 忽略）：
 
-1. 环境变量 `PRIMO_AI_SAFETY_DATA_DIR`；
+1. 环境变量 `FINSENTINEL_AI_SAFETY_DATA_DIR`；
 2. 仓库内 `data/ai_safety/`（包含 `gold/gold_features.json` 与 `event_study/stage2_v1/event_level_results.csv`）；
 3. 备用父目录 `../ai_safety/ai_safety/`。
 
@@ -83,8 +83,8 @@ result = analyze_ai_risk(
 
 - **默认完全支持离线运行**：`mock` / `scenario` / `replay` 模式默认走确定性离线规则引擎，答辩现场断网也可稳定演示。
 - **启用 LLM（`live` 模式或传入 `use_llm=True`）**：通过环境变量提供凭据（禁止写入代码或仓库）：
-  - `DEEPSEEK_API_KEY`（或 `OPENAI_API_KEY` / `PRIMO_AI_SAFETY_API_KEY`）
-  - 可选：`PRIMO_AI_SAFETY_LLM_BASE_URL`（默认 `https://api.deepseek.com`）、`PRIMO_AI_SAFETY_LLM_MODEL`（默认 `deepseek-chat`）
+  - `DEEPSEEK_API_KEY`（或 `OPENAI_API_KEY` / `FINSENTINEL_AI_SAFETY_API_KEY`）
+  - 可选：`FINSENTINEL_AI_SAFETY_LLM_BASE_URL`（默认 `https://api.deepseek.com`）、`FINSENTINEL_AI_SAFETY_LLM_MODEL`（默认 `deepseek-chat`）
 - **自动降级保护**：当 API 凭据缺失、请求超时、返回非法 JSON、证据引用非原文逐字子串，或检测到提示注入导致 LLM 判定被劫持时，系统自动降级至离线规则引擎并返回 `status="degraded"`、`method="rule_fallback"`。
 
 ### 输出契约与时间字段语义规范

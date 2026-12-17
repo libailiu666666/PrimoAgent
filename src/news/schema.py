@@ -1,10 +1,10 @@
-"""Unified news-event schema for PrimoAgent.
+"""Unified news-event schema for FinSentinel.
 
 Every news/filing item from any provider is normalized into one table
 (news_events) with strict point-in-time timestamps:
 
 - published_at: when the event became public (provider-reported, UTC)
-- available_at: when PrimoAgent may look at it (>= published_at; equals
+- available_at: when FinSentinel may look at it (>= published_at; equals
   published_at until a source proves a real retrieval delay)
 - retrieved_at: when WE fetched it (provenance/audit only, never used for
   historical decisions)
