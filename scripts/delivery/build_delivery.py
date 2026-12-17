@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""PrimoAgent 最终交付打包脚本（Final.2R 修正版）。
+"""FinSentinel 最终交付打包脚本（Final.2R 修正版）。
 
 组装一个独立交付目录（不覆盖主仓库），包含：
   源码 / 测试 / 统一入口 + 离线演示 / 公开报告（显式白名单）/ 冻结产物小文件 / 技术文档，
@@ -28,11 +28,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUTPUT = REPO_ROOT.parent / "PrimoAgent_Final_Delivery"
+DEFAULT_OUTPUT = REPO_ROOT.parent / "FinSentinel_Final_Delivery"
 
 # 顶层文件（相对源路径, 目标相对路径）
 FILE_COPY = [
-    ("primoagent.py", "primoagent.py"),
+    ("finsentinel.py", "finsentinel.py"),
     ("main.py", "main.py"),
     ("backtest.py", "backtest.py"),
     ("run_backtest_quick.py", "run_backtest_quick.py"),
@@ -344,7 +344,7 @@ def write_manifest(dest: Path, meta: dict, content_files: int) -> None:
     # SHA256SUMS.txt 自身不列入哈希清单，故哈希条目 = n_files - 1。
     total_files = content_files + 2
     manifest = {
-        "delivery": "primoagent_final_delivery",
+        "delivery": "finsentinel_final_delivery",
         "version": "1.1",
         "built_at": datetime.now(timezone.utc).isoformat(),
         "source_repo": "<repo>",
@@ -394,7 +394,7 @@ def write_sha256sums(dest: Path) -> None:
 
 
 def create_zip(dest: Path, zip_path: Path) -> int:
-    """把交付目录打包为 ZIP（顶层含 PrimoAgent_Final_Delivery/ 目录前缀，正斜杠路径，UTF-8 文件名）。"""
+    """把交付目录打包为 ZIP（顶层含 FinSentinel_Final_Delivery/ 目录前缀，正斜杠路径，UTF-8 文件名）。"""
     if zip_path.exists():
         zip_path.unlink()
     n = 0
@@ -409,7 +409,7 @@ def create_zip(dest: Path, zip_path: Path) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="PrimoAgent 最终交付打包（Final.2R）")
+    ap = argparse.ArgumentParser(description="FinSentinel 最终交付打包（Final.2R）")
     ap.add_argument("--output", default=str(DEFAULT_OUTPUT))
     ap.add_argument("--no-checksums", action="store_true")
     ap.add_argument("--zip", action="store_true", help="同时生成 ZIP（同目录同名 .zip）")

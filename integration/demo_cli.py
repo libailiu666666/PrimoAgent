@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PrimoAgent feature/trading 一键离线演示与三方联调自检脚本。
+"""FinSentinel feature/trading 一键离线演示与三方联调自检脚本。
 
 运行方式（仓库根目录）：
     python -m integration.demo_cli --mode mock
@@ -31,7 +31,7 @@ def _configure_utf8() -> None:
 
 def main() -> int:
     _configure_utf8()
-    parser = argparse.ArgumentParser(description="PrimoAgent 统一业务接口离线演示与自检")
+    parser = argparse.ArgumentParser(description="FinSentinel 统一业务接口离线演示与自检")
     parser.add_argument(
         "--mode",
         choices=("mock", "scenario", "replay", "backtest", "readiness", "all"),

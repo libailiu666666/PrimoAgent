@@ -30,7 +30,7 @@
 ## 五、统一离线入口与演示
 
 - `scripts/experiments/run_research_entry.py`：六层统一离线入口，历史模式强制断网。
-- `primoagent.py` + `demo/`：五功能域统一展示入口 + 离线演示数据包（本交付包新增）。
+- `finsentinel.py` + `demo/`：五功能域统一展示入口 + 离线演示数据包（本交付包新增）。
 
 ## 六、测试
 

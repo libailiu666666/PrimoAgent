@@ -198,7 +198,7 @@ def main() -> None:
     print(df.to_string(index=False, max_colwidth=45))
 
     lines = [
-        "# PrimoAgent 数据总清单（统一盘点）",
+        "# FinSentinel 数据总清单（统一盘点）",
         "",
         f"盘点时间: {datetime.now():%Y-%m-%d %H:%M:%S} (UTC{datetime.now().astimezone().strftime('%z')})",
         f"项目位置: {PROJECT_ROOT}",

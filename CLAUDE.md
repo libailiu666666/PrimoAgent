@@ -18,7 +18,7 @@ pip install pyarrow          # required for Parquet disk caching
 python main.py
 
 # Run analysis — non-interactive (env vars)
-PRIMO_SYMBOL=AAPL PRIMO_START_DATE=2026-03-02 PRIMO_END_DATE=2026-04-30 python main.py
+FINSENTINEL_SYMBOL=AAPL FINSENTINEL_START_DATE=2026-03-02 FINSENTINEL_END_DATE=2026-04-30 python main.py
 
 # Batch analysis across multiple stocks
 python run_batch.py
@@ -28,13 +28,13 @@ python backtest.py
 
 # Non-interactive single-stock backtest (run after analysis pipeline)
 python -c "
-from src.backtesting import run_backtest, PrimoAgentStrategy, BuyAndHoldStrategy
+from src.backtesting import run_backtest, FinSentinelStrategy, BuyAndHoldStrategy
 from src.backtesting.data import load_stock_data
 from src.backtesting.plotting import plot_single_stock
 ohlc, sig = load_stock_data('TSLA', 'output/csv')
-primo, cerebro = run_backtest(ohlc, PrimoAgentStrategy, 'PrimoAgent', signals_df=sig)
+primo, cerebro = run_backtest(ohlc, FinSentinelStrategy, 'FinSentinel', signals_df=sig)
 bh, _ = run_backtest(ohlc, BuyAndHoldStrategy, 'Buy & Hold')
-print(f\"PrimoAgent: {primo['Cumulative Return [%]']:.2f}% | Buy&Hold: {bh['Cumulative Return [%]']:.2f}%\")
+print(f\"FinSentinel: {primo['Cumulative Return [%]']:.2f}% | Buy&Hold: {bh['Cumulative Return [%]']:.2f}%\")
 plot_single_stock('TSLA', cerebro, _, 'output/backtests')
 "
 
@@ -104,7 +104,7 @@ Falls back to Neutral if < 60 bars of historical data. Position sizes rounded to
 Backtesting reads per-symbol CSVs from `output/csv/daily_analysis_{SYMBOL}.csv` (produced by the analysis pipeline). Key components in `src/backtesting/`:
 
 - `engine.py`: Wraps Backtrader Cerebro with configurable commission (0.1%) and slippage (0.1%)
-- `strategies.py`: `PrimoAgentStrategy` executes BUY/SELL signals day-by-day; `BuyAndHoldStrategy` buys once at start
+- `strategies.py`: `FinSentinelStrategy` executes BUY/SELL signals day-by-day; `BuyAndHoldStrategy` buys once at start
 - `data.py`: Loads OHLCV via yfinance, signals from CSVs; SPY and equal-weight benchmarks
 - `plotting.py` / `reporting.py`: Output charts and markdown reports
 

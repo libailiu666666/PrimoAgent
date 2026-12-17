@@ -1,22 +1,8 @@
-# PrimoAgent 项目结构说明
+# FinSentinel 项目结构说明
 
-## 1. 唯一主目录
+## 1. 工作目录
 
-当前唯一需要继续开发、运行和提交 Git 的目录是：
-
-`C:\Users\DELL\Desktop\primoagent\repo`
-
-桌面目录已整理为：
-
-```text
-primoagent/
-├─ repo/       当前主仓库
-└─ archive/    第一版项目快照，仅用于查阅
-
-PrimoAgent_legacy_backup/  整理前的完整安全备份
-```
-
-`archive` 和 `PrimoAgent_legacy_backup` 不参与运行。确认主仓库稳定并完成外部备份前，不删除它们。
+以包含 README.md、dashboard/、finsentinel.py 和 src/ 的 FinSentinel 仓库根目录为起点运行命令。旧交付包和冻结审计快照独立保存。
 
 ## 2. 主仓库结构
 

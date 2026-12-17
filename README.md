@@ -1,14 +1,16 @@
-# Parallax
+# FinSentinel
 
 **Multi-Agent Financial Risk Intelligence**
 
 融合 AI 安全风险评估的多智能体金融决策系统
 
-从一笔交易计划出发，查看新闻证据、比较风控前后的交易比例，并通过历史组合与决策档案追溯结果。
+使用 FinSentinel（金融哨兵）可以从一笔交易计划出发，查看新闻证据、比较风控前后的交易比例，并通过历史组合与决策档案追溯结果。
 
 **[网页使用指南](dashboard/使用指南.md)** · [工作台部署](dashboard/README.md) · [AI 安全分析](ai_safety_engine/README.md) · [交易接口](integration/README.md)
 
 ## 使用工作台
+
+网页使用左侧导航切换功能。命令行演示可在仓库根目录执行 `python finsentinel.py demo`。
 
 - 拿到团队完整交付包后，解压并双击 `Start.cmd`。点击左侧「使用指南」查看 META 模拟订单示例。没有 Python 环境时可用浏览器打开完整包中的 `Offline.html`。
 - 从本仓库启动时，先按 [工作台部署](dashboard/README.md) 安装依赖和导入授权数据，然后在仓库根目录运行 `python -m streamlit run dashboard/app.py`。源代码仓库不包含内部交付包、行情缓存或新闻库，仅克隆代码会缺少部分演示内容。联调接口还需要交易与 AI 安全模块的依赖和数据。
@@ -165,7 +167,7 @@ FRED_API_KEY=           # FRED/ALFRED 宏观序列与修订元数据
 python main.py
 
 # 或使用环境变量（非交互）
-PRIMO_SYMBOL=AAPL PRIMO_START_DATE=2026-03-02 PRIMO_END_DATE=2026-04-30 python main.py
+FINSENTINEL_SYMBOL=AAPL FINSENTINEL_START_DATE=2026-03-02 FINSENTINEL_END_DATE=2026-04-30 python main.py
 ```
 
 **Step 2：回测**

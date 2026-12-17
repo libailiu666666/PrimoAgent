@@ -9,8 +9,8 @@ from ..config import config
 from ..data.contracts import close_time_utc, open_time_utc, validate_causal_order
 
 
-class PrimoAgentStrategy(bt.Strategy):
-    """AI-driven trading strategy using PrimoAgent signals with trailing stop.
+class FinSentinelStrategy(bt.Strategy):
+    """AI-driven trading strategy using FinSentinel signals with trailing stop.
 
     Execution is explicitly a next-bar-open market fill: a signal derived from
     the T close forms ``feature_as_of``/``signal_generated_at`` at T's official
@@ -220,3 +220,7 @@ class BuyAndHoldStrategy(bt.Strategy):
                 self.buy(size=size)
                 self.order_count += 1
                 self.bought = True
+
+
+# Preserve imports in older notebooks and external research scripts.
+PrimoAgentStrategy = FinSentinelStrategy

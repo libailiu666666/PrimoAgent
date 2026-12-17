@@ -3,7 +3,7 @@ from datetime import datetime
 
 class AgentState(TypedDict):
     """
-    Unified state structure for all PrimoAgent agents.
+    Unified state structure for all FinSentinel agents.
     Used by Data Collection, Technical Analysis, News Intelligence, and Portfolio Manager.
     """
     # Core workflow

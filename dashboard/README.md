@@ -1,4 +1,4 @@
-# Parallax Web 工作台
+# FinSentinel Web 工作台
 
 Streamlit 应用包括智能交易决策、AI 安全风险中心、策略回测分析和决策审计。界面使用美股日频数据，交易与压力测试用于课程研究展示。
 
@@ -19,7 +19,7 @@ python -m venv .venv
 首次运行前，在仓库根目录执行以下命令，参数为两个原始 ZIP 的路径。
 
 ```powershell
-python dashboard/import_handoff.py "D:/path/PrimoAgent_Handoff_1216.zip" "D:/path/发给室友B_AI安全交付包.zip"
+python dashboard/import_handoff.py "D:/path/项目行情交接包.zip" "D:/path/发给室友B_AI安全交付包.zip"
 ```
 
 脚本选取行情、真实回测净值、传统风控配对记录、Passport 精选回放及 AI 安全数据，写入本地 `dashboard/handoff/`。此目录由 Git 忽略，收到交付包的队友可运行同一命令。导入后无需 API 密钥或联网服务即可使用四页。缺少交付包时，应用仍可启动，并尝试使用仓库里的旧版收盘价与历史 Passport。

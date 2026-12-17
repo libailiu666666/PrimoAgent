@@ -3,10 +3,10 @@
 ## 一、离线演示复现（交付包内即可）
 
 ```bash
-python primoagent.py demo      # 生成 demo/index.html + 终端摘要
-python primoagent.py results   # 打印冻结结果
-python primoagent.py passport  # 查看样例 Decision Passport
-python primoagent.py news      # 新闻聚合历史成绩展示（非逐篇回放）
+python finsentinel.py demo      # 生成 demo/index.html + 终端摘要
+python finsentinel.py results   # 打印冻结结果
+python finsentinel.py passport  # 查看样例 Decision Passport
+python finsentinel.py news      # 新闻聚合历史成绩展示（非逐篇回放）
 ```
 
 无需 API Key、无需大数据，读 `demo/data/` 冻结样例。

@@ -89,7 +89,7 @@ def plot_single_stock(
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(15, 10), gridspec_kw={"height_ratios": [2, 1]})
 
-    ax1.plot(dates, primo_portfolio, color="blue", linewidth=2, label="PrimoAgent Portfolio")
+    ax1.plot(dates, primo_portfolio, color="blue", linewidth=2, label="FinSentinel Portfolio")
     ax1.plot(dates, buyhold_portfolio, color="red", linewidth=2, label=f"Buy & Hold {symbol}")
     if spy_portfolio is not None and spy_dates is not None and len(spy_portfolio) > 0:
         ax1.plot(spy_dates, spy_portfolio, color="orange", linewidth=2, linestyle="--", label="S&P 500 (SPY)")
@@ -106,7 +106,7 @@ def plot_single_stock(
             ax1.scatter(sell_dates, sell_values, color="red", marker="v", s=100, alpha=0.8, label="SELL Executed", zorder=5)
 
     ax1.legend(loc="upper left")
-    ax1.set_title(f"{symbol}: PrimoAgent vs Buy & Hold Performance")
+    ax1.set_title(f"{symbol}: FinSentinel vs Buy & Hold Performance")
     ax1.grid(True, alpha=0.3)
 
     if signals_df is not None:
@@ -171,7 +171,7 @@ def plot_returns_bar_chart(
     spy_metrics: Dict[str, Any] | None = None,
     ew_metrics: Dict[str, Any] | None = None,
 ) -> None:
-    """Create bar chart comparing PrimoAgent, Buy & Hold, S&P 500, and Equal Weight."""
+    """Create bar chart comparing FinSentinel, Buy & Hold, S&P 500, and Equal Weight."""
     n_stocks = len(all_results)
     has_spy = spy_metrics is not None
     has_ew = ew_metrics is not None
@@ -184,11 +184,11 @@ def plot_returns_bar_chart(
     buyhold_returns = [all_results[s]["buyhold"]["Cumulative Return [%]"] for s in symbols]
 
     x = range(len(symbols))
-    width = 0.8 / (n_benchmarks + 1)  # +1 for PrimoAgent
+    width = 0.8 / (n_benchmarks + 1)  # +1 for FinSentinel
 
-    # PrimoAgent bars
+    # FinSentinel bars
     offset = -n_benchmarks * width / 2
-    bars_p = ax.bar([i + offset for i in x], primo_returns, width, label="PrimoAgent", color="#1f77b4", alpha=0.9)
+    bars_p = ax.bar([i + offset for i in x], primo_returns, width, label="FinSentinel", color="#1f77b4", alpha=0.9)
     offset += width
 
     # Buy & Hold bars

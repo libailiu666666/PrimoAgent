@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""PrimoAgent 一键离线演示。
+"""FinSentinel 一键离线演示。
 
 读取 demo/data/ 下的冻结样例（样例 Passport、回放案例、P3/P5B results.csv、
 精选图表、冻结 LLM 结果），在终端打印五个功能域摘要，并生成静态展示页
@@ -67,11 +67,11 @@ def _print_summary() -> None:
     p5b = fr["deterministic_p5b"]["strategies"]
 
     print("=" * 78)
-    print("PrimoAgent 离线演示 —— 五个功能域")
+    print("FinSentinel 离线演示 —— 五个功能域")
     print("=" * 78)
 
     print("\n[A] 金融数据与市场分析 —— PIT 历史数据 + 专家 + 融合（确定性，离线）")
-    print("    入口：python primoagent.py research（需完整冻结输入，详见 REPRODUCTION）")
+    print("    入口：python finsentinel.py research（需完整冻结输入，详见 REPRODUCTION）")
 
     print("\n[B] 多专家协作与风险管理 —— 专家 + R0/R1/R2/R3/Fixed（确定性，离线）")
     print(f"    十策略 Sharpe 最佳：b1_r1={p5b['b1_r1']['sharpe']:.3f}，回撤 −{abs(p5b['b1_r1']['max_dd']):.4f}")
@@ -139,7 +139,7 @@ def _render_html() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PrimoAgent 系统展示</title>
+<title>FinSentinel 系统展示</title>
 <style>
   body {{ font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
          max-width: 1080px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1a1a1a; }}
@@ -160,7 +160,7 @@ def _render_html() -> str:
 </style>
 </head>
 <body>
-<h1>PrimoAgent 系统展示</h1>
+<h1>FinSentinel 系统展示</h1>
 <p>多智能体协同的金融决策研究与可信评测系统 —— 本页由 <code>demo/run_demo.py</code> 从冻结结果生成，全部内容为已有真实结果，无虚构数据。</p>
 
 <div class="banner"><strong>历史回放标注：</strong>功能域 C（金融新闻风险感知）展示的是已完成的 P7B 新闻理解实验的冻结结果，是「历史回放」，非实时模型推理；该轨道为独立实验轨道，未并入组合决策，不构成实时融合。</div>

@@ -209,7 +209,7 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# PrimoAgent local datasets and caches (generated; do not commit API data)
+# FinSentinel local datasets and caches (generated; do not commit API data)
 data/
 output/cache/
 output/data/

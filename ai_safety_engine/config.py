@@ -287,14 +287,14 @@ def resolve_data_dir(explicit_dir: Optional[Path] = None) -> Path:
 
     优先级：
     1. 显式传入的 ``explicit_dir``；
-    2. 环境变量 ``PRIMO_AI_SAFETY_DATA_DIR``；
+    2. 环境变量 ``FINSENTINEL_AI_SAFETY_DATA_DIR``；
     3. 仓库内 ``data/ai_safety``；
     4. 工作区外层备用路径 ``../ai_safety/ai_safety`` 或 ``../ai_safety``。
     """
     candidates: List[Path] = []
     if explicit_dir is not None:
         candidates.append(Path(explicit_dir))
-    env_dir = os.environ.get("PRIMO_AI_SAFETY_DATA_DIR")
+    env_dir = (os.environ.get("FINSENTINEL_AI_SAFETY_DATA_DIR") or os.environ.get("PRIMO_AI_SAFETY_DATA_DIR"))
     if env_dir:
         candidates.append(Path(env_dir))
     candidates.extend(
@@ -311,7 +311,7 @@ def resolve_data_dir(explicit_dir: Optional[Path] = None) -> Path:
 
 
 def resolve_regime_file(explicit_path: Optional[Path] = None) -> Optional[Path]:
-    """定位 PrimoAgent 既有的日度市场状态文件 ``output/regime/regime_daily.csv``。"""
+    """定位 FinSentinel 既有的日度市场状态文件 ``output/regime/regime_daily.csv``。"""
     if explicit_path is not None:
         p = Path(explicit_path)
         return p if p.exists() else None
@@ -335,15 +335,15 @@ class LLMConfig:
     def from_env(cls) -> "LLMConfig":
         """从环境变量读取模型与端点配置，避免硬编码任何凭据。"""
         base_url = (
-            os.environ.get("PRIMO_AI_SAFETY_LLM_BASE_URL")
+            (os.environ.get("FINSENTINEL_AI_SAFETY_LLM_BASE_URL") or os.environ.get("PRIMO_AI_SAFETY_LLM_BASE_URL"))
             or os.environ.get("OPENAI_BASE_URL")
             or "https://api.deepseek.com"
         )
         model = (
-            os.environ.get("PRIMO_AI_SAFETY_LLM_MODEL")
+            (os.environ.get("FINSENTINEL_AI_SAFETY_LLM_MODEL") or os.environ.get("PRIMO_AI_SAFETY_LLM_MODEL"))
             or ("deepseek-chat" if "deepseek" in base_url.lower() else "gpt-4o-mini")
         )
-        timeout_s = float(os.environ.get("PRIMO_AI_SAFETY_LLM_TIMEOUT", "30"))
+        timeout_s = float((os.environ.get("FINSENTINEL_AI_SAFETY_LLM_TIMEOUT") or os.environ.get("PRIMO_AI_SAFETY_LLM_TIMEOUT", "30")))
         return cls(
             provider="deepseek" if "deepseek" in base_url.lower() else "openai",
             model=model,
@@ -357,7 +357,7 @@ class LLMConfig:
     def resolve_api_key(self) -> Optional[str]:
         """按安全约定仅从环境变量读取 API Key，绝不写入日志或文件。"""
         return (
-            os.environ.get("PRIMO_AI_SAFETY_API_KEY")
+            (os.environ.get("FINSENTINEL_AI_SAFETY_API_KEY") or os.environ.get("PRIMO_AI_SAFETY_API_KEY"))
             or os.environ.get("DEEPSEEK_API_KEY")
             or os.environ.get("OPENAI_API_KEY")
         )

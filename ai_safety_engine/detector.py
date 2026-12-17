@@ -992,7 +992,7 @@ def _call_openai_compatible_llm(
     """
     api_key = llm_config.resolve_api_key()
     if not api_key:
-        raise RuntimeError("未检测到 LLM API 凭据（DEEPSEEK_API_KEY / OPENAI_API_KEY / PRIMO_AI_SAFETY_API_KEY）")
+        raise RuntimeError("未检测到 LLM API 凭据（DEEPSEEK_API_KEY / OPENAI_API_KEY / FINSENTINEL_AI_SAFETY_API_KEY）")
 
     user_payload, alias_to_original_id = build_llm_user_payload(symbol, news_items)
 

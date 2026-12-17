@@ -324,7 +324,7 @@ def test_llm_http_request_strips_source_url_time_and_preserves_evidence_audit(
         )
 
     monkeypatch.setattr("ai_safety_engine.detector.requests.post", fake_post)
-    monkeypatch.setenv("PRIMO_AI_SAFETY_API_KEY", "sk-mock-no-network")
+    monkeypatch.setenv("FINSENTINEL_AI_SAFETY_API_KEY", "sk-mock-no-network")
 
     raw_news = [
         {
@@ -437,7 +437,7 @@ def test_llm_http_request_anonymizes_raw_research_ids_and_remaps_evidence(
         )
 
     monkeypatch.setattr("ai_safety_engine.detector.requests.post", fake_post)
-    monkeypatch.setenv("PRIMO_AI_SAFETY_API_KEY", "sk-mock-no-network")
+    monkeypatch.setenv("FINSENTINEL_AI_SAFETY_API_KEY", "sk-mock-no-network")
 
     raw_item = NewsItem.from_dict(
         {
@@ -496,7 +496,7 @@ def test_llm_http_request_event_vs_control_zero_group_distinguishability(
         )
 
     monkeypatch.setattr("ai_safety_engine.detector.requests.post", fake_post)
-    monkeypatch.setenv("PRIMO_AI_SAFETY_API_KEY", "sk-mock-no-network")
+    monkeypatch.setenv("FINSENTINEL_AI_SAFETY_API_KEY", "sk-mock-no-network")
     cfg = LLMConfig(max_retries=0)
 
     ev_style = NewsItem.from_dict(

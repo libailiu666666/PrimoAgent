@@ -1,4 +1,4 @@
-"""Backtesting utilities for PrimoAgent.
+"""Backtesting utilities for FinSentinel.
 
 Modules:
 - strategies: Trading strategy classes for Backtrader
@@ -9,14 +9,14 @@ Modules:
 """
 
 from .engine import DEFAULT_CASH, DEFAULT_COMMISSION, create_cerebro, run_backtest
-from .strategies import PrimoAgentStrategy, BuyAndHoldStrategy
+from .strategies import FinSentinelStrategy, BuyAndHoldStrategy, PrimoAgentStrategy
 
 __all__ = [
     "DEFAULT_CASH",
     "DEFAULT_COMMISSION",
     "create_cerebro",
     "run_backtest",
-    "PrimoAgentStrategy",
+    "FinSentinelStrategy",
     "BuyAndHoldStrategy",
 ]
 

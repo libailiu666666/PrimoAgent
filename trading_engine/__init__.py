@@ -1,4 +1,4 @@
-"""PrimoAgent 交易引擎核心包（feature/trading）。"""
+"""FinSentinel 交易引擎核心包（feature/trading）。"""
 from __future__ import annotations
 
 from .schemas import (

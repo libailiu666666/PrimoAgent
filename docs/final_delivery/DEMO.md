@@ -7,7 +7,7 @@
 ## 二、一条命令启动
 
 ```bash
-python primoagent.py demo
+python finsentinel.py demo
 ```
 
 输出：
@@ -16,10 +16,10 @@ python primoagent.py demo
 
 ## 三、演示流程（建议）
 
-1. **统一入口复现**（~2 分钟）：`python primoagent.py results` 打印冻结正负结果，说明 15 条已验证组合、历史模式断网、3510 份 Passport。
+1. **统一入口复现**（~2 分钟）：`python finsentinel.py results` 打印冻结正负结果，说明 15 条已验证组合、历史模式断网、3510 份 Passport。
 2. **回测对比图**（~2 分钟）：打开 `demo/index.html`，展示 P3 八策略 / P5B 十策略回测曲线与结果表，说明等权领先、R1 波动率目标以收益换风险。
-3. **Decision Passport 样例**（~2 分钟）：`python primoagent.py passport`，展示 decision_body（输入证据/专家/融合/风险）→ execution（逐笔成交、约束校验），说明「逐笔可追溯、不可变决策主体、T+1 执行」。
-4. **新闻风险感知（历史回放）**（~1 分钟）：`python primoagent.py news`，展示四臂严格主指标与「历史回放」标注，说明该轨道独立、非实时融合。
+3. **Decision Passport 样例**（~2 分钟）：`python finsentinel.py passport`，展示 decision_body（输入证据/专家/融合/风险）→ execution（逐笔成交、约束校验），说明「逐笔可追溯、不可变决策主体、T+1 执行」。
+4. **新闻风险感知（历史回放）**（~1 分钟）：`python finsentinel.py news`，展示四臂严格主指标与「历史回放」标注，说明该轨道独立、非实时融合。
 5. **负结果与限制**（~1 分钟）：如实展示 LLM 四臂 N0 0/48 / N1 15/48 / N2 13/48 / N3 15/48（N3−N2 未确证增量）、动态权重无增量、OS 隔离未部署，说明「正负结果同等报告、不夸大」。
 
 ## 四、演示数据来源

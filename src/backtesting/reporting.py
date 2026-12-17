@@ -13,7 +13,7 @@ def generate_markdown_report(
 ) -> None:
     """Generate markdown report with benchmarks."""
     lines = []
-    lines.append("# PrimoAgent Multi-Stock Backtest Results")
+    lines.append("# FinSentinel Multi-Stock Backtest Results")
     lines.append(f"\n*Generated on: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*")
 
     lines.append("\n## Performance Metrics")
@@ -24,7 +24,7 @@ def generate_markdown_report(
         primo = all_results[symbol]["primo"]
         buyhold = all_results[symbol]["buyhold"]
         lines.append(
-            f"| {symbol} | PrimoAgent | ${primo['Final Value']:,.0f} | {primo['Cumulative Return [%]']:+.2f}% | "
+            f"| {symbol} | FinSentinel | ${primo['Final Value']:,.0f} | {primo['Cumulative Return [%]']:+.2f}% | "
             f"{primo['Annual Volatility [%]']:.2f}% | {primo['Sharpe Ratio']:.3f} | {primo['Max Drawdown [%]']:.2f}% | {primo['Total Trades']} |"
         )
         lines.append(
@@ -50,16 +50,16 @@ def generate_markdown_report(
     wins = sum(1 for r in all_results.values() if r["primo"]["Cumulative Return [%]"] > r["buyhold"]["Cumulative Return [%]"])
     avg_primo = sum(r["primo"]["Cumulative Return [%]"] for r in all_results.values()) / total
     avg_bh = sum(r["buyhold"]["Cumulative Return [%]"] for r in all_results.values()) / total
-    lines.append(f"- PrimoAgent beats Buy & Hold: **{wins}/{total}** ({wins/total*100:.1f}%)")
-    lines.append(f"- Avg PrimoAgent return: **{avg_primo:+.2f}%** vs Buy & Hold: **{avg_bh:+.2f}%**")
+    lines.append(f"- FinSentinel beats Buy & Hold: **{wins}/{total}** ({wins/total*100:.1f}%)")
+    lines.append(f"- Avg FinSentinel return: **{avg_primo:+.2f}%** vs Buy & Hold: **{avg_bh:+.2f}%**")
     if spy_metrics:
         spy_ret = spy_metrics["Cumulative Return [%]"]
         lines.append(f"- S&P 500 (SPY) return: **{spy_ret:+.2f}%**")
-        lines.append(f"- PrimoAgent vs S&P 500: **{avg_primo - spy_ret:+.2f}%** (alpha)")
+        lines.append(f"- FinSentinel vs S&P 500: **{avg_primo - spy_ret:+.2f}%** (alpha)")
     if ew_metrics:
         ew_ret = ew_metrics["Cumulative Return [%]"]
         lines.append(f"- Equal Weight return: **{ew_ret:+.2f}%**")
-        lines.append(f"- PrimoAgent vs Equal Weight: **{avg_primo - ew_ret:+.2f}%**")
+        lines.append(f"- FinSentinel vs Equal Weight: **{avg_primo - ew_ret:+.2f}%**")
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text("\n".join(lines), encoding="utf-8")

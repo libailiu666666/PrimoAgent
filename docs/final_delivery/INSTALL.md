@@ -27,13 +27,13 @@ pip install pyarrow          # 仅完整复现确定性主线（Parquet 磁盘�
 | DeepSeek API（OPENAI_API_KEY + BASE_URL） | LLM（旧原型 deepseek-chat；P7B deepseek-flash） | 否（仅旧原型/LLM 实验） |
 | Firecrawl / Perplexity | 网页抓取/检索 | **已弃用** |
 
-安全模板 `.env.example` 随交付包提供（仅占位，不含真实密钥）；真实密钥写入 `.env`（**不随交付包分发**）。`python primoagent.py verify` 仅做辅助文件存在性检查，**不**做敏感内容扫描；敏感排除与物理哈希由交付打包/验收独立执行（见 `manifest.json` / `SHA256SUMS.txt`）。
+安全模板 `.env.example` 随交付包提供（仅占位，不含真实密钥）；真实密钥写入 `.env`（**不随交付包分发**）。`python finsentinel.py verify` 仅做辅助文件存在性检查，**不**做敏感内容扫描；敏感排除与物理哈希由交付打包/验收独立执行（见 `manifest.json` / `SHA256SUMS.txt`）。
 
 ## 四、验证安装
 
 ```bash
-python primoagent.py demo       # 离线演示（无 API、无大数据）
-python primoagent.py results    # 打印冻结结果
+python finsentinel.py demo       # 离线演示（无 API、无大数据）
+python finsentinel.py results    # 打印冻结结果
 python -m pytest tests/test_delivery_smoke.py -q   # 交付包轻量测试（7 项，无需大体积冻结输入）
 ```
 
