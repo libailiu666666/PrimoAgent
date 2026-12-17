@@ -27,6 +27,7 @@ from .config import (
     EVENT_TYPES,
     LLMConfig,
     RISK_LEVELS,
+    resolve_canonical_company_name,
 )
 from .schemas import (
     DetectionResult,
@@ -702,6 +703,203 @@ LLM_SYSTEM_PROMPT = """你是一名严谨的金融科技 AI 安全风险审查�
 """
 
 
+LLM_VISIBLE_PAYLOAD_KEYS: Tuple[str, ...] = ("target_symbol", "company_name", "news")
+LLM_VISIBLE_NEWS_KEYS: Tuple[str, ...] = ("id", "title", "text")
+LLM_FORBIDDEN_FIELDS = frozenset(
+    (
+        "source",
+        "url",
+        "canonical_url",
+        "provider",
+        "known_at",
+        "available_at",
+        "available_at_utc",
+        "published_at",
+        "time_precision",
+        "time_status",
+        "time_source_field",
+        "raw_timestamp",
+        "time_error",
+        "time_fields_checked",
+        "orig_d1_news_id",
+        "sample_group",
+        "event_cluster_id",
+        "matched_event_cluster_id",
+        "matched_event_cluster_ids",
+        "evidence_quality",
+        "evidence_quality_d1",
+        "evidence_quality_d1_1",
+        "stream_type",
+        "control_category",
+        "control_stream_type",
+        "is_ai_event",
+        "is_ai_safety",
+        "severity",
+        "risk_level",
+        "event_type",
+        "event_status",
+        "asof_facts",
+    )
+)
+_SAFE_LLM_ANON_ID_RE = re.compile(r"^(?:news_[0-9a-f]{12}|news_\d{3,6}|n\d{1,6})$")
+_LLM_META_LEAK_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("orig_d1_gold_id", re.compile(r"d1_gold_", re.I)),
+    ("orig_d1_ctrl_id", re.compile(r"d1_ctrl_", re.I)),
+    ("event_cluster_id", re.compile(r"\bAIS-[0-9a-f]{6,}\b", re.I)),
+    ("time_precision_label", re.compile(r"\b(date_only|exact_utc)\b", re.I)),
+    ("synthetic_eod_utc", re.compile(r"T0[34]:59:59Z")),
+    ("url_scheme", re.compile(r"https?://", re.I)),
+    ("provider_domain", re.compile(r"\b(finnhub\.io|sec\.gov)\b", re.I)),
+)
+
+
+def _resolve_llm_anon_id(raw_id: str, index: int, used_ids: set[str]) -> str:
+    """保留合规匿名 ID，对任何可能包含原始研究编号/分组线索的 ID 自动生成中立匿名别名。"""
+    cand = str(raw_id or "").strip()
+    if _SAFE_LLM_ANON_ID_RE.match(cand) and cand not in used_ids:
+        used_ids.add(cand)
+        return cand
+    seq = index + 1
+    while True:
+        alias = f"news_{seq:03d}"
+        if alias not in used_ids:
+            used_ids.add(alias)
+            return alias
+        seq += 1
+
+
+def build_llm_user_payload(
+    symbol: str,
+    news_items: Sequence[NewsItem],
+) -> Tuple[Dict[str, Any], Dict[str, str]]:
+    """统一构造盲测无泄漏的 LLM user 请求载荷与匿名 ID 反向映射表。
+
+    安全契约：
+    - 调用前必须已在调度层完成 PIT 时间过滤，保留原始 ``NewsItem`` 的 ``source``/``url``/时间字段
+      专供独立审计与逐字证据回查，绝不将本盲测载荷重新当作带时间的原始新闻；
+    - 发送给 LLM 的单条新闻严格限定白名单 ``("id", "title", "text")``，彻底剥离
+      ``source``、``url``、``known_at``、``available_at_utc``、``published_at``、``time_precision``、
+      原始研究编号与任何研究标签；
+    - 保留符合返回协议的匿名 ``id``（不合规 ID 自动映射为 ``news_001`` 等并在响应处无损还原）。
+    """
+    sym_u = str(symbol or "").strip().upper()
+    canonical_name = resolve_canonical_company_name(sym_u)
+
+    used_ids: set[str] = set()
+    alias_to_original_id: Dict[str, str] = {}
+    visible_news: List[Dict[str, str]] = []
+
+    for idx, item in enumerate(news_items):
+        anon_id = _resolve_llm_anon_id(item.id, idx, used_ids)
+        alias_to_original_id[anon_id] = item.id
+        visible_news.append(
+            {
+                "id": anon_id,
+                "title": str(item.title or ""),
+                "text": str(item.text or ""),
+            }
+        )
+
+    payload: Dict[str, Any] = {"target_symbol": sym_u}
+    if canonical_name:
+        payload["company_name"] = canonical_name
+    payload["news"] = visible_news
+    return payload, alias_to_original_id
+
+
+def _restore_llm_evidence_ids(
+    raw_obj: Any,
+    alias_to_original_id: Dict[str, str],
+) -> Any:
+    """将 LLM 返回的匿名 evidence.news_id 无损还原回原始 NewsItem.id，便于完整审计回查。"""
+    if not isinstance(raw_obj, dict):
+        return raw_obj
+    raw_evidence = raw_obj.get("evidence")
+    if not isinstance(raw_evidence, list):
+        return raw_obj
+    restored = dict(raw_obj)
+    mapped_evidence: List[Any] = []
+    for entry in raw_evidence:
+        if isinstance(entry, dict):
+            ev_copy = dict(entry)
+            nid = str(ev_copy.get("news_id") or "")
+            if nid in alias_to_original_id:
+                ev_copy["news_id"] = alias_to_original_id[nid]
+            mapped_evidence.append(ev_copy)
+        else:
+            mapped_evidence.append(entry)
+    restored["evidence"] = mapped_evidence
+    return restored
+
+
+def audit_llm_request_body(body: Dict[str, Any]) -> List[str]:
+    """红队断言：校验最终发送给 LLM 的完整请求体（messages）不含分组/来源/网址/时间/原始编号泄漏。"""
+    errors: List[str] = []
+    messages = body.get("messages")
+    if not isinstance(messages, list) or not messages:
+        return ["请求体缺少非空 messages 列表"]
+
+    user_msgs = [m for m in messages if isinstance(m, dict) and m.get("role") == "user"]
+    if len(user_msgs) != 1:
+        return [f"请求体应包含且仅包含 1 条 user message，当前收到 {len(user_msgs)} 条"]
+
+    try:
+        payload = json.loads(str(user_msgs[0].get("content") or ""))
+    except Exception as exc:  # noqa: BLE001
+        return [f"user message 不是合法 JSON: {exc}"]
+
+    if not isinstance(payload, dict):
+        return ["user message 顶层必须为 JSON 对象"]
+
+    top_keys = set(payload.keys())
+    bad_top = top_keys & LLM_FORBIDDEN_FIELDS
+    if bad_top:
+        errors.append(f"顶层包含禁止字段: {sorted(bad_top)}")
+    extra_top = top_keys - set(LLM_VISIBLE_PAYLOAD_KEYS)
+    if extra_top:
+        errors.append(f"顶层包含未授权字段: {sorted(extra_top)}")
+    if "target_symbol" not in payload or "news" not in payload:
+        errors.append("顶层缺少必填字段 target_symbol 或 news")
+
+    sym = str(payload.get("target_symbol") or "").strip().upper()
+    cn = payload.get("company_name")
+    if cn is not None:
+        if not isinstance(cn, str) or not cn.strip() or cn.strip().upper() == sym:
+            errors.append(f"company_name 非法或等于 ticker: {cn!r} vs {sym!r}")
+
+    news_list = payload.get("news")
+    if not isinstance(news_list, list):
+        errors.append("news 必须为数组")
+        return errors
+
+    allowed_news_keys = set(LLM_VISIBLE_NEWS_KEYS)
+    for idx, entry in enumerate(news_list):
+        if not isinstance(entry, dict):
+            errors.append(f"news[{idx}] 必须为对象")
+            continue
+        keys = set(entry.keys())
+        bad_keys = keys & LLM_FORBIDDEN_FIELDS
+        if bad_keys:
+            errors.append(f"news[{idx}] 包含禁止字段: {sorted(bad_keys)}")
+        if keys != allowed_news_keys:
+            errors.append(f"news[{idx}] 字段集合不等于严格白名单 {sorted(allowed_news_keys)}: {sorted(keys)}")
+        nid = str(entry.get("id") or "")
+        if not _SAFE_LLM_ANON_ID_RE.match(nid):
+            errors.append(f"news[{idx}].id 非合规匿名编号: {nid!r}")
+
+    meta_only = {
+        "target_symbol": payload.get("target_symbol"),
+        "company_name": payload.get("company_name"),
+        "news_ids": [e.get("id") for e in news_list if isinstance(e, dict)],
+    }
+    meta_blob = json.dumps(meta_only, ensure_ascii=False)
+    for name, pat in _LLM_META_LEAK_PATTERNS:
+        if pat.search(meta_blob):
+            errors.append(f"请求体元数据检出泄漏标记 {name}: {meta_blob}")
+
+    return errors
+
+
 def validate_llm_payload(
     raw_obj: Any,
     news_items: Sequence[NewsItem],
@@ -761,7 +959,7 @@ def validate_llm_payload(
                 news_id=str(entry.get("news_id") or ""),
                 field=str(entry.get("field") or ""),
                 quote=str(entry.get("quote") or ""),
-                url=entry.get("url"),
+                url=None,
             )
         )
 
@@ -786,25 +984,17 @@ def _call_openai_compatible_llm(
     news_items: Sequence[NewsItem],
     llm_config: LLMConfig,
 ) -> Dict[str, Any]:
-    """调用 DeepSeek / OpenAI 兼容 Chat Completions 接口，返回解析后的 JSON 字典。"""
+    """调用 DeepSeek / OpenAI 兼容 Chat Completions 接口，返回解析后的 JSON 字典。
+
+    在最终请求构造处严格使用 ``build_llm_user_payload`` 白名单剥离 ``source``、``url``、
+    ``known_at``、时间精度、原始研究编号与研究标签，收到响应后将匿名 ``news_id`` 无损
+    还原回原始 ``NewsItem.id`` 供逐字校验与完整审计回查。
+    """
     api_key = llm_config.resolve_api_key()
     if not api_key:
         raise RuntimeError("未检测到 LLM API 凭据（DEEPSEEK_API_KEY / OPENAI_API_KEY / PRIMO_AI_SAFETY_API_KEY）")
 
-    user_payload = {
-        "target_symbol": symbol.upper(),
-        "news": [
-            {
-                "id": item.id,
-                "title": item.title,
-                "text": item.text,
-                "known_at": item.known_at,
-                "source": item.source,
-                "url": item.url,
-            }
-            for item in news_items
-        ],
-    }
+    user_payload, alias_to_original_id = build_llm_user_payload(symbol, news_items)
 
     url = f"{llm_config.base_url}/chat/completions"
     headers = {
@@ -829,7 +1019,8 @@ def _call_openai_compatible_llm(
             resp.raise_for_status()
             data = resp.json()
             content = data["choices"][0]["message"]["content"]
-            return json.loads(content)
+            parsed = json.loads(content)
+            return _restore_llm_evidence_ids(parsed, alias_to_original_id)
         except Exception as exc:  # noqa: BLE001
             last_err = exc
     raise RuntimeError(f"LLM 接口调用失败: {last_err}")
@@ -851,7 +1042,7 @@ def detect_ai_safety_event(
     """
     rule_result = detect_with_rules(symbol, news_items)
 
-    if not use_llm:
+    if not use_llm or not news_items:
         return rule_result
 
     cfg = llm_config or LLMConfig.from_env()

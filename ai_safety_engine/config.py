@@ -224,6 +224,63 @@ COMPANY_PROFILES: Dict[str, Dict[str, object]] = {
     },
 }
 
+# 30 股核心交易池 + 4 只池外探索股 + 扩展标的的统一标准公司名称表
+# 盲测与实盘 LLM 载荷仅按股票代码查表，不读取单篇新闻元数据，彻底杜绝 company_name == ticker 分组泄漏
+CANONICAL_COMPANY_NAMES: Dict[str, str] = {
+    "AAPL": "Apple Inc.",
+    "AMD": "Advanced Micro Devices, Inc.",
+    "AMZN": "Amazon.com, Inc.",
+    "AVGO": "Broadcom Inc.",
+    "BA": "The Boeing Company",
+    "BAC": "Bank of America Corporation",
+    "BIDU": "Baidu, Inc.",
+    "CAT": "Caterpillar Inc.",
+    "COST": "Costco Wholesale Corporation",
+    "CVX": "Chevron Corporation",
+    "GM": "General Motors Company",
+    "GOOG": "Alphabet Inc.",
+    "GOOGL": "Alphabet Inc.",
+    "GS": "The Goldman Sachs Group, Inc.",
+    "HD": "The Home Depot, Inc.",
+    "IBM": "International Business Machines Corporation",
+    "JNJ": "Johnson & Johnson",
+    "JPM": "JPMorgan Chase & Co.",
+    "KO": "The Coca-Cola Company",
+    "LLY": "Eli Lilly and Company",
+    "LYFT": "Lyft, Inc.",
+    "MCD": "McDonald's Corporation",
+    "META": "Meta Platforms, Inc.",
+    "MSFT": "Microsoft Corporation",
+    "NEE": "NextEra Energy, Inc.",
+    "NFLX": "Netflix, Inc.",
+    "NVDA": "NVIDIA Corporation",
+    "ORCL": "Oracle Corporation",
+    "PFE": "Pfizer Inc.",
+    "PG": "The Procter & Gamble Company",
+    "TSLA": "Tesla, Inc.",
+    "UBER": "Uber Technologies, Inc.",
+    "UNH": "UnitedHealth Group Incorporated",
+    "V": "Visa Inc.",
+    "WMT": "Walmart Inc.",
+    "XOM": "Exxon Mobil Corporation",
+    "XPEV": "XPeng Inc.",
+}
+
+
+def resolve_canonical_company_name(symbol: str) -> Optional[str]:
+    """按统一公司名称表解析标准公司名；未收录时返回 None，绝不回退为 ticker 本身。"""
+    sym = str(symbol or "").strip().upper()
+    if not sym:
+        return None
+    if sym in CANONICAL_COMPANY_NAMES:
+        return CANONICAL_COMPANY_NAMES[sym]
+    profile = COMPANY_PROFILES.get(sym)
+    if profile and isinstance(profile.get("name"), str):
+        name = str(profile["name"]).strip()
+        if name and name.upper() != sym:
+            return name
+    return None
+
 
 def resolve_data_dir(explicit_dir: Optional[Path] = None) -> Path:
     """按优先级解析 AI 安全数据集根目录。
