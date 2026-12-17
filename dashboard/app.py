@@ -10,7 +10,9 @@ if str(REPOSITORY) not in sys.path:
 from dashboard.components import ui
 from dashboard.services import api
 
-st.set_page_config(page_title="FinSentinel · Multi-Agent Financial Risk Intelligence", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
+logo = str(Path(__file__).resolve().parent / "assets" / "finsentinel.png")
+st.set_page_config(page_title="FinSentinel · Multi-Agent Financial Risk Intelligence", page_icon=logo,
+                   layout="wide", initial_sidebar_state="expanded")
 ui.styles()
 
 pages = [
@@ -22,8 +24,10 @@ pages = [
 ]
 page = st.navigation(pages, position="hidden")
 with st.sidebar:
-    st.markdown('<div class="brand"><span>FS</span><div><b>FinSentinel</b><small>Risk Intelligence</small></div></div>',
-                unsafe_allow_html=True)
+    with st.container(horizontal=True, vertical_alignment="center", key="brand"):
+        st.image(logo, width=44)
+        st.markdown('<div class="brand"><b>FinSentinel</b><small>Risk Intelligence</small></div>',
+                    unsafe_allow_html=True, width="content")
     st.markdown('<div class="nav-caption">工作区</div>', unsafe_allow_html=True)
     for entry in pages:
         st.page_link(entry)
