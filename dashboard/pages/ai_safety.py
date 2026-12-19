@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from html import escape
 
 import pandas as pd
@@ -9,50 +9,79 @@ from dashboard.components import charts, ui
 from dashboard.services import api
 
 ui.heading("AI 安全风险中心", "核查新闻证据、查看历史相似事件及市场表现。", "新闻与事件研究")
-case_index = st.session_state.pop("open_safety_case", None)
-cases = {c["case_index"]: c for c in api.cases()}
-if case_index in cases:
-    st.session_state["safety_case"] = case_index
+jump = st.session_state.pop("open_safety_case", None)
+cases = {c["case_index"]: c for c in api.event_cases()}
+if jump:
+    found = next((i for i, c in cases.items() if c["input_request"]["symbol"] == jump[0]
+                  and c["input_request"]["news"][0]["id"] == jump[1]), None)
+    if found is not None:
+        st.session_state["safety_case"] = found
+        for field in ("symbol", "known", "title", "text", "url"):
+            st.session_state.pop(f"risk_{field}_{found}", None)
+        st.session_state[f"risk_date_{found}"] = date.fromisoformat(jump[2])
 mode = st.selectbox("分析案例", [*cases, None], key="safety_case",
-                    format_func=lambda key: (f'{cases[key]["input_request"]["symbol"]} · {cases[key]["gold_title_zh"]}'
-                                             if key else "输入新新闻"))
+    format_func=lambda i: (f'{cases[i]["input_request"]["symbol"]} · {cases[i]["gold_title_zh"]}'
+                           if i else "输入新新闻"))
 case = cases.get(mode)
 request = case["input_request"] if case else {}
 article = (request.get("news") or [{}])[0]
 today = date.today()
-with st.expander("新闻输入", expanded=case is None):
-    with st.form(f"news_form_{mode}"):
-        fields = st.columns([1, 1, 1])
-        symbol = fields[0].text_input("股票代码", request.get("symbol", "MSFT")).strip().upper()
-        known = fields[1].date_input("公开日期", date.fromisoformat(article["known_at"]) if article else today - timedelta(days=1))
-        day = fields[2].date_input("分析日期", date.fromisoformat(request["analysis_date"]) if case else today)
-        title = st.text_input("新闻标题", article.get("title", ""))
-        text = st.text_area("新闻正文", article.get("text", ""), height=125)
-        url = st.text_input("来源链接", article.get("url", ""))
-        submitted = st.form_submit_button("分析新闻", type="primary")
-    st.caption("本地可回放交付案例，并对自定义新闻进行规则初筛。")
-key = (mode, ui.source())
-if submitted:
+source = ui.source()
+if case:
+    st.caption(f'{article.get("source", "公开报道")} · {article["known_at"]} 公开　｜　依据原报道整理的新闻摘录')
+else:
+    st.caption("输入标题和正文后点击「分析新闻」。仅有日期的报道须在公开日之后分析。")
+with st.container(border=True):
+    fields = st.columns([1, 1, 1])
+    symbol = fields[0].text_input("股票代码", request.get("symbol", "MSFT"), key=f"risk_symbol_{mode}").strip().upper()
+    known = fields[1].date_input("公开日期", date.fromisoformat(article["known_at"]) if article else today - timedelta(days=1), key=f"risk_known_{mode}")
+    day = fields[2].date_input("分析日期", date.fromisoformat(request["analysis_date"]) if case else today, key=f"risk_date_{mode}")
+    title = st.text_input("新闻标题", article.get("title", ""), key=f"risk_title_{mode}").strip()
+    text = st.text_area("新闻正文", article.get("text", ""), height=108, key=f"risk_text_{mode}").strip()
+    with st.expander("新闻来源"):
+        url = st.text_input("来源链接", article.get("url", ""), key=f"risk_url_{mode}").strip()
+        ui.link(url)
+    submitted = st.button("分析新闻", type="primary")
+    if source == "live":
+        st.caption("本机规则引擎根据当前文本识别事件、核对证据并检索历史相似事件。")
+    else:
+        st.caption("当前查看归档结果，修改文本后仅做关键词初筛。选择「本机分析」可重新计算。")
+
+same_article = bool(case and symbol == request["symbol"] and known.isoformat() == article["known_at"]
+                    and title == article["title"].strip() and text == article["text"].strip()
+                    and url == (article.get("url") or ""))
+key = (mode, source, symbol, known.isoformat(), day.isoformat(), title, text, url)
+saved_key, saved = st.session_state.get("safety_result", (None, None))
+result = saved if saved_key == key else None
+if submitted or (case and same_article and (jump or not result)):
+    st.session_state.pop("safety_result", None)
+    result = None
     try:
-        if not symbol or not title.strip() or not text.strip():
+        if not symbol or not title or not text:
             raise api.DashboardError("请填写股票代码、新闻标题和正文。")
-        if url and not url.strip().lower().startswith(("https://", "http://")):
+        if url and not url.lower().startswith(("https://", "http://")):
             raise api.DashboardError("来源链接请使用 http:// 或 https://。")
-        news = {"id": article.get("id", "custom_news"), "title": title.strip(), "text": text.strip(),
-                "known_at": known.isoformat(), "url": url.strip() or None}
+        news = dict(article) if same_article else {"id": "custom_news", "title": title, "text": text,
+                                                  "known_at": known.isoformat(), "url": url or None}
         with st.spinner("正在分析新闻…"):
-            result = api.get_risk_analysis(symbol, [news], day.isoformat(), source=ui.source())
+            if source == "live":
+                result = api.analyze_article(symbol, [news], day.isoformat())
+            else:
+                result = api.get_risk_analysis(symbol, [news], day.isoformat(), source="local")
+        if same_article and day.isoformat() == request["analysis_date"] and result.get("status") == "ok":
+            result["case_index"] = mode
+            result["actual"] = case.get("actual_market_performance_reference")
+        if source == "live":
+            result["computed_at"] = datetime.now().strftime("%H:%M:%S")
         st.session_state["safety_result"] = (key, result)
     except api.DashboardError as exc:
         st.error(str(exc))
-
-saved_key, saved = st.session_state.get("safety_result", (None, None))
-result = saved if key == saved_key else (
-    {**case["analysis_result"], "source": "真实历史 · 冻结案例回放",
-     "case_index": case["case_index"], "actual": case.get("actual_market_performance_reference")} if case else None
-)
+elif not result and case:
+    st.info("输入已改变，请点击「分析新闻」重新计算。")
 if result:
     st.caption(f'{result.get("symbol", "—")} · {result.get("analysis_date", "—")}　|　{result.get("source", "—")}')
+    if result.get("computed_at") and result.get("status") == "ok":
+        st.caption(f'本机计算完成 {result["computed_at"]}　·　{len(result.get("evidence") or [])} 条文本证据')
     ui.result_message(result)
     summary = st.columns(4)
     event = {True: "已识别", False: "未识别", None: "待核实"}.get(result.get("is_ai_event"), "待核实")
@@ -77,7 +106,7 @@ if result:
         status = {"incident": "实际事件", "hazard": "潜在隐患"}.get(result.get("event_status"), "事件性质待核实")
         st.caption(f"{status} · {relation}")
         st.write(result.get("assessment") or "暂无风险评估。")
-        if result.get("case_index") == 3:
+        if same_article and symbol == "AMZN":
             st.caption("原报道与企业回应对归因存在分歧。")
             ui.link("https://www.aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro", "查看 AWS 公开回应")
         for index, evidence in enumerate(result.get("evidence") or [], 1):
@@ -159,17 +188,16 @@ if result:
                 st.json(item.get("market_performance", {}), expanded=False)
     else:
         st.caption("没有可展示的成熟相似历史案例。")
-    if result.get("case_index") in cases:
-        if st.button("在交易页打开此案例"):
-            target = cases[result["case_index"]]
-            st.session_state["trade_case"] = f'{target["input_request"]["symbol"]} · {target["gold_title_zh"]}'
-            st.session_state.pop("trade_result", None)
+    if source == "live" and same_article and result.get("status") == "ok":
+        if st.button("在交易页查看事件复盘"):
+            st.session_state["trade_open_event"] = mode
+            st.session_state["trade_open_date"] = day.isoformat()
             st.switch_page("pages/trading.py")
 
 st.subheader("安全事件总体统计")
 events = api.events()
 if events.empty:
-    st.info("导入安全交付包后显示 31 条黄金事件与研究图表。")
+    st.info("当前环境缺少事件研究数据。")
 else:
     stats = st.columns(4)
     for col, label, value in zip(stats, ["有效事件", "上市公司", "实际事件", "潜在隐患"],
@@ -183,10 +211,10 @@ else:
     with t2:
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown("**黄金事件严重程度**")
+            st.markdown("**历史事件严重程度**")
             charts.bars(events["severity"].map(ui.risk_label).value_counts(), key="event_severity")
         with c2:
-            st.markdown("**三个交付回放案例的风险等级**")
+            st.markdown("**三篇报道的归档风险等级**")
             levels = pd.Series([ui.risk_label(c["analysis_result"].get("risk_level")) for c in cases.values()], dtype=str)
             charts.bars(levels.value_counts(), key="event_risk")
     with t3:

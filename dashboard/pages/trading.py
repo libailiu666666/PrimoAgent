@@ -8,63 +8,108 @@ from dashboard.services import api
 
 ui.heading("智能交易决策", "查看历史行情、智能体依据与 AI 风控前后的交易建议。", "交易工作台")
 source = ui.source()
-symbols = api.symbols()
-case_options = {"META · 风控切换演示": ("META", "2025-05-28")}
-case_options.update({f'{c["input_request"]["symbol"]} · {c["gold_title_zh"]}':
-                     (c["input_request"]["symbol"], c["input_request"]["analysis_date"]) for c in api.cases()})
-if source == "local":
-    case_col, history_col = st.columns([1, 1])
-    case_label = case_col.selectbox("快速演示案例", case_options, key="trade_case")
-else:
-    case_label = next(iter(case_options))
-    history_col = st
-default_symbol, default_day = case_options[case_label]
+cases = {c["case_index"]: c for c in api.event_cases()}
 history = st.session_state.get("decisions", {})
-record_id = history_col.selectbox("本次会话历史", [None, *reversed(history)],
-                                 format_func=lambda key: (f'{history[key]["symbol"]} · {history[key]["analysis_date"]} · {key}'
-                                                          if key else "当前分析"))
+jump = st.session_state.pop("trade_open_event", None)
+if jump in cases and source == "live":
+    st.session_state["trade_view_live"] = "event"
+    st.session_state["trade_event"] = jump
+    st.session_state["trade_history"] = None
+    st.session_state.pop(f"event_day_{jump}", None)
+views = (["event", "replay"] if cases else ["replay"]) if source == "live" else ["replay", "scenario"]
+col, right = st.columns(2)
+last_mode = st.session_state.get(f"last_mode_{source}")
+mode = col.selectbox("研究方式", views, key=f"trade_view_{source}",
+                     index=views.index(last_mode) if last_mode in views else 0,
+                     format_func={"event": "事件复盘", "replay": "单日历史回放",
+                                  "scenario": "压力测试 · 假设风险与订单"}.get)
+st.session_state[f"last_mode_{source}"] = mode
+record_id = right.selectbox("本次会话历史", [None, *reversed(history)], key="trade_history",
+    format_func=lambda key: (f'{history[key]["symbol"]} · {history[key]["analysis_date"]} · {key}'
+                              if key else "当前分析"))
 with st.container(border=True, key="trading-controls"):
-    symbol_col, date_col, mode_col, submit_col = st.columns([1.1, 1.25, 1.2, .8], vertical_alignment="bottom")
-    symbol = symbol_col.selectbox("股票代码", symbols, index=symbols.index(default_symbol),
-                                  key=f"trade_symbol_{case_label}_{source}")
-    choices = api.available_dates(symbol) if source == "local" else []
-    initial_day = default_day if symbol == default_symbol else (choices[-1] if choices else default_day)
-    if choices:
-        initial_day = initial_day if initial_day in choices else choices[-1]
-        chosen_day = date_col.date_input("分析日期", date.fromisoformat(initial_day),
-                                         min_value=date.fromisoformat(choices[0]), max_value=date.fromisoformat(choices[-1]),
-                                         key=f"trade_day_{case_label}_{symbol}")
-        st.caption(f"行情覆盖 {choices[0]} 至 {choices[-1]} · {len(choices):,} 个可用交易日")
+    left, middle, action = st.columns([2.4, 1.3, 1], vertical_alignment="bottom")
+    if mode == "event":
+        last_case = st.session_state.get("last_case")
+        index = left.selectbox("历史报道", list(cases), key="trade_event",
+            index=list(cases).index(last_case) if last_case in cases else 0,
+            format_func=lambda i: f'{cases[i]["input_request"]["symbol"]} · {cases[i]["gold_title_zh"]}')
+        st.session_state["last_case"] = index
+        request = cases[index]["input_request"]
+        article = request["news"][0]
+        symbol = request["symbol"]
+        known = date.fromisoformat(article["known_at"])
+        dates = [s for s in api.available_dates(symbol) if 0 < (date.fromisoformat(s) - known).days <= 7]
+        dates = dates or [request["analysis_date"]]
+        if jump:
+            target = st.session_state.pop("trade_open_date", None)
+            if target in dates:
+                st.session_state[f"event_day_{index}"] = target
+            elif target:
+                st.caption("所选日期不在事件窗口内，已切换到下方复盘交易日。")
+        last_date = st.session_state.get(f"last_date_{index}")
+        default_day = dates[-1] if symbol == "TSLA" else dates[0]
+        day = middle.selectbox("复盘交易日", dates,
+                               index=dates.index(last_date if last_date in dates else default_day),
+                               key=f"event_day_{index}")
+        st.session_state[f"last_date_{index}"] = day
     else:
-        chosen_day = date_col.date_input("分析日期", date.fromisoformat(initial_day),
-                                         key=f"trade_day_{case_label}_{symbol}_{source}")
-        if source == "local":
-            st.caption("当前数据源暂无此标的行情。")
-    mode = mode_col.selectbox("分析模式", ["scenario", "replay"] if source == "local" else ["replay", "scenario"],
-                              format_func={"scenario": "模拟干预", "replay": "历史回放"}.get, key=f"trade_mode_{source}")
-    run = submit_col.button("开始分析", type="primary", width="stretch")
+        if mode == "scenario":
+            symbol, day = "META", "2025-05-28"
+            left.markdown("**META · 高风险冲击**")
+            middle.write(day)
+        else:
+            names = api.symbols()
+            symbol = left.selectbox("股票代码", names, index=names.index("META") if "META" in names else 0)
+            dates = api.available_dates(symbol)
+            default = "2025-05-28" if "2025-05-28" in dates or not dates else dates[-1]
+            day = middle.date_input("分析日期", date.fromisoformat(default),
+                min_value=date.fromisoformat(dates[0]) if dates else None,
+                max_value=date.fromisoformat(dates[-1]) if dates else None, key=f"stock_{symbol}").isoformat()
+    run = action.button("开始分析", type="primary", width="stretch")
+    if mode == "event":
+        st.caption(f'{known} · {article.get("source", "公开报道")}　｜　选取公开后七日内的交易日，用指定报道单独评估风险。')
+    elif mode == "scenario":
+        st.caption("假设原计划以 60% 可用现金买入，观察高风险信号的影响。")
+    else:
+        st.caption("仅使用历史库当时已有的数据，不额外加入指定报道。")
 
-if run or ("trade_result" not in st.session_state and source == "local"):
+query = (source, mode, symbol, day, index if mode == "event" else None)
+if run or jump or (not record_id and st.session_state.get("trade_query") != query):
     try:
-        with st.spinner("正在读取分析结果…"):
-            decision = api.get_trading_decision(symbol, chosen_day.isoformat(), data_mode=mode, source=source)
-        st.session_state["trade_result"] = decision
-        st.session_state["trade_source"] = source
+        with st.spinner("核验信息时间，计算交易信号与风险…"):
+            if mode == "event":
+                decision = api.event_decision(request, day)
+            else:
+                decision = api.get_trading_decision(symbol, day, data_mode=mode, source=source)
+        if mode == "scenario":
+            decision["source"] = "压力测试 · 假设买入计划"
+        st.session_state.update(trade_result=decision, trade_query=query)
         ui.record(decision)
         if run and record_id:
-            st.info("已保存新分析。将本次会话历史切回「当前分析」即可查看。")
+            st.info("已记录新结果。切换至「当前分析」查看。")
     except api.DashboardError as exc:
+        st.session_state.pop("trade_query", None)
         st.error(str(exc))
-
-selected = history.get(record_id) if record_id else None
-result = selected or (st.session_state.get("trade_result") if st.session_state.get("trade_source") == source else None)
-if not result:
-    st.info("选择标的和日期后开始分析。")
-    st.stop()
-
+        st.stop()
+result = history.get(record_id) or st.session_state["trade_result"]
 symbol_used, used_day = result["symbol"], result["analysis_date"]
-if (symbol, chosen_day.isoformat(), mode) != (symbol_used, used_day, result.get("data_mode")) and not selected:
-    st.caption(f"当前展示 {symbol_used} · {used_day} 的上一次结果。点击「开始分析」更新。")
+analysis = result.get("event_analysis")
+if analysis:
+    original = result["event_article"]
+    st.markdown(f'**{symbol_used}　·　{used_day}**　{api.EVENT_TYPES.get(analysis.get("event_type"), "事件分析")}　'
+                f'｜　{ui.risk_label(analysis.get("risk_level"))}风险　｜　{analysis.get("sample_count", 0)} 个成熟相似事件')
+    with st.expander("新闻证据与判断依据"):
+        st.text(original["title"])
+        st.write(analysis.get("assessment"))
+        for item in analysis.get("evidence", []):
+            if item.get("quote"):
+                st.text(item["quote"])
+        ui.link(original.get("url"))
+        st.caption("归档报道按当时信息重新分析，仅用于单事件复盘，不计入连续策略回测。")
+    if st.button("查看 AI 安全分析"):
+        st.session_state["open_safety_case"] = (symbol_used, original["id"], used_day)
+        st.switch_page("pages/ai_safety.py")
 ui.result_message(result)
 warnings = result.get("warnings") or []
 for warning in [warnings] if isinstance(warnings, str) else warnings:
@@ -129,13 +174,21 @@ with summary_col, st.container(border=True, key="trading-recommendation"):
     elif result.get("legacy_position") is not None:
         st.caption(f'历史记录比例 {result["legacy_position"]:g} · 单位未提供')
     reason = current["reason"] or "暂无决策说明。"
-    for item in reason if isinstance(reason, list) else [reason]:
-        st.write(item)
+    if analysis and pair:
+        if result["base_signal"] != "BUY":
+            st.caption("风控只缩减新增买入，本次基础信号不涉及买入。")
+        if enabled and current["ai_adjusted"]:
+            st.success(f'计划买入比例从 {result["base_position"]:g}% 调至 {result["final_position"]:g}%。')
+        elif not enabled:
+            st.caption("正在查看传统风控方案。")
+    if not analysis:
+        for item in reason if isinstance(reason, list) else [reason]:
+            st.write(item)
     if st.button("查看决策审计", width="stretch"):
         ui.open_audit(decision_id)
 
 st.subheader("七个智能体的分析结果")
-st.caption("历史、规则、模拟和数据不足状态随记录显示。")
+st.caption("展开各环节查看数据来源、判断依据和处理结果。")
 agents = api.normalized_agents(result)
 left, right = st.columns(2)
 for i, (key, label) in enumerate(api.AGENTS.items()):
@@ -151,5 +204,5 @@ for i, (key, label) in enumerate(api.AGENTS.items()):
         else:
             st.caption("这条记录暂无该阶段输出。")
 if "scenario_preset" in agents:
-    with st.expander("预设场景参数"):
+    with st.expander("压力测试参数"):
         ui.agent_details(agents["scenario_preset"])

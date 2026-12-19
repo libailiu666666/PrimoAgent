@@ -223,7 +223,11 @@ def test_risk_toggle_and_audit_share_selected_plan(monkeypatch):
     monkeypatch.setattr(api, "get_trading_decision", tracked_decision)
     monkeypatch.setattr(api, "passports", lambda: {})
     app_path = Path(__file__).resolve().parents[1] / "app.py"
-    app = AppTest.from_file(str(app_path), default_timeout=15).run()
+    # Explicitly exercise the archived META stress test regardless of the landing page.
+    monkeypatch.setattr(api, "live_available", lambda: False)
+    app = AppTest.from_file(str(app_path), default_timeout=15)
+    app.session_state["last_mode_local"] = "scenario"
+    app.run()
     assert not app.exception
     assert next(item.value for item in app.metric if item.label == "当前交易比例") == "18%"
     app.toggle[0].set_value(False).run()

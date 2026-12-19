@@ -32,8 +32,8 @@ with st.sidebar:
     for entry in pages:
         st.page_link(entry)
     st.divider()
-    choices = ["local", "live"] if api.live_available() else ["local"]
-    st.selectbox("数据连接", choices, format_func={"local": "本地交付数据", "live": "联调接口"}.get, key="data_source")
-    st.caption("第一次使用？打开「使用指南」，跟着 META 案例试一次。")
-    st.caption("研究和答辩演示 · 美股日频")
+    choices = ["live", "local"] if api.live_available() and api.cases() else ["local", "live"] if api.live_available() else ["local"]
+    st.selectbox("数据连接", choices, format_func={"local": "归档浏览", "live": "本机分析"}.get, key="data_source")
+    st.caption("按交易日核验新闻与行情，查看风险如何影响买入计划。")
+    st.caption("美股日频 · 研究用途 · 不执行实盘交易")
 page.run()

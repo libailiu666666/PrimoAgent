@@ -40,7 +40,7 @@ RESULT_STATUSES = {
 EXECUTION_MODES = {
     "offline_rule": "离线规则", "rule_offline": "离线规则", "historical_record": "历史落盘回放",
     "deterministic_real": "确定性计算", "pit_local_store": "本地时点数据",
-    "mock_fixture": "开发样例", "preset_scenario": "预设模拟情景", "bypassed": "跳过",
+    "mock_fixture": "开发样例", "preset_scenario": "假设风险冲击", "bypassed": "跳过",
 }
 PRIORITY = local.PRIORITY
 COMPANIES = local.COMPANIES
@@ -72,7 +72,7 @@ def live_call(name, **kwargs):
     try:
         service = getattr(import_module("integration.service"), name)
     except (ImportError, AttributeError) as exc:
-        raise DashboardError("当前版本缺少对应的 Python 联调接口。可切换到本地交付数据。") from exc
+        raise DashboardError("当前版本缺少对应的 Python 联调接口。可切换到归档浏览。") from exc
     try:
         result = service(**kwargs)
     except Exception as exc:
@@ -84,7 +84,7 @@ def live_call(name, **kwargs):
     result = dict(result)
     mode = result.get("data_mode") or kwargs.get("data_mode")
     result["data_mode"] = mode
-    result["source"] = {"mock": "开发样例", "scenario": "模拟情景", "replay": "真实历史回放"}.get(mode, "后端接口")
+    result["source"] = {"mock": "开发样例", "scenario": "压力测试", "replay": "真实历史回放"}.get(mode, "后端接口")
     return result
 
 
@@ -227,7 +227,7 @@ def get_trading_decision(symbol, analysis_date, enable_ai_safety=True, data_mode
     if day:
         agents["collection"] = {"状态": "历史记录", "收盘": day.get("close"),
                                 "成交量": day.get("volume"),
-                                "来源": "Tiingo 交付行情" if "open" in day else "旧版日分析 CSV"}
+                                "来源": "Tiingo 历史行情" if "open" in day else "旧版日分析 CSV"}
         agents["technical"] = {"状态": "本地计算", "RSI": day.get("rsi"), "MACD": day.get("macd"),
                                "20 日趋势": ("收盘高于均线" if day["pit_close"] > day["sma20"]
                                             else "收盘低于或等于均线") if "sma20" in day else None}
@@ -259,13 +259,13 @@ def get_trading_decision(symbol, analysis_date, enable_ai_safety=True, data_mode
         adjusted = (final_signal, final_position) != (base_signal, base_position)
         result.update(risk_level=risk_level, final_signal=final_signal, final_position=final_position,
                       risk_adjusted=adjusted, ai_risk_adjusted=adjusted,
-                      reason=(f"模拟新增买入比例从 {base_position:g}% 降至 {final_position:g}%。"
-                              if adjusted else "模拟情景保留基础交易决策。"),
+                      reason=(f"假设风险冲击下，新增买入比例从 {base_position:g}% 降至 {final_position:g}%。"
+                              if adjusted else "压力测试下保留基础交易决策。"),
                       warnings=[warning] if warning else [])
         if not case:
-            agents["safety"] = {"状态": "模拟情景", "等级": "高", "依据": "答辩示例假设"}
-        agents["portfolio"] = {"状态": "模拟情景", "原始信号": "BUY", "原始比例": "60%"}
-        agents["risk_manager"] = {"状态": "模拟情景", "原因": result["reason"]}
+            agents["safety"] = {"状态": "压力测试", "等级": "高", "依据": "假设高风险冲击"}
+        agents["portfolio"] = {"状态": "压力测试", "原始信号": "BUY", "原始比例": "60%"}
+        agents["risk_manager"] = {"状态": "压力测试", "原因": result["reason"]}
     elif data_mode == "scenario":
         result["message"] = "此标的和日期没有配套的模拟干预。可选择 META 演示或三个安全案例。"
     return result
@@ -286,7 +286,7 @@ def get_risk_analysis(symbol, news, analysis_date, data_mode="replay", *, source
         saved = case["input_request"]["news"][0]
         if all(_normalized(news[0].get(key, "")) == _normalized(saved.get(key, ""))
                for key in ("title", "text", "known_at")) and news[0].get("url") == saved.get("url"):
-            return {**case["analysis_result"], "source": "真实历史 · 冻结案例回放",
+            return {**case["analysis_result"], "source": "历史归档 · 既有分析结果",
                     "case_index": case["case_index"], "actual": case["actual_market_performance_reference"]}
 
     article = news[0]
@@ -374,3 +374,32 @@ def get_backtest(symbol, start_date, end_date, data_mode="replay", *, commission
         return backtesting.frozen(start_date, end_date)
     return {"status": "no_data", "series": [], "matched_events": 0, "source": "真实历史 · 单股",
             "message": "当前交付没有该单股、区间和成本下可直接比较的 A/B/C 历史净值。请选择组合研究或模拟压力测试。"}
+
+
+def event_cases():
+    """Use only the historical article and query dates as model inputs."""
+    return sorted(cases(), key=lambda c: c["input_request"]["symbol"] != "TSLA")
+
+
+def analyze_article(symbol, news, day):
+    result = get_risk_analysis(symbol, news, day, data_mode="replay", source="live")
+    result["source"] = "新闻文本分析 · 本机计算"
+    return result
+
+
+def event_decision(request, day):
+    """Recompute the selected article. Do not import archive labels, outcomes or scores."""
+    symbol = request["symbol"]
+    articles = request["news"]
+    risk = analyze_article(symbol, articles, day)
+    if risk.get("status") != "ok":
+        raise DashboardError(risk.get("message") or "当前报道证据不足，无法完成事件复盘。")
+    result = live_call("get_trading_decision", symbol=symbol, analysis_date=day,
+                       data_mode="replay", enable_ai_safety=True, ai_risk_override=risk)
+    result.update(decision_id=f"D-{uuid4().hex[:10]}", source="事件复盘 · 历史行情与指定报道",
+                  event_article=articles[0], event_analysis=risk)
+    if result.get("status") == "ok":
+        if not (result.get("pit_check") or {}).get("passed"):
+            raise DashboardError("时点或证据核验未通过，已停止本次事件复盘。")
+        result["message"] = None
+    return result

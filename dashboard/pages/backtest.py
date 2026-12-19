@@ -8,10 +8,16 @@ from dashboard.components import charts, ui
 from dashboard.services import api
 
 ui.heading("策略回测分析", "对照真实历史组合与假设安全事件干预后的风险暴露。", "收益与风险")
-source = ui.source()
-styles = ["portfolio", "scenario", "stock"] if source == "local" else ["stock", "scenario"]
+styles = ["portfolio", "stock", "scenario"] if api.live_available() else ["portfolio", "scenario"]
 mode = st.selectbox("研究模式", styles, format_func={"portfolio": "真实历史 · 组合研究",
-                    "scenario": "模拟安全事件压力测试", "stock": "真实历史 · 单股回放"}.get)
+                    "scenario": "压力测试 · 假设风控干预", "stock": "真实历史 · 单股回放"}.get)
+source = "live" if mode == "stock" else "local"
+if mode == "stock":
+    st.caption("使用历史库逐日计算，不额外加入事件复盘中选取的报道。未触发调整时，B、C 曲线可能重合。")
+elif mode == "scenario":
+    st.caption("使用历史价格和假设的仓位变化，对比不同风险敞口的影响。")
+else:
+    st.caption("按区间查看已完成的历史组合研究，比较原始策略与传统风控。")
 case_choices = {c["case_index"]: c for c in api.cases()}
 c1, c2, c3, c4, c5 = st.columns([1.45, 1, 1, .8, .8], vertical_alignment="bottom")
 case = None
@@ -28,8 +34,8 @@ elif mode == "scenario" and source == "local":
     pivot = date.fromisoformat(request.get("analysis_date", "2024-04-25"))
     default_start, default_end = pivot - timedelta(days=30), pivot + timedelta(days=30)
 else:
-    symbol = c1.selectbox("股票代码", api.symbols(), key=f"backtest_symbol_{mode}")
-    default_start, default_end = date(2025, 1, 1), date(2025, 6, 30)
+    symbol = c1.selectbox("股票代码", api.symbols(), index=api.symbols().index("TSLA") if "TSLA" in api.symbols() else 0, key=f"backtest_symbol_{mode}")
+    default_start, default_end = date(2024, 4, 22), date(2024, 5, 3)
 start = c2.date_input("开始日期", default_start, key=f"start_{mode}_{symbol}")
 end = c3.date_input("结束日期", default_end, key=f"end_{mode}_{symbol}")
 fixed_cost = mode != "scenario" and source == "local"
@@ -37,11 +43,12 @@ commission = c4.number_input("手续费 / bps", 0, 100, 10, disabled=fixed_cost,
 slippage = c5.number_input("滑点 / bps", 0, 100, 10 if source == "live" else 0,
                            disabled=fixed_cost, key=f"slippage_{mode}_{source}")
 filter_col, button_col = st.columns([3, 1], vertical_alignment="bottom")
-selected_arms = filter_col.multiselect("展示策略", ["A", "B", "C"], ["A", "B", "C"])
+arms = ["A", "B"] if mode == "portfolio" else ["A", "B", "C"]
+selected_arms = filter_col.multiselect("展示策略", arms, arms, key=f"arms_{mode}")
 run = button_col.button("开始回测", type="primary", width="stretch")
 query = (source, mode, symbol, start.isoformat(), end.isoformat(), commission, slippage)
 old = st.session_state.get("backtest_result")
-should_load = run or (old is None and mode == "portfolio")
+should_load = run or ((not old or old[0][:2] != query[:2]) and (mode != "stock" or (end - start).days <= 15))
 if should_load:
     try:
         with st.spinner("正在准备回测结果…"):
@@ -109,7 +116,8 @@ def table_row(arm):
             "买入金额缩减": ui.value(arm.get("buy_notional_reduction"), "{:,.2f}"),
             "目标交易规模变化": ui.value(arm.get("size_change"), "{:+.0%}")}
 if series:
-    st.dataframe(pd.DataFrame([table_row(arm) for arm in series]), hide_index=True, width="stretch")
+    table = pd.DataFrame([table_row(arm) for arm in series])
+    st.dataframe(table.loc[:, table.ne("—").any()], hide_index=True, width="stretch")
 if curves:
     nav, draw, comparison = st.tabs(["累计净值", "回撤曲线", "收益与风险比较"])
     with nav:
@@ -164,7 +172,7 @@ if mode in {"scenario", "stock"}:
         for i, arm in enumerate(series):
             fills = [fill for fill in arm.get("fills") or [] if start.isoformat() <= fill["date"] <= end.isoformat()]
             if fills:
-                fill_label = "模拟成交" if mode == "scenario" or result.get("data_mode") == "mock" else "历史回测成交"
+                fill_label = "情景成交" if mode == "scenario" or result.get("data_mode") == "mock" else "历史回测成交"
                 fig.add_scatter(x=[fill["date"] for fill in fills], y=[fill["price"] for fill in fills],
                                 text=[fill["direction"] for fill in fills], name=f'{arm["id"]} {fill_label}',
                                 mode="markers", marker=dict(size=9, color=charts.PALETTE[i % 3], symbol="diamond-open"),

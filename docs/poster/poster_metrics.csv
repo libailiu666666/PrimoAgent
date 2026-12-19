@@ -1,0 +1,18 @@
+experiment,metric,group,value,unit,N,context
+AI safety extended,strict_accuracy,rule,70.30,percent,101,extended not blind
+AI safety extended,strict_accuracy,LLM+guards,93.07,percent,101,extended not blind
+AI safety extended,F1,rule,0.6341,ratio,101,extended not blind
+AI safety extended,F1,LLM+guards,0.9565,ratio,101,extended not blind
+P5B,maximum_drawdown,w0_r0,-25.71,percent,,traditional risk comparison
+P5B,maximum_drawdown,w0_r3,-18.90,percent,,traditional risk comparison
+P5B,cumulative_return,w0_r0,65.85,percent,,traditional risk comparison
+P5B,cumulative_return,w0_r3,49.83,percent,,traditional risk comparison
+P3,cumulative_return,b1_equal_weight,126.25,percent,,10bps five folds
+Gold,CAR_0_1,full,-0.20,percent,31,descriptive
+Gold,CAR_0_1,ex_TSLA,-0.79,percent,18,descriptive
+D1,eligible_articles,PIT,91,count,158,article not event
+D1,Gold_events,recovered,31,count,31,25 in stock universe
+D1.1,audit_rows,event_and_control,1078,count,1078,software boundary audit
+T6.5.1,tests,three_party,197,count,197,historical reported test run
+Event replay,planned_cash_allocation,TSLA_base,10,percent,,specified event not execution
+Event replay,planned_cash_allocation,TSLA_risk_adjusted,3,percent,,specified event not execution

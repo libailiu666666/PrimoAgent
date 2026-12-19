@@ -4,7 +4,7 @@ import streamlit as st
 from dashboard.components import ui
 from dashboard.services import api
 
-ui.heading("决策审计", "追溯交易判断、风险调整及模拟执行。", "Decision Passport")
+ui.heading("决策审计", "核对决策时点、新闻依据与风险调整。", "Decision Passport")
 session = st.session_state.get("decisions", {})
 selected_id = st.session_state.get("audit_selection")
 tab, research = st.tabs(["本次会话决策", "历史组合 Passport"])
@@ -39,10 +39,19 @@ with tab:
         st.graphviz_chart("""
         digraph {
             rankdir=LR; graph [bgcolor=transparent]; node [shape=box style="rounded,filled" color="#c8dbf6" fillcolor="#EDF4FF"];
-            "行情采集" -> "技术与新闻" -> "原始交易" -> "综合风控" -> "最终决策" -> "模拟执行";
+            "行情采集" -> "技术与新闻" -> "原始交易" -> "综合风控" -> "最终决策";
             "AI 安全识别" -> "市场影响" -> "综合风控";
         }
         """)
+        if result.get("event_analysis"):
+            article = result["event_article"]
+            st.markdown("**风险信息来源**")
+            st.text(article["title"])
+            st.caption(f'报道公开日 {article["known_at"]}　·　决策日 {result["analysis_date"]}　·　指定新闻的单事件复盘')
+            ui.link(article.get("url"))
+            with st.expander("信息时点与证据核验"):
+                st.json(result.get("pit_check", {}))
+                st.json(result["event_analysis"].get("evidence", []))
         agents = api.normalized_agents(result)
         for key, label in api.AGENTS.items():
             item = agents.get(key)
@@ -59,7 +68,7 @@ with tab:
                         "当前方案原因": current["reason"], "来源": result.get("source"),
                         "决策分析日期": result.get("analysis_date"),
                         "记录时间 (UTC)": result.get("requested_at"),
-                        "后端成交记录": result.get("execution") or "此分析暂无成交记录"})
+                        "后端成交记录": result.get("execution") or "单日研究仅生成交易计划"})
         with st.expander("原始分析 · 两种风控方案"):
             ui.details({"原始交易": result.get("original_signal"), "原始比例": result.get("original_position"),
                         "传统风控后": result.get("base_signal"), "传统风控后比例": result.get("base_position"),
@@ -102,7 +111,7 @@ with research:
             a, b, c = st.columns(3)
             a.metric("决策日", dt["anchor_date"])
             b.metric("传统风控", str(risk.get("risk_method") or "—"))
-            c.metric("模拟成交笔数", ui.value(execution.get("n_fills"), "{:g}"))
+            c.metric("回测成交笔数", ui.value(execution.get("n_fills"), "{:g}"))
             original = risk.get("original_target") or {}
             adjusted = risk.get("final_target") or {}
             if original or adjusted:
